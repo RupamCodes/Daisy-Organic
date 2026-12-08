@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" width="1000" height="1000">
+  <defs>
+    <g id="botanicalStem" stroke="#59376B" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M500,900 C480,750 450,550 500,300 C550,50 600,50 600,100"/>
+      <path d="M500,500 C420,450 350,400 300,380" stroke-width="1"/>
+      <path d="M500,500 C580,450 650,400 700,380" stroke-width="1"/>
+      <path d="M500,700 C450,650 400,600 350,580" stroke-width="0.8"/>
+      <path d="M500,700 C550,650 600,600 650,580" stroke-width="0.8"/>
+    </g>
+    <g id="botanicalLeaf" fill="#E6D9F2" opacity="0.6">
+      <ellipse cx="0" cy="0" rx="25" ry="45"/>
+    </g>
+    <g id="botanicalPetal" fill="#F0DCE7" opacity="0.5">
+      <ellipse cx="0" cy="0" rx="20" ry="35"/>
+    </g>
+  </defs>
+  
+  <!-- Main stem with leaves -->
+  <use href="#botanicalStem" transform="translate(0,0)"/>
+  <use href="#botanicalLeaf" transform="translate(300,380) rotate(-30)"/>
+  <use href="#botanicalLeaf" transform="translate(700,380) rotate(30)"/>
+  <use href="#botanicalLeaf" transform="translate(350,580) rotate(-45)" opacity="0.4"/>
+  <use href="#botanicalLeaf" transform="translate(650,580) rotate(45)" opacity="0.4"/>
+  <use href="#botanicalPetal" transform="translate(500,150) rotate(0)" opacity="0.5"/>
+  <use href="#botanicalPetal" transform="translate(500,150) rotate(45)" opacity="0.3"/>
+  <use href="#botanicalPetal" transform="translate(500,150) rotate(90)" opacity="0.3"/>
+  <use href="#botanicalPetal" transform="translate(500,150) rotate(135)" opacity="0.3"/>
+</svg>

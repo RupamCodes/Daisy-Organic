@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1200" width="800" height="1200">
+  <defs>
+    <linearGradient id="wsMobileBg" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#242126"/>
+      <stop offset="50%" stop-color="#2E2833"/>
+      <stop offset="100%" stop-color="#3D2A4A"/>
+    </linearGradient>
+    <radialGradient id="wsMobileGlow1" cx="50%" cy="25%" r="55%">
+      <stop offset="0%" stop-color="#59376B" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#59376B" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="wsMobileGlow2" cx="50%" cy="75%" r="50%">
+      <stop offset="0%" stop-color="#A83978" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#A83978" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="wsMobileTexture" width="4" height="4" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="0.4" fill="#FAF8F4" opacity="0.012"/>
+    </pattern>
+    <filter id="wsMobileShadow" x="-50%" y="-50%" width="200%" height="200%">
+      <feDropShadow dx="0" dy="30" stdDeviation="50" flood-color="#000000" flood-opacity="0.25"/>
+    </filter>
+  </defs>
+  
+  <rect width="800" height="1200" fill="url(#wsMobileBg)"/>
+  <rect width="800" height="1200" fill="url(#wsMobileTexture)"/>
+  <ellipse cx="400" cy="300" rx="500" ry="400" fill="url(#wsMobileGlow1)"/>
+  <ellipse cx="400" cy="900" rx="450" ry="350" fill="url(#wsMobileGlow2)"/>
+  
+  <g filter="url(#wsMobileShadow)">
+    <path d="M80,600 C80,600 20,800 250,950 C480,1100 720,1050 780,800 C840,550 680,600 680,600 L80,600 Z" 
+          fill="#1A181C" stroke="#59376B" stroke-width="1" opacity="0.9"/>
+    <path d="M150,650 C150,650 50,850 350,1000 C650,1150 800,1100 850,800 C900,500 750,650 750,650 L150,650 Z" 
+          fill="#242126" stroke="#A83978" stroke-width="0.5" opacity="0.6"/>
+    <path d="M250,600 C250,600 100,800 400,950 C700,1100 850,1000 900,750 C950,500 800,600 800,600 L250,600 Z" 
+          fill="#2E2833" stroke="none" opacity="0.4"/>
+  </g>
+  
+  <g stroke="#59376B" stroke-width="1" fill="none" opacity="0.25" stroke-linecap="round">
+    <line x1="80" y1="120" x2="350" y2="120"/>
+    <line x1="450" y1="120" x2="720" y2="120"/>
+    <line x1="80" y1="1000" x2="350" y2="1000"/>
+    <line x1="450" y1="1000" x2="720" y2="1000"/>
+  </g>
+  
+  <g stroke="#A83978" stroke-width="0.6" fill="none" opacity="0.15" stroke-linecap="round">
+    <line x1="150" y1="80" x2="150" y2="200"/>
+    <line x1="300" y1="80" x2="300" y2="200"/>
+    <line x1="500" y1="80" x2="500" y2="200"/>
+    <line x1="650" y1="80" x2="650" y2="200"/>
+    <line x1="150" y1="920" x2="150" y2="1040"/>
+    <line x1="300" y1="920" x2="300" y2="1040"/>
+    <line x1="500" y1="920" x2="500" y2="1040"/>
+    <line x1="650" y1="920" x2="650" y2="1040"/>
+  </g>
+  
+  <g transform="translate(700, 200)" opacity="0.15">
+    <path d="M0,0 C-15,-40 -45,-100 -25,-150 C-5,-200 30,-180 15,-130 C-5,-80 0,0 0,0" 
+          fill="none" stroke="#E6D9F2" stroke-width="1.5" stroke-linecap="round"/>
+    <ellipse cx="-15" cy="-130" rx="12" ry="20" fill="#59376B" opacity="0.3"/>
+  </g>
+  
+  <g stroke="#59376B" stroke-width="1.2" fill="none" opacity="0.2" stroke-linecap="square">
+    <path d="M80,80 L150,80 M80,80 L80,160"/>
+    <path d="M650,80 L720,80 M720,80 L720,160"/>
+    <path d="M80,960 L150,960 M80,960 L80,1040"/>
+    <path d="M650,960 L720,960 M720,960 L720,1040"/>
+  </g>
+  
+  <g opacity="0.15">
+    <rect x="60" y="220" width="680" height="100" fill="none" stroke="#E6D9F2" stroke-width="1" stroke-dasharray="10,20" rx="2"/>
+    <text x="400" y="290" text-anchor="middle" font-family="Manrope, sans-serif" font-size="14" fill="#E6D9F2" font-weight="500" letter-spacing="0.14em">
+      [Mobile Wholesale Headline Zone]
+    </text>
+  </g>
+  
+  <g opacity="0.12">
+    <rect x="80" y="350" width="640" height="90" fill="none" stroke="#A83978" stroke-width="0.5" stroke-dasharray="6,12" rx="2"/>
+    <text x="400" y="410" text-anchor="middle" font-family="Manrope, sans-serif" font-size="12" fill="#A83978" font-weight="400">
+      [Mobile B2B Invitation Copy Zone]
+    </text>
+  </g>
+  
+  <g opacity="0.18">
+    <rect x="250" y="500" width="300" height="60" fill="none" stroke="#A83978" stroke-width="1.5" stroke-dasharray="5,10" rx="4"/>
+    <text x="400" y="543" text-anchor="middle" font-family="Manrope, sans-serif" font-size="13" fill="#A83978" font-weight="500" letter-spacing="0.14em">
+      [Mobile Partnership CTA Zone]
+    </text>
+  </g>
+</svg>

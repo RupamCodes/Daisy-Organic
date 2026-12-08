@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" width="1000" height="1000">
+  <defs>
+    <style>
+      .decorative { fill: none; stroke: #59376B; stroke-width: 1; stroke-linecap: round; stroke-linejoin: round; opacity: 0.2; }
+      .decorative-accent { stroke: #A83978; opacity: 0.15; }
+      .decorative-sage { stroke: #C8D4BC; opacity: 0.12; }
+      .decorative-fill { fill: #E6D9F2; opacity: 0.3; }
+      .decorative-fill-accent { fill: #F0DCE7; opacity: 0.25; }
+      .decorative-fill-sage { fill: #E4E8DD; opacity: 0.2; }
+    </style>
+  </defs>
+  
+  <!-- Corner flourishes -->
+  <g class="decorative">
+    <!-- Top-left -->
+    <path d="M50,100 L50,50 L100,50"/>
+    <path d="M30,120 C30,80 80,30 120,30" stroke-width="0.8"/>
+    <!-- Top-right -->
+    <path d="M950,100 L950,50 L900,50"/>
+    <path d="M970,120 C970,80 920,30 880,30" stroke-width="0.8"/>
+    <!-- Bottom-left -->
+    <path d="M50,900 L50,950 L100,950"/>
+    <path d="M30,880 C30,920 80,970 120,970" stroke-width="0.8"/>
+    <!-- Bottom-right -->
+    <path d="M950,900 L950,950 L900,950"/>
+    <path d="M970,880 C970,920 920,970 880,970" stroke-width="0.8"/>
+  </g>
+  
+  <!-- Inline decorative elements -->
+  <g class="decorative">
+    <!-- Center diamond -->
+    <polygon points="500,400 530,430 500,460 470,430" stroke-width="0.8" opacity="0.15"/>
+    <!-- Center dots -->
+    <circle cx="500" cy="430" r="2" opacity="0.2"/>
+    <circle cx="470" cy="430" r="1.5" opacity="0.15"/>
+    <circle cx="530" cy="430" r="1.5" opacity="0.15"/>
+    <circle cx="500" cy="400" r="1.5" opacity="0.15"/>
+    <circle cx="500" cy="460" r="1.5" opacity="0.15"/>
+  </g>
+  
+  <!-- Floral accent elements -->
+  <g class="decorative-accent">
+    <g transform="translate(200, 200)">
+      <ellipse cx="0" cy="0" rx="15" ry="25" transform="rotate(0)"/>
+      <ellipse cx="0" cy="0" rx="15" ry="25" transform="rotate(45)"/>
+      <ellipse cx="0" cy="0" rx="15" ry="25" transform="rotate(90)"/>
+      <ellipse cx="0" cy="0" rx="15" ry="25" transform="rotate(135)"/>
+      <circle cx="0" cy="0" r="6"/>
+    </g>
+    <g transform="translate(800, 200)">
+      <ellipse cx="0" cy="0" rx="12" ry="20" transform="rotate(22.5)"/>
+      <ellipse cx="0" cy="0" rx="12" ry="20" transform="rotate(67.5)"/>
+      <ellipse cx="0" cy="0" rx="12" ry="20" transform="rotate(112.5)"/>
+      <ellipse cx="0" cy="0" rx="12" ry="20" transform="rotate(157.5)"/>
+      <circle cx="0" cy="0" r="5"/>
+    </g>
+    <g transform="translate(200, 800)">
+      <ellipse cx="0" cy="0" rx="12" ry="20" transform="rotate(22.5)"/>
+      <ellipse cx="0" cy="0" rx="12" ry="20" transform="rotate(67.5)"/>
+      <ellipse cx="0" cy="0" rx="12" ry="20" transform="rotate(112.5)"/>
+      <ellipse cx="0" cy="0" rx="12" ry="20" transform="rotate(157.5)"/>
+      <circle cx="0" cy="0" r="5"/>
+    </g>
+    <g transform="translate(800, 800)">
+      <ellipse cx="0" cy="0" rx="15" ry="25" transform="rotate(0)"/>
+      <ellipse cx="0" cy="0" rx="15" ry="25" transform="rotate(45)"/>
+      <ellipse cx="0" cy="0" rx="15" ry="25" transform="rotate(90)"/>
+      <ellipse cx="0" cy="0" rx="15" ry="25" transform="rotate(135)"/>
+      <circle cx="0" cy="0" r="6"/>
+    </g>
+  </g>
+  
+  <!-- Sage leaf elements -->
+  <g class="decorative-sage">
+    <g transform="translate(150, 500)">
+      <path d="M0,0 C-20,-30 -40,-50 -30,-80 C-20,-110 0,-120 20,-90 C40,-60 50,-20 30,0 C10,15 0,10 0,0" stroke-width="0.8"/>
+    </g>
+    <g transform="translate(850, 500)">
+      <path d="M0,0 C20,-30 40,-50 30,-80 C20,-110 0,-120 -20,-90 C-40,-60 -50,-20 -30,0 C-10,15 0,10 0,0" stroke-width="0.8"/>
+    </g>
+  </g>
+  
+  <!-- Subtle geometric markers -->
+  <g class="decorative" stroke-width="0.6" opacity="0.1">
+    <rect x="450" y="450" width="100" height="100" rx="2"/>
+    <rect x="465" y="465" width="70" height="70" rx="1"/>
+    <rect x="480" y="480" width="40" height="40" rx="1"/>
+  </g>
+</svg>

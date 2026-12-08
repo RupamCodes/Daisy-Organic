@@ -97,7 +97,7 @@ export function CollectionDiscoverySection() {
                   {/* Collection Content Overlay */}
                   <div className="absolute inset-0 flex flex-col justify-end p-8 lg:p-12 z-10">
                     <div className="space-y-4">
-                      <span className="eyebrow text-{collection.accentColor} font-ui uppercase tracking-wider">
+                      <span className={`eyebrow text-${collection.accentColor} font-ui uppercase tracking-wider`}>
                         {collection.title}
                       </span>
                       <h3 className="font-display font-light text-deep-orchid text-display-3 sm:text-display-2">
@@ -111,7 +111,7 @@ export function CollectionDiscoverySection() {
                       </p>
                       <a
                         href={collection.navHref}
-                        className="inline-flex items-center gap-2 mt-4 text-{collection.accentColor} font-ui font-medium text-sm hover:text-deep-orchid transition-colors"
+                        className={`inline-flex items-center gap-2 mt-4 text-${collection.accentColor} font-ui font-medium text-sm hover:text-deep-orchid transition-colors`}
                       >
                         {collection.navLabel}
                         <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.2" aria-hidden="true">

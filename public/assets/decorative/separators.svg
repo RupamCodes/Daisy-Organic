@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2000 400" width="2000" height="400">
+  <defs>
+    <style>
+      .separator-line { stroke: #59376B; fill: none; stroke-linecap: round; }
+      .separator-accent { stroke: #A83978; fill: none; stroke-linecap: round; }
+      .separator-sage { stroke: #C8D4BC; fill: none; stroke-linecap: round; }
+      .separator-subtle { stroke: #242126; fill: none; stroke-linecap: round; opacity: 0.16; }
+    </style>
+  </defs>
+  
+  <!-- Hairline rules -->
+  <g class="separator-subtle" stroke-width="1">
+    <line x1="100" y1="50" x2="1900" y2="50"/>
+    <line x1="100" y1="150" x2="1900" y2="150"/>
+    <line x1="100" y1="250" x2="1900" y2="250"/>
+    <line x1="100" y1="350" x2="1900" y2="350"/>
+  </g>
+  
+  <!-- Accent rules -->
+  <g class="separator-line" stroke-width="1.5">
+    <line x1="100" y1="80" x2="600" y2="80"/>
+    <line x1="1400" y1="80" x2="1900" y2="80"/>
+    <line x1="100" y1="220" x2="600" y2="220"/>
+    <line x1="1400" y1="220" x2="1900" y2="220"/>
+  </g>
+  
+  <!-- Campaign accent rules -->
+  <g class="separator-accent" stroke-width="2">
+    <line x1="600" y1="80" x2="1400" y2="80"/>
+    <line x1="600" y1="220" x2="1400" y2="220"/>
+  </g>
+  
+  <!-- Sage rules -->
+  <g class="separator-sage" stroke-width="1.5">
+    <line x1="100" y1="320" x2="600" y2="320"/>
+    <line x1="1400" y1="320" x2="1900" y2="320"/>
+  </g>
+  
+  <!-- Organic divider - single stem -->
+  <g transform="translate(1000, 120)" opacity="0.3">
+    <path d="M0,0 C-10,-30 -20,-60 0,-100 C20,-140 40,-120 20,-80 C0,-40 0,0 0,0" 
+          stroke="#59376B" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+    <ellipse cx="0" cy="-90" rx="12" ry="20" fill="#E6D9F2" opacity="0.5"/>
+  </g>
+  
+  <!-- Floral divider -->
+  <g transform="translate(1000, 260)" opacity="0.25">
+    <ellipse cx="-60" cy="0" rx="20" ry="12" fill="#A83978" transform="rotate(-20 -60 0)"/>
+    <ellipse cx="0" cy="0" rx="22" ry="14" fill="#E6D9F2"/>
+    <ellipse cx="60" cy="0" rx="20" ry="12" fill="#A83978" transform="rotate(20 60 0)"/>
+  </g>
+  
+  <!-- Leaf divider -->
+  <g transform="translate(1000, 370)" opacity="0.2">
+    <path d="M-50,0 C-50,-20 -30,-40 0,-40 C30,-40 50,-20 50,0 C50,20 30,40 0,40 C-30,40 -50,20 -50,0" 
+          fill="none" stroke="#C8D4BC" stroke-width="1.5" stroke-linecap="round"/>
+  </g>
+  
+  <!-- Corner accents for section boundaries -->
+  <g stroke="#59376B" stroke-width="1.5" fill="none" stroke-linecap="square" opacity="0.3">
+    <!-- Top section corners -->
+    <path d="M100,50 L200,50 M100,50 L100,150"/>
+    <path d="M1800,50 L1900,50 M1900,50 L1900,150"/>
+    <path d="M100,350 L200,350 M100,350 L100,250"/>
+    <path d="M1800,350 L1900,350 M1900,350 L1900,250"/>
+  </g>
+</svg>

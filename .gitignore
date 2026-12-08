@@ -20,6 +20,7 @@ test-results/
 
 # Logs and editor-local files
 *.log
+*.tsbuildinfo
 .vscode/
 .idea/
 

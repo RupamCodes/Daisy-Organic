@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 2000" width="1200" height="2000">
+  <defs>
+    <linearGradient id="mobileHeroBg" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FAF8F4"/>
+      <stop offset="50%" stop-color="#F0EBE3"/>
+      <stop offset="100%" stop-color="#E6D9F2"/>
+    </linearGradient>
+    <radialGradient id="mobileSoftGlow" cx="50%" cy="15%" r="70%">
+      <stop offset="0%" stop-color="#E6D9F2" stop-opacity="0.5"/>
+      <stop offset="100%" stop-color="#E6D9F2" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="mobileOrchidGlow" cx="50%" cy="85%" r="60%">
+      <stop offset="0%" stop-color="#59376B" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#59376B" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="mobileSoftShadow" x="-50%" y="-50%" width="200%" height="200%">
+      <feDropShadow dx="0" dy="30" stdDeviation="40" flood-color="#242126" flood-opacity="0.05"/>
+    </filter>
+    <clipPath id="mobileOrganicMask">
+      <path d="M600,100 C800,50 950,150 1050,350 C1150,600 1100,900 900,1100 C650,1350 300,1250 150,950 C-50,550 100,200 400,100 C550,50 600,100 Z"/>
+    </clipPath>
+  </defs>
+  
+  <!-- Base background -->
+  <rect width="1200" height="2000" fill="url(#mobileHeroBg)"/>
+  <ellipse cx="600" cy="300" rx="800" ry="500" fill="url(#mobileSoftGlow)"/>
+  <ellipse cx="600" cy="1700" rx="600" ry="400" fill="url(#mobileOrchidGlow)"/>
+  
+  <!-- Vertical fabric composition -->
+  <g filter="url(#mobileSoftShadow)">
+    <!-- Main vertical form -->
+    <path d="M200,700 C200,700 100,1000 300,1400 C500,1800 900,1800 1100,1400 C1300,1000 1200,700 1200,700 L200,700 Z" 
+          fill="#FFFFFF" stroke="#E6D9F2" stroke-width="1" opacity="0.95"/>
+    
+    <!-- Secondary drape -->
+    <path d="M300,900 C300,900 150,1250 400,1600 C650,1950 1050,1850 1150,1450 C1250,1050 1100,900 1100,900 L300,900 Z" 
+          fill="#FAF8F4" stroke="#E6D9F2" stroke-width="0.5" opacity="0.7"/>
+    
+    <!-- Subtle tertiary form -->
+    <path d="M500,800 C500,800 400,1100 600,1350 C800,1600 1000,1500 1100,1250 C1200,1000 1050,800 1050,800 L500,800 Z" 
+          fill="#F1EAE1" stroke="none" opacity="0.5"/>
+  </g>
+  
+  <!-- Botanical detail - single elegant stem -->
+  <g transform="translate(900, 500)" opacity="0.18">
+    <path d="M0,0 C-30,-80 -80,-180 -40,-300 C0,-400 50,-350 20,-250 C-20,-150 -30,-40 0,0" 
+          fill="none" stroke="#59376B" stroke-width="2.5" stroke-linecap="round"/>
+    <ellipse cx="-30" cy="-280" rx="25" ry="40" fill="#E6D9F2" opacity="0.6"/>
+    <ellipse cx="-40" cy="-320" rx="18" ry="28" fill="#A83978" opacity="0.4"/>
+  </g>
+  
+  <!-- Delicate petal scatter -->
+  <g opacity="0.1">
+    <ellipse cx="200" cy="400" rx="22" ry="14" fill="#E6D9F2" transform="rotate(-10 200 400)"/>
+    <ellipse cx="300" cy="550" rx="18" ry="11" fill="#F0DCE7" transform="rotate(20 300 550)"/>
+    <ellipse cx="150" cy="650" rx="15" ry="10" fill="#E6D9F2" transform="rotate(-30 150 650)"/>
+    <ellipse cx="950" cy="350" rx="20" ry="12" fill="#F0DCE7" transform="rotate(5 950 350)"/>
+    <ellipse cx="1000" cy="500" rx="16" ry="10" fill="#E6D9F2" transform="rotate(-15 1000 500)"/>
+    <ellipse cx="1050" cy="700" rx="14" ry="9" fill="#F0DCE7" transform="rotate(25 1050 700)"/>
+  </g>
+  
+  <!-- Stone surface base -->
+  <path d="M200,1400 C200,1400 150,1450 300,1520 C450,1590 700,1550 800,1480 C900,1410 800,1400 800,1400 L200,1400 Z" 
+        fill="#F1EAE1" stroke="#C8D4BC" stroke-width="0.5" opacity="0.4"/>
+  
+  <!-- Reserved space for product cutout (mobile) -->
+  <g opacity="0.1">
+    <rect x="250" y="250" width="700" height="500" fill="none" stroke="#59376B" stroke-width="2" stroke-dasharray="8,16" rx="4"/>
+    <text x="600" y="530" text-anchor="middle" font-family="Manrope, sans-serif" font-size="16" fill="#59376B" font-weight="500">
+      [Product Cutout Zone]
+    </text>
+  </g>
+  
+  <!-- Reserved space for headline (mobile) -->
+  <g opacity="0.08">
+    <rect x="80" y="80" width="1040" height="140" fill="none" stroke="#242126" stroke-width="1" stroke-dasharray="6,12" rx="2"/>
+    <text x="600" y="170" text-anchor="middle" font-family="Manrope, sans-serif" font-size="12" fill="#242126" font-weight="500">
+      [Hero Headline Zone — Cormorant Garamond]
+    </text>
+  </g>
+</svg>

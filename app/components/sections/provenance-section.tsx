@@ -1,8 +1,19 @@
 'use client';
 
 import { Reveal } from '@/components/animation/reveal';
+import Image from 'next/image';
+import { useState, useEffect } from 'react';
 
 export function ProvenanceSection() {
+  const [isMobile, setIsMobile] = useState(false);
+
+  useEffect(() => {
+    const checkMobile = () => setIsMobile(window.innerWidth < 1024);
+    checkMobile();
+    window.addEventListener('resize', checkMobile);
+    return () => window.removeEventListener('resize', checkMobile);
+  }, []);
+
   return (
     <section className="py-16 sm:py-24 bg-porcelain" id="provenance" aria-labelledby="provenance-title">
       <div className="container mx-auto px-4">
@@ -10,7 +21,7 @@ export function ProvenanceSection() {
           {/* Provenance Copy */}
           <Reveal className="provenance__copy">
             <p className="eyebrow mb-4 sm:mb-6">
-              <span className="eyebrow__index">05</span> Provenance
+              <span className="eyebrow__index">05</span> Brand Storytelling
             </p>
             <h2 className="display-2 text-deep-orchid mb-6" id="provenance-title">
               The honesty layer.
@@ -23,45 +34,39 @@ export function ProvenanceSection() {
             </blockquote>
           </Reveal>
 
-          {/* Provenance Panels */}
+          {/* Brand Storytelling Campaign Art */}
           <Reveal delay={0.15} className="provenance__panels">
-            <article className="provenance-panel mb-4 sm:mb-6">
-              <span className="text-xs text-secondary w-6 block mb-2" aria-hidden="true">01</span>
-              <div>
-                <h3 className="font-display font-light text-deep-orchid text-h3 mb-2">Seller-listed</h3>
-                <p className="text-sm text-secondary mb-2">
-                  Product identity, pack size and wholesale listing price are recorded from TradeIndia. These are
-                  marketplace statements, not audited facts.
-                </p>
-                <span className="text-xs px-2 py-1 bg-petal-magenta/10 text-petal-magenta font-ui text-xs rounded-sm">Recorded</span>
+            <div className="relative w-full">
+              {/* Desktop Campaign Image */}
+              <div className="hidden lg:block relative aspect-[20/13] overflow-hidden">
+                <Image
+                  src="/assets/campaigns/storytelling-desktop.svg"
+                  alt="Macro botanical composition with abstract leaf venation structures, cellular petal forms, seed pod textures in orchid and sage tones"
+                  fill
+                  priority={false}
+                  sizes="(max-width: 1440px) 100vw, 50vw"
+                  className="object-cover"
+                  quality={100}
+                />
               </div>
-            </article>
 
-            <article className="provenance-panel mb-4 sm:mb-6">
-              <span className="text-xs text-secondary w-6 block mb-2" aria-hidden="true">02</span>
-              <div>
-                <h3 className="font-display font-light text-deep-orchid text-h3 mb-2">Awaiting confirmation</h3>
-                <p className="text-sm text-secondary mb-2">
-                  Full INCI, directions, warnings, shelf life, consumer MRP, current stock and authorized pack
-                  photography are not available.
-                </p>
-                <span className="text-xs px-2 py-1 bg-deep-orchid/10 text-deep-orchid font-ui text-xs rounded-sm">
-                  Owner confirmation required
-                </span>
+              {/* Mobile Campaign Image */}
+              <div className="lg:hidden relative aspect-[4/7] overflow-hidden">
+                <Image
+                  src="/assets/campaigns/storytelling-mobile.svg"
+                  alt="Vertical macro botanical composition with vertical leaf venation, cellular forms, seed pod texture"
+                  fill
+                  priority={false}
+                  sizes="100vw"
+                  className="object-cover"
+                  quality={100}
+                />
               </div>
-            </article>
 
-            <article className="provenance-panel">
-              <span className="text-xs text-secondary w-6 block mb-2" aria-hidden="true">03</span>
-              <div>
-                <h3 className="font-display font-light text-deep-orchid text-h3 mb-2">Never invented</h3>
-                <p className="text-sm text-secondary mb-2">
-                  No certification, clinical evidence, dermatologist approval, reviews, manufacturing history or
-                  founder story is produced to fill a gap.
-                </p>
-                <span className="text-xs px-2 py-1 bg-petal-magenta/20 text-deep-orchid font-ui text-xs rounded-sm">Editorial rule</span>
+              <div className="absolute bottom-4 left-1/2 -translate-x-1/2 text-xs text-secondary font-ui">
+                A study in everyday care · 2026
               </div>
-            </article>
+            </div>
           </Reveal>
         </div>
       </div>

@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" width="1000" height="1000">
+  <defs>
+    <!-- Organic reveal mask - expands from center -->
+    <clipPath id="organicRevealMask">
+      <path d="M500,500 C500,500 500,500 500,500 C500,500 500,500 500,500 C500,500 500,500 500,500 Z"/>
+    </clipPath>
+    
+    <!-- Soft oval mask -->
+    <clipPath id="softOvalMask">
+      <ellipse cx="500" cy="500" rx="450" ry="350"/>
+    </clipPath>
+    
+    <!-- Asymmetric organic mask -->
+    <clipPath id="asymmetricMask">
+      <path d="M500,100 C650,50 800,150 900,350 C1050,650 950,900 700,1100 C400,1300 100,1100 50,700 C-50,300 200,50 500,100 Z"/>
+    </clipPath>
+    
+    <!-- Petal-shaped mask -->
+    <clipPath id="petalMask">
+      <path d="M500,100 C650,150 750,350 700,550 C650,750 500,900 500,900 C500,900 350,750 300,550 C250,350 350,150 500,100 Z"/>
+    </clipPath>
+    
+    <!-- Leaf-shaped mask -->
+    <clipPath id="leafMask">
+      <path d="M500,50 C520,150 580,300 550,450 C520,600 500,750 500,750 C500,750 480,600 450,450 C420,300 480,150 500,50 Z"/>
+    </clipPath>
+    
+    <!-- Circular gradient mask -->
+    <radialGradient id="circularFade" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="white" stop-opacity="1"/>
+      <stop offset="70%" stop-color="white" stop-opacity="1"/>
+      <stop offset="100%" stop-color="white" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  
+  <!-- Preview of masks (for reference) -->
+  <g fill="none" stroke="#59376B" stroke-width="2" opacity="0.5">
+    <!-- Soft oval -->
+    <use href="#softOvalMask" transform="translate(-1200,0)"/>
+    <text x="-700" y="500" text-anchor="middle" font-family="Manrope, sans-serif" font-size="14" fill="#59376B">Soft Oval</text>
+    
+    <!-- Asymmetric -->
+    <use href="#asymmetricMask" transform="translate(0,0)"/>
+    <text x="500" y="500" text-anchor="middle" font-family="Manrope, sans-serif" font-size="14" fill="#59376B">Asymmetric</text>
+    
+    <!-- Petal -->
+    <use href="#petalMask" transform="translate(1200,0)"/>
+    <text x="1700" y="500" text-anchor="middle" font-family="Manrope, sans-serif" font-size="14" fill="#59376B">Petal</text>
+    
+    <!-- Leaf -->
+    <use href="#leafMask" transform="translate(2400,0)"/>
+    <text x="2900" y="500" text-anchor="middle" font-family="Manrope, sans-serif" font-size="14" fill="#59376B">Leaf</text>
+  </g>
+  
+  <!-- Circular fade preview -->
+  <circle cx="4100" cy="500" r="400" fill="url(#circularFade)"/>
+  <text x="4100" y="505" text-anchor="middle" font-family="Manrope, sans-serif" font-size="14" fill="#59376B">Circular Fade</text>
+</svg>

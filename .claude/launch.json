@@ -1,0 +1,19 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "Daisy Organic Dev Server",
+      "runtimeExecutable": "pnpm",
+      "runtimeArgs": ["dev", "-p", "3019"],
+      "port": 3019,
+      "cwd": "/Users/rupamdolui/daisy-organic",
+      "url": "http://127.0.0.1:3019",
+      "description": "Daisy Organic Next.js development server on port 3019"
+    },
+    {
+      "name": "Daisy Organic Attach",
+      "url": "http://127.0.0.1:3019",
+      "description": "Attach browser preview to the already-running dev server on 3019"
+    }
+  ]
+}

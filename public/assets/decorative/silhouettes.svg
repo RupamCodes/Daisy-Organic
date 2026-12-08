@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2000 1000" width="2000" height="1000">
+  <defs>
+    <style>
+      .silhouette { fill: #59376B; opacity: 0.15; }
+      .silhouette-accent { fill: #A83978; opacity: 0.12; }
+      .silhouette-sage { fill: #C8D4BC; opacity: 0.1; }
+    </style>
+  </defs>
+  
+  <!-- Tube/product silhouette variations -->
+  <g class="silhouette">
+    <!-- Standard tube -->
+    <path d="M200,700 L200,200 C200,150 240,100 300,100 L400,100 C460,100 500,150 500,200 L500,700 Z"/>
+    <ellipse cx="350" cy="150" rx="50" ry="15"/>
+    <ellipse cx="350" cy="200" rx="50" ry="10"/>
+    
+    <!-- Tube with cap -->
+    <path d="M700,700 L700,180 C700,130 740,80 800,80 L860,80 C920,80 960,130 960,180 L960,700 Z"/>
+    <rect x="720" y="100" width="220" height="80" rx="5"/>
+    <ellipse cx="830" cy="160" rx="50" ry="15"/>
+    
+    <!-- Lotion bottle -->
+    <path d="M1200,700 L1200,250 C1200,200 1250,150 1300,150 L1400,150 C1450,150 1500,200 1500,250 L1500,700 Z"/>
+    <rect x="1250" y="170" width="200" height="80" rx="8"/>
+    <circle cx="1350" cy="190" r="20"/>
+    
+    <!-- Shampoo bottle -->
+    <path d="M1700,700 L1700,150 C1700,100 1760,50 1820,50 L1920,50 C1980,50 2040,100 2040,150 L2040,700 Z"/>
+    <ellipse cx="1870" cy="100" rx="60" ry="20"/>
+  </g>
+  
+  <!-- Botanical silhouettes -->
+  <g class="silhouette-accent">
+    <!-- Single flower -->
+    <g transform="translate(350, 300)">
+      <ellipse cx="0" cy="-100" rx="30" ry="50" transform="rotate(0)"/>
+      <ellipse cx="0" cy="-100" rx="30" ry="50" transform="rotate(45)"/>
+      <ellipse cx="0" cy="-100" rx="30" ry="50" transform="rotate(90)"/>
+      <ellipse cx="0" cy="-100" rx="30" ry="50" transform="rotate(135)"/>
+      <circle cx="0" cy="-100" r="15"/>
+      <path d="M0,0 C-10,-50 -20,-100 0,-100" stroke="#A83978" stroke-width="3" fill="none" opacity="0.12" stroke-linecap="round"/>
+    </g>
+    
+    <!-- Branch with leaves -->
+    <g transform="translate(900, 400)">
+      <path d="M0,0 C-20,-50 -50,-120 -30,-200 C-10,-280 30,-260 10,-180 C-10,-100 0,0 0,0" 
+            stroke="#A83978" stroke-width="4" fill="none" opacity="0.12" stroke-linecap="round"/>
+      <ellipse cx="-40" cy="-180" rx="20" ry="35" transform="rotate(-30 -40 -180)"/>
+      <ellipse cx="30" cy="-160" rx="18" ry="32" transform="rotate(25 30 -160)"/>
+      <ellipse cx="-20" cy="-240" rx="15" ry="28" transform="rotate(-20 -20 -240)"/>
+    </g>
+    
+    <!-- Petal scatter -->
+    <g transform="translate(1500, 300)">
+      <ellipse cx="0" cy="0" rx="25" ry="15" transform="rotate(-15)"/>
+      <ellipse cx="60" cy="-40" rx="20" ry="12" transform="rotate(30 60 -40)"/>
+      <ellipse cx="-50" cy="30" rx="18" ry="11" transform="rotate(-40 -50 30)"/>
+      <ellipse cx="100" cy="20" rx="16" ry="10" transform="rotate(20 100 20)"/>
+    </g>
+  </g>
+  
+  <!-- Sage botanical silhouettes -->
+  <g class="silhouette-sage">
+    <!-- Leaf forms -->
+    <g transform="translate(200, 700)">
+      <path d="M0,0 C-30,-40 -60,-70 -50,-120 C-40,-170 0,-180 20,-140 C40,-100 70,-50 50,0 C30,30 0,20 0,0" 
+            fill="#C8D4BC" opacity="0.1"/>
+      <path d="M0,0 C30,-40 60,-70 50,-120 C40,-170 0,-180 -20,-140 C-40,-100 -70,-50 -50,0 C-30,30 0,20 0,0" 
+            fill="#C8D4BC" opacity="0.08"/>
+    </g>
+    
+    <g transform="translate(1000, 750)">
+      <path d="M0,0 C-25,-35 -50,-60 -40,-100 C-30,-140 0,-150 15,-120 C30,-90 55,-45 40,0 C25,25 0,15 0,0" 
+            fill="#C8D4BC" opacity="0.1"/>
+    </g>
+    
+    <g transform="translate(1700, 700)">
+      <path d="M0,0 C-30,-40 -60,-70 -50,-120 C-40,-170 0,-180 20,-140 C40,-100 70,-50 50,0 C30,30 0,20 0,0" 
+            fill="#C8D4BC" opacity="0.08"/>
+    </g>
+  </g>
+</svg>
