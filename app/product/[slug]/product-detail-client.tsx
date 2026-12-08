@@ -7,7 +7,7 @@ import { QuantityControl } from '@/components/ui/quantity-control';
 import { Accordion } from '@/components/ui/accordion';
 import { Tabs } from '@/components/ui/tabs';
 import { useCart } from '@/domains/commerce/provider';
-import { motion } from 'framer-motion';
+import { Reveal } from '@/components/animation/reveal';
 import Image from 'next/image';
 import { formatPriceMinor } from '@/lib/utils';
 
@@ -215,11 +215,7 @@ export function ProductDetailClient({ product }: ProductDetailClientProps) {
 
           {/* Product Info */}
           <div>
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5 }}
-            >
+            <Reveal delay={0.1}>
               {/* Category */}
               <p className="text-petal-magenta text-sm font-ui uppercase tracking-wider mb-2">
                 {product.category.replace('-', ' ').toUpperCase()}
@@ -273,17 +269,12 @@ export function ProductDetailClient({ product }: ProductDetailClientProps) {
 
               {/* Product Tabs */}
               <Tabs tabs={tabs} />
-            </motion.div>
+            </Reveal>
 
             {/* Accordions */}
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.2 }}
-              className="mt-8"
-            >
+            <Reveal delay={0.2}>
               <Accordion items={accordionItems} />
-            </motion.div>
+            </Reveal>
           </div>
         </div>
       </div>

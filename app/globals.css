@@ -90,6 +90,26 @@
   --text-label: 0.75rem;
   --text-micro: 0.6875rem;
 
+  /* Additional color accents for product-specific theming */
+  --color-rose: #A6506C;
+  --color-mineral-cyan: #2E7784;
+  --color-deep-sage: #5E7054;
+  --color-accent-p001-soft: rgba(168, 57, 120, 0.1);
+  --color-accent-p002-soft: rgba(166, 80, 108, 0.1);
+  --color-accent-p003-soft: rgba(46, 119, 132, 0.1);
+  --color-accent-p004-soft: rgba(89, 55, 107, 0.1);
+  --color-accent-p005-soft: rgba(94, 112, 84, 0.1);
+  --color-product-accent-p001: #A83978;
+  --color-product-accent-p002: #A6506C;
+  --color-product-accent-p003: #2E7784;
+  --color-product-accent-p004: #59376B;
+  --color-product-accent-p005: #5E7054;
+
+  /* Button campaign variant */
+  --color-action-campaign-bg: var(--color-deep-orchid);
+  --color-action-campaign-text: var(--color-porcelain);
+  --color-action-campaign-hover: #452A54;
+
   /* Letter spacing */
   --tracking-tightest: -0.035em;
   --tracking-tight: -0.02em;
@@ -102,6 +122,21 @@
 
   /* Shadows */
   --shadow-dialog: 0 30px 100px rgba(20, 17, 22, 0.24);
+
+  /* Motion tokens (from creative-lab motion-choreography.md) */
+  --motion-duration-instant: 0ms;
+  --motion-duration-fast: 180ms;
+  --motion-duration-base: 420ms;
+  --motion-duration-editorial: 600ms;
+  --motion-duration-hero: 900ms;
+  --motion-duration-cinematic: 1400ms;
+
+  --motion-ease-standard: cubic-bezier(0.22, 1, 0.36, 1);
+  --motion-ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --motion-ease-exit: cubic-bezier(0.4, 0, 1, 1);
+
+  --motion-stagger-line: 110ms;
+  --motion-stagger-item: 60ms;
 }
 
 @utility z-header {
@@ -126,6 +161,162 @@
 
 @utility tracking-tight {
   letter-spacing: -0.02em;
+}
+
+/* Editorial typography classes */
+@utility font-display {
+  font-family: var(--font-display);
+}
+
+@utility font-ui {
+  font-family: var(--font-ui);
+}
+
+@utility text-display-1 {
+  font-size: var(--text-display-1);
+  line-height: 1.1;
+  letter-spacing: var(--tracking-tightest);
+}
+
+@utility text-display-2 {
+  font-size: var(--text-display-2);
+  line-height: 1.15;
+  letter-spacing: var(--tracking-tight);
+}
+
+@utility text-display-3 {
+  font-size: var(--text-display-3);
+  line-height: 1.2;
+}
+
+@utility text-h1 {
+  font-size: var(--text-h1);
+  line-height: 1.15;
+}
+
+@utility text-h2 {
+  font-size: var(--text-h2);
+  line-height: 1.2;
+}
+
+@utility text-h3 {
+  font-size: var(--text-h3);
+  line-height: 1.25;
+}
+
+@utility text-body-large {
+  font-size: var(--text-body-large);
+  line-height: 1.6;
+}
+
+@utility text-body {
+  font-size: var(--text-body);
+  line-height: 1.62;
+}
+
+@utility text-label {
+  font-size: var(--text-label);
+  font-weight: 500;
+  line-height: 1.3;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* D02 typography utilities - display levels and dot separators */
+@utility display-1 {
+  font-size: var(--text-display-1);
+  line-height: 1.1;
+  letter-spacing: var(--tracking-tightest);
+}
+
+@utility display-2 {
+  font-size: var(--text-display-2);
+  line-height: 1.15;
+  letter-spacing: var(--tracking-tight);
+}
+
+@utility text-display-1 {
+  font-size: var(--text-display-1);
+  line-height: 1.1;
+  letter-spacing: var(--tracking-tightest);
+}
+
+@utility text-display-2 {
+  font-size: var(--text-display-2);
+  line-height: 1.15;
+  letter-spacing: var(--tracking-tight);
+}
+
+@utility dot {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  background-color: var(--color-editorial-ink);
+  border-radius: 50%;
+}
+
+/* Motion utility classes */
+@utility motion-duration-fast {
+  transition-duration: var(--motion-duration-fast);
+}
+
+@utility motion-duration-base {
+  transition-duration: var(--motion-duration-base);
+}
+
+@utility motion-duration-editorial {
+  transition-duration: var(--motion-duration-editorial);
+}
+
+@utility motion-ease-standard {
+  transition-timing-function: var(--motion-ease-standard);
+}
+
+@utility motion-ease-in-out {
+  transition-timing-function: var(--motion-ease-in-out);
+}
+
+@utility motion-ease-exit {
+  transition-timing-function: var(--motion-ease-exit);
+}
+
+/* Eyebrow typography */
+.eyebrow {
+  font-size: var(--text-label);
+  line-height: 1.3;
+  color: var(--color-secondary);
+}
+
+.eyebrow__index {
+  color: var(--color-deep-orchid);
+}
+
+.eyebrow__index::before {
+  content: '';
+  margin-right: 0.25em;
+}
+
+/* Safe progressive-enhancement reveal.
+   Essential content is fully visible by default (opacity: 1) so a JS failure,
+   missing hydration, or reduced-motion still leaves the page readable. The
+   entrance is a subtle transform-only slide; opacity is never gated at 0. */
+.daisy-reveal {
+  opacity: 1;
+  transform: translateY(24px);
+  transition: transform 0.6s ease-out, opacity 0.6s ease-out;
+  will-change: transform;
+}
+
+.daisy-reveal-revealed {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .daisy-reveal {
+    transform: none;
+    transition: none;
+  }
 }
 
 @layer base {

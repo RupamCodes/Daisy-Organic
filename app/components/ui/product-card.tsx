@@ -1,19 +1,21 @@
 import Link from 'next/link';
 import Image from 'next/image';
 import { Product } from '@/domains/products/types';
-import { CartItem } from '@/domains/commerce/types';
 import { useCart } from '@/domains/commerce/provider';
 import { Button } from './button';
 import { ShoppingBag } from 'lucide-react';
-import { motion } from 'framer-motion';
 
 interface ProductCardProps {
   product: Product;
   showQuickView?: boolean;
-  animationProps?: object;
 }
 
-export function ProductCard({ product, showQuickView = true, animationProps }: ProductCardProps) {
+/**
+ * A card is always visible by default. Entrance/reveal animation is owned by
+ * the section that renders it (see Reveal), never by opacity-gating inside the
+ * card, so a card can never render blank.
+ */
+export function ProductCard({ product, showQuickView = true }: ProductCardProps) {
   const { addToCart, canAddMore } = useCart();
 
   const handleAddToCart = () => {
@@ -31,13 +33,7 @@ export function ProductCard({ product, showQuickView = true, animationProps }: P
   const accentColor = productAccentColor[product.id as keyof typeof productAccentColor] || 'bg-deep-orchid';
 
   return (
-    <motion.div
-      className="group relative"
-      initial={{ opacity: 0, y: 20 }}
-      animate={{ opacity: 1, y: 0 }}
-      exit={{ opacity: 0, y: -20 }}
-      transition={{ duration: 0.3 }}
-    >
+    <div className="group relative">
       <div className="bg-porcelain border border-border-subtle rounded-none shadow-sm hover:shadow-md transition-shadow">
         <Link href={`/product/${product.slug}`} className="block">
           <div className="aspect-[4/5] w-full overflow-hidden relative">
@@ -98,6 +94,6 @@ export function ProductCard({ product, showQuickView = true, animationProps }: P
           </div>
         )}
       </div>
-    </motion.div>
+    </div>
   );
 }

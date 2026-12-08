@@ -1,78 +1,137 @@
 export function Footer() {
   return (
-    <footer
-      className="bg-porcelain border-t border-border-subtle py-8 sm:py-12"
-      role="contentinfo"
-    >
+    <footer className="bg-porcelain border-t border-border-subtle" role="contentinfo">
       <div className="container mx-auto px-4">
-        {/* Wordmark */}
-        <div className="mb-6">
-          <h2 className="text-deep-orchid font-display text-2xl sm:text-3xl font-light tracking-tightest">
+        {/* Footer Top Content */}
+        <div className="pt-12 pb-8">
+          <h3 className="font-display font-light text-deep-orchid text-h3 mb-4">Signature</h3>
+          <p className="text-secondary text-sm leading-relaxed mb-6">
+            A contemporary botanical study, made for the ordinary ritual.
+          </p>
+
+          <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3">
+            {/* Collection */}
+            <div>
+              <span className="text-xs text-secondary font-ui mb-3 block">Collection</span>
+              <ul className="space-y-2">
+                <li>
+                  <a
+                    href="/shop"
+                    className="text-editorial-ink text-sm font-ui hover:text-deep-orchid transition-colors"
+                  >
+                    All studies
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="/product/anti-pimple-cream"
+                    className="text-editorial-ink text-sm font-ui hover:text-deep-orchid transition-colors"
+                  >
+                    P001 · Anti Pimple Cream
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="/product/anti-acne-cream"
+                    className="text-editorial-ink text-sm font-ui hover:text-deep-orchid transition-colors"
+                  >
+                    P003 · Anti Acne
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="/product/hair-fall-resistance-shampoo"
+                    className="text-editorial-ink text-sm font-ui hover:text-deep-orchid transition-colors"
+                  >
+                    P005 · Hair
+                  </a>
+                </li>
+              </ul>
+            </div>
+
+            {/* House */}
+            <div>
+              <span className="text-xs text-secondary font-ui mb-3 block">House</span>
+              <ul className="space-y-2">
+                <li>
+                  <a
+                    href="#practice"
+                    className="text-editorial-ink text-sm font-ui hover:text-deep-orchid transition-colors"
+                  >
+                    Our practice
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="#provenance"
+                    className="text-editorial-ink text-sm font-ui hover:text-deep-orchid transition-colors"
+                  >
+                    Provenance
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="#wholesale"
+                    className="text-editorial-ink text-sm font-ui hover:text-deep-orchid transition-colors"
+                  >
+                    Wholesale
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="/cart"
+                    className="text-editorial-ink text-sm font-ui hover:text-deep-orchid transition-colors"
+                  >
+                    Demonstration bag
+                  </a>
+                </li>
+              </ul>
+            </div>
+
+            {/* Concept */}
+            <div>
+              <span className="text-xs text-secondary font-ui mb-3 block">Concept only</span>
+              <p className="text-secondary text-xs leading-relaxed mb-3">
+                Independent concept study. Not an official store. No products are for sale.
+              </p>
+              <ul className="space-y-2">
+                <li>
+                  <a
+                    href="/cart"
+                    className="text-editorial-ink text-sm font-ui hover:text-deep-orchid transition-colors"
+                  >
+                    Demonstration bag
+                  </a>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        {/* Signature Wordmark */}
+        <div className="text-center py-8 mb-4" aria-hidden="true">
+          <h2
+            className="font-display font-light"
+            style={{
+              fontSize: 'clamp(2rem, 8vw, 8rem)',
+              lineHeight: 1,
+              letterSpacing: 'var(--tracking-tightest)',
+            }}
+          >
             DAISY
           </h2>
         </div>
 
-        {/* Footer Content */}
-        <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3">
-          {/* Brand Story */}
-          <div>
-            <h3 className="text-editorial-ink font-ui font-medium text-sm uppercase tracking-wider mb-3">
-              About
-            </h3>
-            <p className="text-secondary text-sm leading-relaxed">
-              Daisy Organic is a demonstration project associated with Rupnagar Organics in West Bengal, India.
-              This is an unofficial private showcase for editorial beauty commerce.
-            </p>
-          </div>
-
-          {/* Quick Links */}
-          <div>
-            <h3 className="text-editorial-ink font-ui font-medium text-sm uppercase tracking-wider mb-3">
-              Navigate
-            </h3>
-            <ul className="space-y-2">
-              <li>
-                <a href="/shop" className="text-secondary hover:text-deep-orchid transition-colors text-sm">
-                  Shop Products
-                </a>
-              </li>
-              <li>
-                <a href="/about" className="text-secondary hover:text-deep-orchid transition-colors text-sm">
-                  About This Demo
-                </a>
-              </li>
-            </ul>
-          </div>
-
-          {/* Legal */}
-          <div>
-            <h3 className="text-editorial-ink font-ui font-medium text-sm uppercase tracking-wider mb-3">
-              Legal
-            </h3>
-            <ul className="space-y-2">
-              <li>
-                <a href="/privacy" className="text-secondary hover:text-deep-orchid transition-colors text-sm">
-                  Privacy Policy
-                </a>
-              </li>
-              <li>
-                <a href="/terms" className="text-secondary hover:text-deep-orchid transition-colors text-sm">
-                  Terms of Use
-                </a>
-              </li>
-            </ul>
-          </div>
-        </div>
-
-        {/* Divider */}
-        <div className="mt-8 border-t border-border-subtle pt-6">
-          <p className="text-secondary text-xs leading-relaxed">
-            © 2026 Rupnagar Organics. All rights reserved. Daisy Organic is an unofficial private
-            demonstration and does not imply endorsement, authorization or current business operation.
+        {/* Legal */}
+        <div className="border-t border-border-subtle pt-6">
+          <p className="text-secondary text-xs leading-relaxed mb-2">
+            Independent, unofficial concept study. Not affiliated with or authorized by Rupnagar Organics or Daisy
+            Organic. The DAISY name and any related marks belong to their respective owners. Product information is
+            unverified; imagery is pending authorization. No products are offered for sale and no genuine order or
+            payment can be placed.
           </p>
-          <p className="mt-1 text-secondary text-xs leading-relaxed">
-            This demonstration contains synthetic pricing and placeholder imagery. No real products or payments
-            are involved. For genuine Daisy Organic products, visit the authenticated brand source.
+          <p className="text-secondary text-xs leading-relaxed">
+            Concept direction · Synthetic demos · 2026
           </p>
         </div>
       </div>

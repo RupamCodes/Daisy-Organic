@@ -28,6 +28,7 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
       outline: 'border border-action-secondary-border bg-transparent text-action-secondary-text hover:bg-action-secondary-bg',
       ghost: 'hover:bg-action-secondary-bg hover:text-action-secondary-text',
       destructive: 'bg-status-error text-status-error-foreground hover:bg-status-error/90',
+      campaign: 'bg-action-campaign-bg text-action-campaign-text hover:bg-action-campaign-hover',
     };
 
     const sizeStyles = {
