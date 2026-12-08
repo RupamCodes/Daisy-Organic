@@ -1,0 +1,310 @@
+{
+  "$schema": "https://design-tokens.github.io/community-group/format/",
+  "meta": {
+    "name": "Daisy Organic — D02 concept design tokens",
+    "version": "0.1.0",
+    "status": "concept-proposal-not-owner-approved",
+    "date": "2026-12-08",
+    "phase": "D02",
+    "note": "Unofficial concept tokens for a private design prototype. Not the official Daisy Organic identity. Product accent assignments are provisional art direction, not packaging claims. Values are suitable for translation to CSS custom properties and a future Tailwind theme.",
+    "sourceOfTruth": "docs/design/design-tokens.json",
+    "cssCounterpart": "review/prototypes/d02/assets/css/tokens.css"
+  },
+  "color": {
+    "primitive": {
+      "porcelain": { "$type": "color", "$value": "#FAF8F4", "$description": "Primary page surface; derived from white tube stock and the D01 palette." },
+      "paper": { "$type": "color", "$value": "#F1EAE1", "$description": "Secondary editorial surface." },
+      "softLilac": { "$type": "color", "$value": "#E6D9F2", "$description": "D01 palette; tint panels." },
+      "deepOrchid": { "$type": "color", "$value": "#59376B", "$description": "D01 palette; primary brand accent." },
+      "botanicalSage": { "$type": "color", "$value": "#C8D4BC", "$description": "D01 palette; botanical secondary." },
+      "petalMagenta": { "$type": "color", "$value": "#A83978", "$description": "D01 palette; campaign accent." },
+      "editorialInk": { "$type": "color", "$value": "#242126", "$description": "D01 palette; primary text and inverse surface." },
+      "sageWash": { "$type": "color", "$value": "#EEF0E7", "$description": "Derived tint for provenance surfaces." },
+      "rose": { "$type": "color", "$value": "#A6506C", "$description": "Provisional P002 product accent, derived from the observed pink butterfly graphics." },
+      "mineralCyan": { "$type": "color", "$value": "#2E7784", "$description": "Provisional P003 product accent, derived from the observed cyan-blue graphics. Not a global brand colour." },
+      "deepSage": { "$type": "color", "$value": "#5E7054", "$description": "Provisional P005 product accent. No packaging observation exists; this is not a packaging claim." },
+      "success": { "$type": "color", "$value": "#2F6B4F" },
+      "warning": { "$type": "color", "$value": "#8A5A18" },
+      "error": { "$type": "color", "$value": "#9B2C2C" },
+      "disabled": { "$type": "color", "$value": "#8A8385" },
+      "white": { "$type": "color", "$value": "#FFFFFF" },
+      "black": { "$type": "color", "$value": "#000000" }
+    },
+    "semantic": {
+      "surface": {
+        "primary": { "$type": "color", "$value": "{color.primitive.porcelain}" },
+        "secondary": { "$type": "color", "$value": "{color.primitive.paper}" },
+        "editorial": { "$type": "color", "$value": "{color.primitive.softLilac}" },
+        "provenance": { "$type": "color", "$value": "{color.primitive.sageWash}" },
+        "orchid": { "$type": "color", "$value": "{color.primitive.deepOrchid}" },
+        "inverse": { "$type": "color", "$value": "{color.primitive.editorialInk}" },
+        "sage": { "$type": "color", "$value": "{color.primitive.botanicalSage}" },
+        "disabled": { "$type": "color", "$value": "{color.primitive.disabled}" }
+      },
+      "text": {
+        "primary": { "$type": "color", "$value": "{color.primitive.editorialInk}" },
+        "secondary": { "$type": "color", "$value": "#5E5661" },
+        "muted": { "$type": "color", "$value": "#6E666F", "$description": "Use on Porcelain or Paper only. Do not use on Soft Lilac for normal text." },
+        "inverse": { "$type": "color", "$value": "{color.primitive.porcelain}" },
+        "inverseMuted": { "$type": "color", "$value": "#D8CFD9" },
+        "link": { "$type": "color", "$value": "{color.primitive.deepOrchid}" },
+        "linkHover": { "$type": "color", "$value": "{color.primitive.petalMagenta}" },
+        "disabled": { "$type": "color", "$value": "{color.primitive.disabled}" }
+      },
+      "action": {
+        "primaryBackground": { "$type": "color", "$value": "{color.primitive.deepOrchid}" },
+        "primaryText": { "$type": "color", "$value": "{color.primitive.porcelain}" },
+        "primaryHover": { "$type": "color", "$value": "#452A54" },
+        "secondaryBorder": { "$type": "color", "$value": "{color.primitive.editorialInk}" },
+        "secondaryText": { "$type": "color", "$value": "{color.primitive.editorialInk}" },
+        "secondaryHover": { "$type": "color", "$value": "{color.primitive.softLilac}" },
+        "campaignBackground": { "$type": "color", "$value": "{color.primitive.petalMagenta}" },
+        "campaignText": { "$type": "color", "$value": "{color.primitive.porcelain}" },
+        "disabledBackground": { "$type": "color", "$value": "#E6E0D8" },
+        "disabledText": { "$type": "color", "$value": "{color.primitive.disabled}" }
+      },
+      "border": {
+        "subtle": { "$type": "color", "$value": "rgba(36, 33, 38, 0.16)" },
+        "strong": { "$type": "color", "$value": "rgba(36, 33, 38, 0.42)" },
+        "inverseSubtle": { "$type": "color", "$value": "rgba(250, 248, 244, 0.26)" },
+        "inverseStrong": { "$type": "color", "$value": "rgba(250, 248, 244, 0.62)" }
+      },
+      "focus": {
+        "ring": { "$type": "color", "$value": "{color.primitive.petalMagenta}" },
+        "ringOnDark": { "$type": "color", "$value": "{color.primitive.softLilac}" },
+        "offset": { "$type": "color", "$value": "{color.primitive.porcelain}" },
+        "offsetDark": { "$type": "color", "$value": "{color.primitive.editorialInk}" }
+      },
+      "status": {
+        "success": { "$type": "color", "$value": "{color.primitive.success}" },
+        "successSurface": { "$type": "color", "$value": "#E7F0E9" },
+        "warning": { "$type": "color", "$value": "{color.primitive.warning}" },
+        "warningSurface": { "$type": "color", "$value": "#F4ECDD" },
+        "error": { "$type": "color", "$value": "{color.primitive.error}" },
+        "errorSurface": { "$type": "color", "$value": "#F3E4E2" },
+        "info": { "$type": "color", "$value": "{color.primitive.deepOrchid}" },
+        "infoSurface": { "$type": "color", "$value": "{color.primitive.softLilac}" }
+      },
+      "selection": {
+        "background": { "$type": "color", "$value": "{color.primitive.softLilac}" },
+        "text": { "$type": "color", "$value": "{color.primitive.editorialInk}" }
+      },
+      "overlay": {
+        "backdrop": { "$type": "color", "$value": "rgba(20, 17, 22, 0.58)" }
+      }
+    },
+    "productAccent": {
+      "P001": {
+        "name": "Petal Magenta",
+        "value": { "$type": "color", "$value": "#A83978" },
+        "soft": { "$type": "color", "$value": "#F0DCE7" },
+        "evidence": "Prior D01 observation: 50 g white tube with purple-magenta graphics.",
+        "status": "provisional-art-direction"
+      },
+      "P002": {
+        "name": "Rose",
+        "value": { "$type": "color", "$value": "#A6506C" },
+        "soft": { "$type": "color", "$value": "#F2DFE4" },
+        "evidence": "Prior D01 observation: 50 g white tube with pink butterfly graphics.",
+        "status": "provisional-art-direction"
+      },
+      "P003": {
+        "name": "Mineral Cyan",
+        "value": { "$type": "color", "$value": "#2E7784" },
+        "soft": { "$type": "color", "$value": "#DDECEC" },
+        "evidence": "Prior D01 observation: 50 g white tube with cyan-blue graphics. Product-specific accent only.",
+        "status": "provisional-art-direction"
+      },
+      "P004": {
+        "name": "Deep Orchid",
+        "value": { "$type": "color", "$value": "#59376B" },
+        "soft": { "$type": "color", "$value": "#E6D9F2" },
+        "evidence": "Prior D01 observation: 50 g white tube with dark purple dotted graphics.",
+        "status": "provisional-art-direction"
+      },
+      "P005": {
+        "name": "Deep Sage",
+        "value": { "$type": "color", "$value": "#5E7054" },
+        "soft": { "$type": "color", "$value": "#E4E8DD" },
+        "evidence": "No packaging observation exists. Provisional accent; must not be described as packaging evidence.",
+        "status": "speculative-art-direction-pending-packshot"
+      }
+    }
+  },
+  "contrast": {
+    "standard": "WCAG 2.2 AA where used for text",
+    "checks": [
+      { "foreground": "#242126", "background": "#FAF8F4", "ratio": 14.99, "usage": "Primary text on Porcelain", "result": "AAA" },
+      { "foreground": "#242126", "background": "#F1EAE1", "ratio": 13.33, "usage": "Primary text on Paper", "result": "AAA" },
+      { "foreground": "#242126", "background": "#E6D9F2", "ratio": 11.79, "usage": "Primary text on Soft Lilac", "result": "AAA" },
+      { "foreground": "#242126", "background": "#C8D4BC", "ratio": 10.3, "usage": "Primary text on Botanical Sage", "result": "AAA" },
+      { "foreground": "#FAF8F4", "background": "#242126", "ratio": 14.99, "usage": "Inverse text on Editorial Ink", "result": "AAA" },
+      { "foreground": "#FAF8F4", "background": "#59376B", "ratio": 9.07, "usage": "Inverse text and buttons on Deep Orchid", "result": "AAA" },
+      { "foreground": "#5E5661", "background": "#FAF8F4", "ratio": 6.64, "usage": "Secondary text on Porcelain", "result": "AA" },
+      { "foreground": "#5E5661", "background": "#F1EAE1", "ratio": 5.91, "usage": "Secondary text on Paper", "result": "AA" },
+      { "foreground": "#5E5661", "background": "#E6D9F2", "ratio": 5.23, "usage": "Secondary text on Soft Lilac", "result": "AA" },
+      { "foreground": "#6E666F", "background": "#FAF8F4", "ratio": 5.22, "usage": "Muted text on Porcelain only", "result": "AA" },
+      { "foreground": "#6E666F", "background": "#F1EAE1", "ratio": 4.64, "usage": "Muted text on Paper only", "result": "AA" },
+      { "foreground": "#A83978", "background": "#FAF8F4", "ratio": 5.62, "usage": "Campaign accent text and links on Porcelain", "result": "AA" },
+      { "foreground": "#FAF8F4", "background": "#A83978", "ratio": 5.62, "usage": "Inverse text on Petal Magenta", "result": "AA" },
+      { "foreground": "#59376B", "background": "#FAF8F4", "ratio": 9.07, "usage": "Links and primary accent on Porcelain", "result": "AAA" },
+      { "foreground": "#A6506C", "background": "#FAF8F4", "ratio": 4.97, "usage": "P002 accent text on Porcelain", "result": "AA" },
+      { "foreground": "#2E7784", "background": "#FAF8F4", "ratio": 4.84, "usage": "P003 accent text on Porcelain", "result": "AA" },
+      { "foreground": "#5E7054", "background": "#FAF8F4", "ratio": 5.05, "usage": "P005 accent text on Porcelain", "result": "AA" },
+      { "foreground": "#FAF8F4", "background": "#2F6B4F", "ratio": 5.93, "usage": "Success state text on success fill", "result": "AA" },
+      { "foreground": "#FAF8F4", "background": "#8A5A18", "ratio": 5.57, "usage": "Warning state text on warning fill", "result": "AA" },
+      { "foreground": "#FAF8F4", "background": "#9B2C2C", "ratio": 7.1, "usage": "Error state text on error fill", "result": "AAA" }
+    ],
+    "restrictions": [
+      "Muted text (#6E666F) on Soft Lilac is 4.11:1; use secondary text (#5E5661) instead for normal-size text.",
+      "Petal Magenta on Soft Lilac is 4.42:1; only permitted for large text (24 px regular / 18.7 px bold) or non-text accents, never body copy.",
+      "Petal Magenta on Editorial Ink is 2.67:1; prohibited as a text pairing.",
+      "Disabled text is not required to meet contrast, but essential instructions must never be rendered in a disabled style.",
+      "Focus indicators use a two-tone ring (Petal Magenta + Porcelain offset, or Soft Lilac + Editorial Ink offset) so they remain visible on both light and dark surfaces."
+    ]
+  },
+  "typography": {
+    "family": {
+      "display": { "$type": "fontFamily", "$value": ["Cormorant Garamond", "Iowan Old Style", "Baskerville", "Georgia", "serif"], "$description": "OFL-licensed variable font, locally hosted. Display use only, 32 px and above." },
+      "ui": { "$type": "fontFamily", "$value": ["Manrope", "Avenir Next", "Helvetica Neue", "Arial", "sans-serif"], "$description": "OFL-licensed variable font, locally hosted. All commerce UI, body copy, labels and disclosures." }
+    },
+    "weight": {
+      "light": { "$type": "fontWeight", "$value": 300 },
+      "regular": { "$type": "fontWeight", "$value": 400 },
+      "medium": { "$type": "fontWeight", "$value": 500 },
+      "semibold": { "$type": "fontWeight", "$value": 600 },
+      "bold": { "$type": "fontWeight", "$value": 700 }
+    },
+    "scale": {
+      "display1": { "$type": "dimension", "$value": "clamp(4.5rem, 11.2vw, 10.5rem)", "$description": "Hero display; Cormorant Garamond 300/400; line-height 0.84; letter-spacing -0.035em." },
+      "display2": { "$type": "dimension", "$value": "clamp(3.25rem, 7.4vw, 7rem)", "$description": "Section display; line-height 0.9; letter-spacing -0.03em." },
+      "display3": { "$type": "dimension", "$value": "clamp(2.4rem, 4.6vw, 4.5rem)", "$description": "Editorial subhead; line-height 1; letter-spacing -0.02em." },
+      "h1": { "$type": "dimension", "$value": "clamp(2.75rem, 5vw, 5rem)" },
+      "h2": { "$type": "dimension", "$value": "clamp(2.25rem, 3.6vw, 3.75rem)" },
+      "h3": { "$type": "dimension", "$value": "clamp(1.65rem, 2.4vw, 2.35rem)" },
+      "h4": { "$type": "dimension", "$value": "1.375rem" },
+      "bodyLarge": { "$type": "dimension", "$value": "clamp(1.05rem, 1.35vw, 1.25rem)" },
+      "body": { "$type": "dimension", "$value": "1rem" },
+      "bodySmall": { "$type": "dimension", "$value": "0.9375rem" },
+      "ui": { "$type": "dimension", "$value": "0.875rem" },
+      "label": { "$type": "dimension", "$value": "0.75rem" },
+      "micro": { "$type": "dimension", "$value": "0.6875rem", "$description": "Minimum 11 px; uppercase with tracking. Never used for essential long copy." }
+    },
+    "lineHeight": {
+      "display": { "$type": "number", "$value": 0.86 },
+      "heading": { "$type": "number", "$value": 1.02 },
+      "body": { "$type": "number", "$value": 1.62 },
+      "ui": { "$type": "number", "$value": 1.4 },
+      "micro": { "$type": "number", "$value": 1.35 }
+    },
+    "letterSpacing": {
+      "displayTight": { "$type": "dimension", "$value": "-0.035em" },
+      "heading": { "$type": "dimension", "$value": "-0.02em" },
+      "body": { "$type": "dimension", "$value": "0em" },
+      "label": { "$type": "dimension", "$value": "0.14em" },
+      "micro": { "$type": "dimension", "$value": "0.18em" }
+    },
+    "measure": {
+      "body": { "$type": "dimension", "$value": "66ch" },
+      "narrow": { "$type": "dimension", "$value": "46ch" },
+      "caption": { "$type": "dimension", "$value": "34ch" }
+    }
+  },
+  "space": {
+    "0": { "$type": "dimension", "$value": "0" },
+    "1": { "$type": "dimension", "$value": "0.25rem" },
+    "2": { "$type": "dimension", "$value": "0.5rem" },
+    "3": { "$type": "dimension", "$value": "0.75rem" },
+    "4": { "$type": "dimension", "$value": "1rem" },
+    "5": { "$type": "dimension", "$value": "1.5rem" },
+    "6": { "$type": "dimension", "$value": "2rem" },
+    "7": { "$type": "dimension", "$value": "3rem" },
+    "8": { "$type": "dimension", "$value": "4rem" },
+    "9": { "$type": "dimension", "$value": "6rem" },
+    "10": { "$type": "dimension", "$value": "8rem" },
+    "11": { "$type": "dimension", "$value": "10rem" },
+    "12": { "$type": "dimension", "$value": "12.5rem" },
+    "section": { "$type": "dimension", "$value": "clamp(5rem, 9vw, 9.5rem)", "$description": "Vertical section rhythm." },
+    "sectionTight": { "$type": "dimension", "$value": "clamp(3.5rem, 6vw, 6rem)" }
+  },
+  "size": {
+    "containerMax": { "$type": "dimension", "$value": "1680px" },
+    "proseMax": { "$type": "dimension", "$value": "720px" },
+    "control": {
+      "sm": { "$type": "dimension", "$value": "2.25rem" },
+      "md": { "$type": "dimension", "$value": "3rem" },
+      "lg": { "$type": "dimension", "$value": "3.5rem" }
+    },
+    "icon": {
+      "sm": { "$type": "dimension", "$value": "1rem" },
+      "md": { "$type": "dimension", "$value": "1.25rem" },
+      "lg": { "$type": "dimension", "$value": "1.5rem" }
+    },
+    "touchTargetMin": { "$type": "dimension", "$value": "44px" }
+  },
+  "radius": {
+    "none": { "$type": "dimension", "$value": "0" },
+    "xs": { "$type": "dimension", "$value": "2px" },
+    "sm": { "$type": "dimension", "$value": "4px" },
+    "pill": { "$type": "dimension", "$value": "999px" }
+  },
+  "border": {
+    "hairline": { "$type": "border", "$value": "1px solid rgba(36, 33, 38, 0.16)" },
+    "strong": { "$type": "border", "$value": "1px solid rgba(36, 33, 38, 0.42)" },
+    "inverseHairline": { "$type": "border", "$value": "1px solid rgba(250, 248, 244, 0.26)" }
+  },
+  "shadow": {
+    "none": { "$type": "shadow", "$value": "none" },
+    "soft": { "$type": "shadow", "$value": "0 18px 60px rgba(36, 33, 38, 0.08)" },
+    "drawer": { "$type": "shadow", "$value": "-24px 0 80px rgba(20, 17, 22, 0.18)" },
+    "dialog": { "$type": "shadow", "$value": "0 30px 100px rgba(20, 17, 22, 0.24)" }
+  },
+  "motion": {
+    "duration": {
+      "instant": { "$type": "duration", "$value": "0ms" },
+      "fast": { "$type": "duration", "$value": "180ms" },
+      "base": { "$type": "duration", "$value": "420ms" },
+      "slow": { "$type": "duration", "$value": "800ms" },
+      "cinematic": { "$type": "duration", "$value": "1400ms" },
+      "ambient": { "$type": "duration", "$value": "60000ms" }
+    },
+    "easing": {
+      "standard": { "$type": "cubicBezier", "$value": [0.22, 1, 0.36, 1] },
+      "inOut": { "$type": "cubicBezier", "$value": [0.65, 0, 0.35, 1] },
+      "exit": { "$type": "cubicBezier", "$value": [0.4, 0, 1, 1] }
+    },
+    "stagger": {
+      "line": { "$type": "duration", "$value": "110ms" },
+      "item": { "$type": "duration", "$value": "60ms" }
+    },
+    "distance": {
+      "reveal": { "$type": "dimension", "$value": "32px" },
+      "drawer": { "$type": "dimension", "$value": "100%" }
+    }
+  },
+  "breakpoint": {
+    "xs": { "$type": "dimension", "$value": "320px" },
+    "sm": { "$type": "dimension", "$value": "390px" },
+    "md": { "$type": "dimension", "$value": "768px" },
+    "lg": { "$type": "dimension", "$value": "1024px" },
+    "xl": { "$type": "dimension", "$value": "1440px" },
+    "xxl": { "$type": "dimension", "$value": "1920px" }
+  },
+  "layout": {
+    "columns": { "$type": "number", "$value": 12 },
+    "margin": { "$type": "dimension", "$value": "clamp(1.125rem, 4vw, 4.5rem)" },
+    "gutter": { "$type": "dimension", "$value": "clamp(1rem, 2.2vw, 2rem)" },
+    "headerHeight": { "$type": "dimension", "$value": "5.25rem" },
+    "announcementHeight": { "$type": "dimension", "$value": "2rem" },
+    "proseMax": { "$type": "dimension", "$value": "68ch" },
+    "asideWidth": { "$type": "dimension", "$value": "420px" }
+  },
+  "z": {
+    "base": { "$type": "number", "$value": 0 },
+    "sticky": { "$type": "number", "$value": 20 },
+    "header": { "$type": "number", "$value": 40 },
+    "drawer": { "$type": "number", "$value": 60 },
+    "dialog": { "$type": "number", "$value": 80 },
+    "skipLink": { "$type": "number", "$value": 100 }
+  }
+}
