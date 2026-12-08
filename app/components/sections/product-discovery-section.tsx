@@ -1,11 +1,12 @@
 'use client';
 
 import { ProductCard } from '@/components/ui/product-card';
-import { getAllProducts, Product } from '@/domains/products/adapter';
+import { getAllProducts } from '@/domains/products/adapter';
+import { Product } from '@/domains/products/types';
 import { motion } from 'framer-motion';
 
 export function ProductDiscoverySection() {
-  const products = Object.values(getAllProducts()) as Product[];
+  const products = Object.values(getAllProducts()) as unknown as Product[];
 
   const containerVariants = {
     hidden: { opacity: 0 },

@@ -5,7 +5,7 @@ export function DisclosureBanner() {
       role="status"
       aria-label="Disclosure banner"
     >
-      <span className="nx-padding-4 nx-padding-y-2">
+      <span className="px-4 py-2">
         Unofficial private demonstration. Not for commercial use.
       </span>
     </div>

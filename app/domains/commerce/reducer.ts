@@ -72,7 +72,7 @@ export function cartReducer(state: CartState, action: CartActionUnion): CartStat
       const existingItem = state.items.find((item) => item.productId === productId);
 
       const newItem: CartItem = {
-        productId,
+        productId: productId as CartItem['productId'],
         quantity: existingItem ? Math.min(existingItem.quantity + quantity, MAX_QUANTITY_PER_ITEM) : Math.min(quantity, MAX_QUANTITY_PER_ITEM),
         addedAt: existingItem ? existingItem.addedAt : now,
       };

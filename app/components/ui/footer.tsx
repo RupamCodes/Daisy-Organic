@@ -1,6 +1,4 @@
 export function Footer() {
-  const currentYear = new Date().getFullYear();
-
   return (
     <footer
       className="bg-porcelain border-t border-border-subtle py-8 sm:py-12"
@@ -69,14 +67,12 @@ export function Footer() {
         {/* Divider */}
         <div className="mt-8 border-t border-border-subtle pt-6">
           <p className="text-secondary text-xs leading-relaxed">
-            <p>
-              © {currentYear} Rupnagar Organics. All rights reserved. Daisy Organic is an unofficial private
-              demonstration and does not imply endorsement, authorization or current business operation.
-            </p>
-            <p className="mt-1">
-              This demonstration contains synthetic pricing and placeholder imagery. No real products or payments
-              are involved. For genuine Daisy Organic products, visit the authenticated brand source.
-            </p>
+            © 2026 Rupnagar Organics. All rights reserved. Daisy Organic is an unofficial private
+            demonstration and does not imply endorsement, authorization or current business operation.
+          </p>
+          <p className="mt-1 text-secondary text-xs leading-relaxed">
+            This demonstration contains synthetic pricing and placeholder imagery. No real products or payments
+            are involved. For genuine Daisy Organic products, visit the authenticated brand source.
           </p>
         </div>
       </div>

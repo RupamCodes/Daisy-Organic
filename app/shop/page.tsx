@@ -1,12 +1,12 @@
+'use client';
+
 import { Product } from '@/domains/products/types';
 import { ProductCard } from '@/components/ui/product-card';
 import { getAllProducts } from '@/domains/products/adapter';
 import { motion } from 'framer-motion';
 
-export const revalidate = 0;
-
 export default function ShopPage() {
-  const products = Object.values(getAllProducts()) as Product[];
+  const products = Object.values(getAllProducts()) as unknown as Product[];
 
   return (
     <section className="py-16 sm:py-24" id="shop-section">

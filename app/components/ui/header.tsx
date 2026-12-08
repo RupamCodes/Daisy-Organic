@@ -60,7 +60,7 @@ export function Header() {
       {mobileMenuOpen && (
         <div
           ref={mobileMenuRef}
-          className="fixed inset-0 z-drawer bg-editorial-ink bg-opacity-95 backdrop-blur-sm flex flex-col items-center justify-center"
+          className="fixed inset-0 z-drawer bg-editorial-ink/95 backdrop-blur-sm flex flex-col items-center justify-center"
           role="dialog"
           aria-modal="true"
           aria-label="Mobile navigation menu"
@@ -129,7 +129,7 @@ export function Header() {
 
           <Link
             href="/cart"
-            className="relative flex items-center justify-center text-editorial-ink hover:text-deep-orchid focus:outline-none focus:ring-2 focus:ring-deep-orchid"
+            className="hidden sm:flex items-center justify-center text-editorial-ink hover:text-deep-orchid focus:outline-none focus:ring-2 focus:ring-deep-orchid"
             aria-label="View shopping bag"
           >
             <ShoppingBag className="h-5 w-5" />

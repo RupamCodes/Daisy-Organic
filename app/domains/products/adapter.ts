@@ -337,16 +337,16 @@ export function getAllProducts() {
 }
 
 export function getProductByID(id: ProductID): Product | undefined {
-  return PRODUCT_CATALOGUE_DATA[id] as Product | undefined;
+  return PRODUCT_CATALOGUE_DATA[id] as unknown as Product | undefined;
 }
 
 export function getProductBySlug(slug: string): Product | undefined {
   const entry = Object.entries(PRODUCT_CATALOGUE_DATA).find(([_id, product]) => product.slug === slug);
-  return entry ? (entry[1] as Product) : undefined;
+  return entry ? (entry[1] as unknown as Product) : undefined;
 }
 
 export function getProductsByCategory(category: string): Product[] {
-  return Object.values(PRODUCT_CATALOGUE_DATA).filter((product) => product.category === category) as Product[];
+  return Object.values(PRODUCT_CATALOGUE_DATA).filter((product) => product.category === category) as unknown as Product[];
 }
 
 export function searchProducts(query: string): Product[] {
@@ -355,6 +355,6 @@ export function searchProducts(query: string): Product[] {
     (product) =>
       product.displayName.toLowerCase().includes(lowerQuery) ||
       product.listingTitle.toLowerCase().includes(lowerQuery) ||
-      (product.concernTags as string[]).some((tag) => tag.toLowerCase().includes(lowerQuery))
-  ) as Product[];
+      (product.concernTags as readonly string[]).some((tag) => tag.toLowerCase().includes(lowerQuery))
+  ) as unknown as Product[];
 }

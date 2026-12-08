@@ -1,49 +1,138 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss";
+
+@font-face {
+  font-family: "Cormorant Garamond";
+  src: url("/fonts/cormorant-garamond-latin.woff2") format("woff2");
+  font-weight: 300 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Cormorant Garamond";
+  src: url("/fonts/cormorant-garamond-italic-latin.woff2") format("woff2");
+  font-weight: 300 700;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Manrope";
+  src: url("/fonts/manrope-latin.woff2") format("woff2");
+  font-weight: 400 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+@theme {
+  /* Brand colors — all components reference these via utility class names */
+  --color-porcelain: #FAF8F4;
+  --color-paper: #F1EAE1;
+  --color-soft-lilac: #E6D9F2;
+  --color-deep-orchid: #59376B;
+  --color-botanical-sage: #C8D4BC;
+  --color-petal-magenta: #A83978;
+  --color-editorial-ink: #242126;
+  --color-editorial: #242126;
+  --color-sage-wash: #EEF0E7;
+  --color-rose: #A6506C;
+  --color-mineral-cyan: #2E7784;
+  --color-deep-sage: #5E7054;
+  --color-secondary: #5E5661;
+  --color-disabled: #8A8385;
+
+  /* Status colors */
+  --color-status-error: #9B2C2C;
+  --color-status-error-foreground: #FAF8F4;
+
+  /* Action colors (button variants) */
+  --color-action-primary-bg: var(--color-deep-orchid);
+  --color-action-primary-text: var(--color-porcelain);
+  --color-action-primary-hover: #452A54;
+  --color-action-secondary-bg: var(--color-paper);
+  --color-action-secondary-border: var(--color-editorial-ink);
+  --color-action-secondary-text: var(--color-editorial-ink);
+  --color-action-secondary-hover: var(--color-soft-lilac);
+
+  /* Border colors */
+  --color-border-subtle: rgba(36, 33, 38, 0.16);
+  --color-border-strong: rgba(36, 33, 38, 0.42);
+
+  /* Focus ring */
+  --color-ring: var(--color-petal-magenta);
+
+  /* Overlay */
+  --color-overlay-backdrop: rgba(20, 17, 22, 0.58);
+
+  /* Product accent colors */
+  --color-accent-p001: #A83978;
+  --color-accent-p002: #A6506C;
+  --color-accent-p003: #2E7784;
+  --color-accent-p004: #59376B;
+  --color-accent-p005: #5E7054;
+
+  /* Fonts */
+  --font-display: "Cormorant Garamond", "Iowan Old Style", Baskerville, Georgia, serif;
+  --font-ui: "Manrope", "Avenir Next", "Helvetica Neue", Arial, sans-serif;
+
+  /* Typography scales */
+  --text-display-1: clamp(4.5rem, 11.2vw, 10.5rem);
+  --text-display-2: clamp(3.25rem, 7.4vw, 7rem);
+  --text-display-3: clamp(2.4rem, 4.6vw, 4.5rem);
+  --text-h1: clamp(2.75rem, 5vw, 5rem);
+  --text-h2: clamp(2.25rem, 3.6vw, 3.75rem);
+  --text-h3: clamp(1.65rem, 2.4vw, 2.35rem);
+  --text-h4: 1.375rem;
+  --text-body-large: clamp(1.05rem, 1.35vw, 1.25rem);
+  --text-body: 1rem;
+  --text-body-small: 0.9375rem;
+  --text-ui: 0.875rem;
+  --text-label: 0.75rem;
+  --text-micro: 0.6875rem;
+
+  /* Letter spacing */
+  --tracking-tightest: -0.035em;
+  --tracking-tight: -0.02em;
+
+  /* Z-index */
+  --z-header: 40;
+  --z-drawer: 60;
+  --z-dialog: 80;
+  --z-skip: 100;
+
+  /* Shadows */
+  --shadow-dialog: 0 30px 100px rgba(20, 17, 22, 0.24);
+}
+
+@utility z-header {
+  z-index: 40;
+}
+
+@utility z-drawer {
+  z-index: 60;
+}
+
+@utility z-dialog {
+  z-index: 80;
+}
+
+@utility z-skip {
+  z-index: 100;
+}
+
+@utility tracking-tightest {
+  letter-spacing: -0.035em;
+}
+
+@utility tracking-tight {
+  letter-spacing: -0.02em;
+}
 
 @layer base {
-  :root {
-    --font-display: 'Cormorant Garamond', 'Iowan Old Style', 'Baskerville', 'Georgia', 'serif';
-    --font-ui: 'Manrope', 'Avenir Next', 'Helvetica Neue', 'Arial', 'sans-serif';
-
-    /* Brand colors */
-    --color-porcelain: #FAF8F4;
-    --color-paper: #F1EAE1;
-    --color-soft-lilac: #E6D9F2;
-    --color-deep-orchid: #59376B;
-    --color-botanical-sage: #C8D4BC;
-    --color-petal-magenta: #A83978;
-    --color-editorial-ink: #242126;
-    --color-sage-wash: #EEF0E7;
-    --color-rose: #A6506C;
-    --color-mineral-cyan: #2E7784;
-    --color-deep-sage: #5E7054;
-
-    /* Typography */
-    --line-height-display: 0.84;
-    --line-height-heading: 1.02;
-    --line-height-body: 1.62;
-    --letter-spacing-display: -0.035em;
-    --letter-spacing-heading: -0.02em;
-
-    /* Spacing */
-    --space-section: clamp(5rem, 9vw, 9.5rem);
-    --space-section-tight: clamp(3.5rem, 6vw, 6rem);
-
-    /* Z-index layers */
-    --z-base: 0;
-    --z-sticky: 20;
-    --z-header: 40;
-    --z-drawer: 60;
-    --z-dialog: 80;
-    --z-skip-link: 100;
-  }
-
   html {
     font-family: var(--font-ui);
     font-size: 16px;
-    line-height: var(--line-height-body);
+    line-height: 1.62;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
@@ -56,15 +145,8 @@
     overflow-x: hidden;
   }
 
-  /* Reset styles */
   * {
     box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-  }
-
-  * {
-    @apply border-subtle;
   }
 
   a {
@@ -77,7 +159,6 @@
     color: var(--color-petal-magenta);
   }
 
-  /* Reduced motion support */
   @media (prefers-reduced-motion: reduce) {
     *,
     *::before,
@@ -92,8 +173,8 @@
 @layer utilities {
   .container {
     width: 100%;
-    padding-right: calc(1rem * var(--space-section));
-    padding-left: calc(1rem * var(--space-section));
+    padding-right: clamp(1.125rem, 4vw, 4.5rem);
+    padding-left: clamp(1.125rem, 4vw, 4.5rem);
     margin-right: auto;
     margin-left: auto;
   }
