@@ -1,0 +1,28 @@
+# macOS
+.DS_Store
+
+# Future Node.js application (not created in D01)
+node_modules/
+.next/
+out/
+dist/
+coverage/
+.playwright/
+playwright-report/
+test-results/
+
+# Local environment and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Logs and editor-local files
+*.log
+.vscode/
+.idea/
+
+# Never commit downloaded supplier imagery or unauthorized product cutouts
+review/unlicensed-assets/
+public/research-assets/
