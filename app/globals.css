@@ -1,0 +1,118 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --font-display: 'Cormorant Garamond', 'Iowan Old Style', 'Baskerville', 'Georgia', 'serif';
+    --font-ui: 'Manrope', 'Avenir Next', 'Helvetica Neue', 'Arial', 'sans-serif';
+
+    /* Brand colors */
+    --color-porcelain: #FAF8F4;
+    --color-paper: #F1EAE1;
+    --color-soft-lilac: #E6D9F2;
+    --color-deep-orchid: #59376B;
+    --color-botanical-sage: #C8D4BC;
+    --color-petal-magenta: #A83978;
+    --color-editorial-ink: #242126;
+    --color-sage-wash: #EEF0E7;
+    --color-rose: #A6506C;
+    --color-mineral-cyan: #2E7784;
+    --color-deep-sage: #5E7054;
+
+    /* Typography */
+    --line-height-display: 0.84;
+    --line-height-heading: 1.02;
+    --line-height-body: 1.62;
+    --letter-spacing-display: -0.035em;
+    --letter-spacing-heading: -0.02em;
+
+    /* Spacing */
+    --space-section: clamp(5rem, 9vw, 9.5rem);
+    --space-section-tight: clamp(3.5rem, 6vw, 6rem);
+
+    /* Z-index layers */
+    --z-base: 0;
+    --z-sticky: 20;
+    --z-header: 40;
+    --z-drawer: 60;
+    --z-dialog: 80;
+    --z-skip-link: 100;
+  }
+
+  html {
+    font-family: var(--font-ui);
+    font-size: 16px;
+    line-height: var(--line-height-body);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: var(--color-porcelain);
+    color: var(--color-editorial-ink);
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+  }
+
+  /* Reset styles */
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  * {
+    @apply border-subtle;
+  }
+
+  a {
+    color: var(--color-deep-orchid);
+    text-decoration: none;
+    transition: color 180ms ease;
+  }
+
+  a:hover {
+    color: var(--color-petal-magenta);
+  }
+
+  /* Reduced motion support */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer utilities {
+  .container {
+    width: 100%;
+    padding-right: calc(1rem * var(--space-section));
+    padding-left: calc(1rem * var(--space-section));
+    margin-right: auto;
+    margin-left: auto;
+  }
+
+  @media (min-width: 1024px) {
+    .container {
+      max-width: 1024px;
+    }
+  }
+
+  @media (min-width: 1440px) {
+    .container {
+      max-width: 1440px;
+    }
+  }
+
+  @media (min-width: 1920px) {
+    .container {
+      max-width: 1920px;
+    }
+  }
+}
