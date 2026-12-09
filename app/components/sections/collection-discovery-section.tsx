@@ -2,11 +2,13 @@
 
 import Image from 'next/image';
 import Link from 'next/link';
+import type { CSSProperties } from 'react';
 import { ArrowRight } from 'lucide-react';
 import { useEffect, useRef } from 'react';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { Reveal } from '@/components/animation/reveal';
+import { DaisyFlowerMark } from '@/components/ui/joyful-botanicals';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -16,24 +18,30 @@ const COLLECTIONS = [
     title: 'Face Care',
     meta: '4 essentials · 50 g',
     description:
-      'Daily creams and spot-reducing lotions formulated for blemishes, dark spots, and uneven tone.',
-    navLabel: 'Discover Face Care',
+      'Daily face creams and spot lotion shaped around soft textures and bright routines.',
+    navLabel: 'Explore Face Care',
     navHref: '/shop?category=face-treatment',
-    desktopImage: '/assets/collections/face-care-desktop.webp',
-    mobileImage: '/assets/collections/face-care-mobile.webp',
-    alt: 'Sculpted alabaster dish holding luminous pearl skincare cream swirl with blush petals on honed travertine',
+    desktopImage: '/assets/collections/face-care-v4-desktop.webp',
+    mobileImage: '/assets/collections/face-care-v4-mobile.webp',
+    alt: 'Luminous pearl cream ribbon and rose quartz on warm blush stone',
+    bgHex: '#FBF0F4',
+    accentHex: '#A83978',
+    daisyVariant: 'pink' as const,
   },
   {
     id: 'hair-care',
     title: 'Hair Care',
     meta: '1 essential · 200 ml',
     description:
-      'Herbal hair fall resistance treatment framed in botanical sage and cool mineral water.',
+      'Daily hair cleansing care framed in airy micro-bubbles and sunny Fresh Sage tones.',
     navLabel: 'Explore Hair Care',
     navHref: '/shop?category=hair-care',
-    desktopImage: '/assets/collections/hair-care-desktop.webp',
-    mobileImage: '/assets/collections/hair-care-mobile.webp',
-    alt: 'Smooth river basalt stones and frosted sage glass immersed in rippling sunlit mineral water with eucalyptus and sage stems',
+    desktopImage: '/assets/collections/hair-care-v4-desktop.webp',
+    mobileImage: '/assets/collections/hair-care-v4-mobile.webp',
+    alt: 'Sunlight catching glossy silky dark hair with airy water and lather bubbles on Fresh Sage backdrop',
+    bgHex: '#EEF5E6',
+    accentHex: '#435B3A',
+    daisyVariant: 'sage' as const,
   },
 ] as const;
 
@@ -49,10 +57,10 @@ export function CollectionDiscoverySection() {
       const frames = grid.querySelectorAll('.collection-card__media');
       gsap.fromTo(
         frames,
-        { clipPath: 'inset(8% 0% 0% 0%)' },
+        { clipPath: 'inset(6% 0% 0% 0% round 22px)' },
         {
-          clipPath: 'inset(0% 0% 0% 0%)',
-          duration: 0.95,
+          clipPath: 'inset(0% 0% 0% 0% round 0px)',
+          duration: 0.9,
           stagger: 0.14,
           ease: 'power3.out',
           clearProps: 'clipPath',
@@ -69,17 +77,21 @@ export function CollectionDiscoverySection() {
   }, []);
 
   return (
-    <section className="section collection-discovery bg-[#FAF8F4]" id="collection-discovery" aria-labelledby="collection-title">
+    <section
+      className="section collection-discovery bg-[#FAF8F4]"
+      id="collection-discovery"
+      aria-labelledby="collection-title"
+    >
       <div className="container">
         <Reveal trigger="view" className="collection-discovery__head">
           <div>
-            <p className="eyebrow text-[#5E5661]">Collections</p>
+            <p className="eyebrow text-[#59376B]">Find Your Everyday Care</p>
             <h2 className="title-1" id="collection-title">
               Face Care &amp; <em>Hair Care.</em>
             </h2>
           </div>
           <p className="max-w-[36ch] justify-self-start lg:justify-self-end text-sm text-[#5E5661]">
-            Two focused rituals crafted around simple, everyday botanical routines.
+            Two focused routines organized cleanly by how you use them each day.
           </p>
         </Reveal>
 
@@ -88,6 +100,12 @@ export function CollectionDiscoverySection() {
             <article
               key={collection.id}
               className={`collection-card group ${index === 0 ? 'collection-card--lead' : 'collection-card--companion'}`}
+              style={
+                {
+                  '--collection-bg': collection.bgHex,
+                  '--collection-accent': collection.accentHex,
+                } as CSSProperties
+              }
             >
               <Link href={collection.navHref} className="collection-card__link">
                 <div className="collection-card__media">
@@ -107,15 +125,21 @@ export function CollectionDiscoverySection() {
                   />
                 </div>
 
-                <div className="collection-card__content">
-                  <span className="font-ui text-[0.65rem] font-semibold uppercase tracking-[0.14em] text-[#5E5661]">
-                    {collection.meta}
-                  </span>
+                <div className="collection-card__content !border-t-0">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="font-ui text-[0.65rem] font-semibold uppercase tracking-[0.14em] text-[#5E5661]">
+                      {collection.meta}
+                    </span>
+                    <DaisyFlowerMark
+                      variant={collection.daisyVariant}
+                      className="h-5 w-5 opacity-80 transition-transform duration-300 group-hover:rotate-12"
+                    />
+                  </div>
                   <div className="collection-card__title-row">
                     <h3>{collection.title}</h3>
-                    <span className="collection-card__cta">
+                    <span className="inline-flex items-center gap-1.5 rounded-full bg-[#FAF8F4] px-3.5 py-1.5 font-ui text-[0.7rem] font-semibold uppercase tracking-[0.1em] text-[#242126] shadow-sm transition-colors group-hover:bg-[#59376B] group-hover:text-[#FAF8F4]">
                       {collection.navLabel}
-                      <ArrowRight size={15} className="transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true" />
+                      <ArrowRight size={13} aria-hidden="true" />
                     </span>
                   </div>
                   <p>{collection.description}</p>

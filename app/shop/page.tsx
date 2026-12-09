@@ -91,7 +91,7 @@ function ShopContent() {
 
   return (
     <>
-      <header className="border-b border-[rgba(36,33,38,0.1)] bg-[#FAF8F4] pt-4 pb-10 md:pb-14">
+      <header className="border-b border-[rgba(36,33,38,0.08)] bg-gradient-to-br from-[#FAF8F4] via-[#E8D9F4]/35 to-[#F5C9DA]/30 pt-4 pb-10 md:pb-14">
         <div className="container">
           <nav className="breadcrumb mb-4" aria-label="Breadcrumb">
             <Link href="/">Home</Link>
@@ -101,7 +101,7 @@ function ShopContent() {
 
           <Reveal className="flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
             <div>
-              <p className="eyebrow mb-3 text-[#5E5661]">
+              <p className="eyebrow mb-3 text-[#59376B]">
                 <span>The Collection</span>
               </p>
               <h1 className="display-2">
@@ -110,7 +110,7 @@ function ShopContent() {
             </div>
 
             <p className="max-w-[40ch] text-sm leading-relaxed text-[#5E5661]">
-              Focused face treatments and herbal hair care shown with studio texture studies while official packshots await owner authorization.
+              Four everyday face care items and one hair wash essential shown with pastel texture studies while official packshots await owner authorization.
             </p>
           </Reveal>
         </div>

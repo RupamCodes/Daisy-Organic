@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { useEffect, useRef } from 'react';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { BotanicalStem } from '@/components/ui/botanical-ornament';
+import { BotanicalLineSpray, DaisyFlowerMark } from '@/components/ui/joyful-botanicals';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -40,13 +40,21 @@ export function Footer() {
   }, []);
 
   return (
-    <footer ref={footerRef} className="site-footer">
+    <footer ref={footerRef} className="site-footer bg-[#FAF8F4]">
       <div className="container site-footer__top">
         <div className="site-footer__brand">
-          <BotanicalStem className="site-footer__stem" />
-          <p className="site-footer__statement">
-            The art of everyday care, <em>in full bloom.</em>
-          </p>
+          <div className="relative flex h-24 w-20 shrink-0 items-center justify-center rounded-full bg-[#E8D9F4]/65 text-[#59376B]">
+            <BotanicalLineSpray className="h-20 w-16" />
+          </div>
+          <div>
+            <div className="mb-2 inline-flex items-center gap-1.5 rounded-full bg-[#F5C9DA]/55 px-3 py-1 font-ui text-[0.65rem] font-semibold uppercase tracking-[0.14em] text-[#59376B]">
+              <DaisyFlowerMark variant="pink" className="h-3.5 w-3.5" />
+              <span>Daisy Organic Concept</span>
+            </div>
+            <p className="site-footer__statement">
+              Everyday care, <em>in full bloom.</em>
+            </p>
+          </div>
         </div>
 
         <nav className="site-footer__nav" aria-label="Footer">
@@ -85,7 +93,7 @@ export function Footer() {
         </p>
         <div className="legal-meta">
           <span>Concept direction · 2026</span>
-          <span>Five formulations · Everyday care</span>
+          <span>Five essentials · Everyday care</span>
         </div>
       </div>
     </footer>

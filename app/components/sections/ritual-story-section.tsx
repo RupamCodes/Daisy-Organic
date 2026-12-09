@@ -2,98 +2,58 @@
 
 import Image from 'next/image';
 import Link from 'next/link';
-import { useEffect, useRef } from 'react';
 import { ArrowRight } from 'lucide-react';
-import { gsap } from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { Reveal } from '@/components/animation/reveal';
-
-gsap.registerPlugin(ScrollTrigger);
+import { BotanicalLineSpray } from '@/components/ui/joyful-botanicals';
 
 export function RitualStorySection() {
-  const sectionRef = useRef<HTMLElement>(null);
-  const insetRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const section = sectionRef.current;
-    const inset = insetRef.current;
-    if (!section || !inset) return;
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    if (window.innerWidth < 1024) return;
-
-    const ctx = gsap.context(() => {
-      gsap.fromTo(
-        inset,
-        { y: 20 },
-        {
-          y: -22,
-          ease: 'none',
-          scrollTrigger: {
-            trigger: section,
-            start: 'top bottom',
-            end: 'bottom top',
-            scrub: 0.75,
-          },
-        },
-      );
-    }, sectionRef);
-
-    return () => ctx.revert();
-  }, []);
-
   return (
-    <section ref={sectionRef} className="section bg-[#F1EAE1]/70" id="ritual" aria-labelledby="ritual-title">
-      <div className="container grid grid-cols-1 items-center gap-12 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16">
-        {/* Left: Calm Beauty Ritual Diptych */}
-        <Reveal trigger="view" className="provenance__diptych !mt-0">
-          <figure className="diptych__primary !border-0">
+    <section
+      className="section bg-[#FAF8F4] border-t border-[rgba(36,33,38,0.08)]"
+      id="ritual"
+      aria-labelledby="ritual-title"
+    >
+      <div className="container grid grid-cols-1 items-center gap-10 lg:grid-cols-[0.95fr_1.05fr] lg:gap-16">
+        {/* Meaningful Minimal Pastel Studio Composition */}
+        <Reveal trigger="view" className="relative flex items-center justify-center rounded-[30px] bg-[#E8D9F4]/45 p-6 sm:p-10">
+          <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[22px] bg-[#FAF8F4] shadow-[0_18px_42px_rgba(89,55,107,0.12)]">
             <Image
-              src="/assets/lifestyle/ritual-desktop.webp"
-              alt="Sunlit morning skincare ritual with hand grazing cool water and floating white daisy petals in sculpted travertine basin"
+              src="/assets/campaigns/concept-tiles-v4.webp"
+              alt="Pastel ceramic podiums in Petal Pink and Soft Lilac with light skincare gel and cream swirls"
               fill
               loading="eager"
-              sizes="(max-width: 1024px) 100vw, 48vw"
+              sizes="(max-width: 1024px) 92vw, 42vw"
               className="object-cover"
             />
-          </figure>
-
-          <figure ref={insetRef} className="diptych__inset !border-[#F1EAE1]">
-            <Image
-              src="/assets/textures/cream-swirl.webp"
-              alt="Close-up botanical cream swirl in stoneware ceramic bowl"
-              fill
-              loading="eager"
-              sizes="(max-width: 1024px) 48vw, 22vw"
-              className="object-cover"
-            />
-          </figure>
+          </div>
+          <div className="pointer-events-none absolute -bottom-4 -right-2 h-28 w-24 rounded-full bg-[#FAF8F4]/92 p-2.5 text-[#59376B] shadow-md hidden sm:block">
+            <BotanicalLineSpray className="h-full w-full" />
+          </div>
         </Reveal>
 
-        {/* Right: Restrained Brand Story & Transparent Demo Link */}
-        <Reveal trigger="view" delay={0.08} className="flex flex-col items-start gap-6">
-          <p className="eyebrow text-[#5E5661]">
-            <span>Everyday Ritual &amp; Transparency</span>
+        {/* Concise Concept Introduction */}
+        <Reveal trigger="view" delay={0.08} className="flex flex-col items-start gap-5">
+          <p className="eyebrow text-[#59376B]">
+            <span>Concept &amp; Transparency</span>
           </p>
 
-          <h2 className="display-2 max-w-[11ch]" id="ritual-title">
-            A quieter kind <em>of care.</em>
+          <h2 className="display-2 max-w-[12ch] text-[#242126]" id="ritual-title">
+            Honest concept, <em>open records.</em>
           </h2>
 
-          <div className="space-y-4 max-w-[44ch] text-base leading-relaxed text-[#5E5661]">
-            <p>
-              Inspired by five daily skin and hair essentials originating in Hooghly, West Bengal, this private showcase prioritizes visual stillness over excess claims.
-            </p>
-            <p className="text-sm">
-              Every product entry preserves factual supplier records transparently — pricing is synthetic demonstration data, and genuine brand packshots remain pending owner authorization.
-            </p>
-          </div>
+          <p className="max-w-[44ch] font-ui text-base leading-relaxed text-[#5E5661]">
+            Five public product listings attributed to Rupnagar Organics (West Bengal) reimagined in a cheerful, minimalist shopping experience — with synthetic demo prices and full provenance records kept clear on the About page.
+          </p>
 
-          <div className="flex flex-wrap items-center gap-6 pt-2">
+          <div className="flex flex-wrap items-center gap-4 pt-1">
             <Link href="/about" className="button button--outline">
-              About This Demo &amp; Product Info
-              <ArrowRight size={15} strokeWidth={1.5} aria-hidden="true" />
+              About &amp; Photo Status
+              <ArrowRight size={15} strokeWidth={1.6} aria-hidden="true" />
             </Link>
-            <Link href="/about#wholesale" className="text-link">
+            <Link
+              href="/about#wholesale"
+              className="inline-flex items-center gap-1 rounded-full px-3 py-2 font-ui text-sm font-semibold text-[#59376B] underline decoration-[#59376B]/35 underline-offset-4 hover:text-[#A83978]"
+            >
               Wholesale Enquiry
             </Link>
           </div>

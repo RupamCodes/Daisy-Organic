@@ -4,10 +4,10 @@ import { Rosette } from '@/components/ui/rosette';
 
 export default function NotFound() {
   return (
-    <div className="relative grid min-h-[calc(100svh-var(--header-height)-var(--announcement-height))] place-items-center overflow-hidden bg-[#F1EAE1] px-6 py-16">
-      <div className="absolute inset-0 opacity-20" aria-hidden="true">
+    <div className="relative grid min-h-[calc(100svh-var(--header-height)-var(--announcement-height))] place-items-center overflow-hidden bg-[#E8D9F4]/45 px-6 py-16">
+      <div className="absolute inset-0 opacity-22" aria-hidden="true">
         <Image
-          src="/assets/hero/hero-desktop.webp"
+          src="/assets/campaigns/bloom-campaign-v4-desktop.webp"
           alt=""
           fill
           sizes="100vw"
@@ -16,7 +16,7 @@ export default function NotFound() {
       </div>
       <Rosette style={{ position: 'absolute', width: 'min(48rem, 80vw)', right: '-14%', top: '50%', transform: 'translateY(-50%)', color: 'var(--deep-orchid)', opacity: 0.16 }} />
 
-      <div className="relative z-10 max-w-[52ch] border border-[rgba(36,33,38,0.16)] bg-[#FAF8F4]/92 p-10 text-center backdrop-blur-md">
+      <div className="relative z-10 max-w-[52ch] rounded-[28px] border border-[rgba(36,33,38,0.12)] bg-[#FAF8F4]/94 p-10 text-center shadow-[0_24px_60px_rgba(89,55,107,0.12)] backdrop-blur-md">
         <p className="eyebrow justify-center mb-6">
           <span className="eyebrow__index">404</span>
           <span>Not found</span>

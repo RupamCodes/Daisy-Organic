@@ -6,6 +6,7 @@ import { ArrowLeft, ArrowRight } from 'lucide-react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { ProductCard } from '@/components/ui/product-card';
 import { Reveal } from '@/components/animation/reveal';
+import { DaisyFlowerMark } from '@/components/ui/joyful-botanicals';
 import { getAllProducts } from '@/domains/products/adapter';
 import type { Product } from '@/domains/products/types';
 
@@ -59,31 +60,36 @@ export function ProductCarouselSection() {
   return (
     <section
       id="product-carousel"
-      className="section overflow-x-clip border-b border-[rgba(36,33,38,0.1)] bg-[#FAF8F4]"
+      className="section overflow-x-clip border-b border-[rgba(36,33,38,0.08)] bg-[#FAF8F4]"
       aria-labelledby="carousel-heading"
     >
       <div className="container">
-        <Reveal trigger="view" className="mb-10 flex flex-wrap items-end justify-between gap-6">
+        <Reveal trigger="view" className="mb-9 flex flex-wrap items-end justify-between gap-6">
           <div>
-            <p className="eyebrow !mb-2.5 text-[#5E5661]">
-              <span>Discover the Collection</span>
-            </p>
+            <div className="mb-2.5 inline-flex items-center gap-2 font-ui text-[0.6875rem] font-semibold uppercase tracking-[0.14em] text-[#59376B]">
+              <DaisyFlowerMark variant="yellow" className="h-4 w-4 shrink-0" />
+              <span>Meet the Collection</span>
+            </div>
             <h2 id="carousel-heading" className="title-1">
-              Five daily <em>formulations.</em>
+              Five everyday <em>picks.</em>
             </h2>
           </div>
 
-          <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3 w-full lg:w-auto">
-            <div className="flex items-center gap-1 border-b border-[rgba(36,33,38,0.14)] pb-1" role="group" aria-label="Filter collection">
+          <div className="flex w-full flex-wrap items-center justify-between gap-x-5 gap-y-3 lg:w-auto">
+            <div
+              className="inline-flex items-center gap-1 rounded-full bg-[#F3ECE2] p-1"
+              role="group"
+              aria-label="Filter collection"
+            >
               {FILTER_OPTIONS.map((opt) => (
                 <button
                   key={opt.key}
                   type="button"
                   onClick={() => setFilter(opt.key)}
                   aria-pressed={filter === opt.key}
-                  className={`px-3 py-1 font-ui text-[0.7rem] font-semibold uppercase tracking-[0.12em] transition-colors ${
+                  className={`rounded-full px-3.5 py-1.5 font-ui text-[0.7rem] font-semibold uppercase tracking-[0.1em] transition-all ${
                     filter === opt.key
-                      ? 'text-[#59376B] underline underline-offset-4'
+                      ? 'bg-[#59376B] text-[#FAF8F4] shadow-sm'
                       : 'text-[#5E5661] hover:text-[#242126]'
                   }`}
                 >
@@ -99,7 +105,7 @@ export function ProductCarouselSection() {
                   onClick={() => scrollByStep(-1)}
                   disabled={!canPrev}
                   aria-label="Previous products"
-                  className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[rgba(36,33,38,0.2)] bg-[#FAF8F4] text-[#242126] transition-colors hover:border-[#59376B] hover:text-[#59376B] disabled:opacity-30"
+                  className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[rgba(36,33,38,0.16)] bg-[#FAF8F4] text-[#242126] transition-all hover:border-[#59376B] hover:bg-[#E8D9F4] disabled:opacity-30"
                 >
                   <ArrowLeft size={15} aria-hidden="true" />
                 </button>
@@ -108,15 +114,19 @@ export function ProductCarouselSection() {
                   onClick={() => scrollByStep(1)}
                   disabled={!canNext}
                   aria-label="Next products"
-                  className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[rgba(36,33,38,0.2)] bg-[#FAF8F4] text-[#242126] transition-colors hover:border-[#59376B] hover:text-[#59376B] disabled:opacity-30"
+                  className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[rgba(36,33,38,0.16)] bg-[#FAF8F4] text-[#242126] transition-all hover:border-[#59376B] hover:bg-[#E8D9F4] disabled:opacity-30"
                 >
                   <ArrowRight size={15} aria-hidden="true" />
                 </button>
               </div>
             )}
 
-            <Link href="/shop" className="text-link">
-              View Shop
+            <Link
+              href="/shop"
+              className="inline-flex items-center gap-1.5 rounded-full border border-[#59376B]/25 px-4 py-1.5 font-ui text-xs font-semibold text-[#59376B] transition-colors hover:bg-[#E8D9F4]"
+            >
+              Shop All
+              <ArrowRight size={13} aria-hidden="true" />
             </Link>
           </div>
         </Reveal>
@@ -124,7 +134,7 @@ export function ProductCarouselSection() {
         <AnimatePresence mode="wait">
           <motion.div
             key={filter}
-            initial={{ opacity: 0.6, y: 6 }}
+            initial={{ opacity: 0.65, y: 6 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0.5 }}
             transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
@@ -145,13 +155,13 @@ export function ProductCarouselSection() {
                   scrollByStep(-1);
                 }
               }}
-              className="carousel-track relative flex gap-7 overflow-x-auto pb-4 snap-x snap-mandatory focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#59376B]"
+              className="carousel-track relative flex gap-6 overflow-x-auto pb-4 snap-x snap-mandatory focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#59376B]"
             >
               {products.map((product) => (
                 <div
                   key={product.id}
                   data-carousel-item
-                  className="w-[80vw] shrink-0 snap-start sm:w-[46%] lg:w-[31%] xl:w-[27%]"
+                  className="w-[78vw] shrink-0 snap-start sm:w-[46%] lg:w-[31%] xl:w-[27%]"
                 >
                   <ProductCard product={product} eagerLoading />
                 </div>
@@ -161,15 +171,15 @@ export function ProductCarouselSection() {
         </AnimatePresence>
 
         <div className="mt-5 flex flex-wrap items-center justify-between gap-4">
-          <div className="h-[1px] w-full max-w-[14rem] bg-[rgba(36,33,38,0.12)]" aria-hidden="true">
+          <div className="h-[2px] w-full max-w-[14rem] rounded-full bg-[rgba(36,33,38,0.1)]" aria-hidden="true">
             <div
-              className="h-full bg-[#59376B] transition-all duration-300"
+              className="h-full rounded-full bg-[#59376B] transition-all duration-300"
               style={{ width: `${progress}%` }}
             />
           </div>
-          <p className="font-ui text-[0.7rem] text-[#5E5661]">
-            Formulation &amp; botanical studies shown while{' '}
-            <Link href="/about#photography" className="underline underline-offset-4 hover:text-[#59376B]">
+          <p className="font-ui text-xs text-[#5E5661]">
+            Texture &amp; pastel concept frames shown while{' '}
+            <Link href="/about#photography" className="font-semibold text-[#59376B] underline underline-offset-4 hover:text-[#A83978]">
               official packshots await owner authorization
             </Link>
             .

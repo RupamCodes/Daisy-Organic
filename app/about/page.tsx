@@ -58,10 +58,10 @@ export default function AboutPage() {
               </p>
             </Reveal>
 
-            <Reveal delay={0.08} className="relative aspect-[16/10] w-full overflow-hidden bg-[#F1EAE1]">
+            <Reveal delay={0.08} className="relative aspect-[16/10] w-full overflow-hidden rounded-[24px] bg-[#E8D9F4]/40">
               <Image
-                src="/assets/campaigns/storytelling-desktop.webp"
-                alt="Botanical flat-lay on travertine with white daisies, sage leaves, and lilac ribbon"
+                src="/assets/campaigns/bloom-campaign-v4-desktop.webp"
+                alt="Pastel ceramic studio composition with light skincare swatches"
                 fill
                 preload
                 sizes="(max-width: 1024px) 100vw, 42vw"
@@ -108,7 +108,7 @@ export default function AboutPage() {
               </h2>
             </div>
             <p className="text-sm leading-relaxed text-[#5E5661] lg:justify-self-end lg:max-w-[46ch]">
-              Legitimate search-index checks on 2026-12-09 visually confirmed genuine Rupnagar Organics packaging across all five SKUs. Direct CDN access (<code>tiimg.tistatic.com</code>) remains blocked by TLS protocol errors and unlicensed; low-resolution thumbnails are never used in storefront commerce views.
+              Legitimate search-index checks on 2026-12-09 visually confirmed genuine Rupnagar Organics packaging across all five SKUs. Direct CDN access (<code>tiimg.tistatic.com</code>) remains blocked by TLS protocol errors and unlicensed; low-resolution thumbnails are never used in storefront commerce views. Owner-supplied originals dropped into <code>public/assets/products/originals/</code> are supported via <code>scripts/prepare-product-originals.mjs</code>.
             </p>
           </Reveal>
 

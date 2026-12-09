@@ -50,9 +50,12 @@ export function RecentlyViewedSection({ excludeId }: { excludeId?: string }) {
               <Link
                 key={product.id}
                 href={`/product/${product.slug}`}
-                className="group flex flex-col bg-[#FAF8F4] transition-colors duration-300"
+                className="group flex flex-col rounded-[20px] bg-[#FAF8F4] p-2.5 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-md"
               >
-                <div className="relative aspect-[4/5] w-full overflow-hidden bg-[#F1EAE1]">
+                <div
+                  className="relative aspect-[4/5] w-full overflow-hidden rounded-[14px]"
+                  style={{ background: media.softHex }}
+                >
                   <Image
                     src={media.thumb}
                     alt={media.alt}

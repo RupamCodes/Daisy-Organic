@@ -53,7 +53,7 @@ export function ProductCard({ product, showQuickView = true, eagerLoading = fals
             mode="primary"
             hoverRevealDetail
             eagerLoading={eagerLoading}
-            showSilhouetteBadge={false}
+            showPackStatus
             sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
           />
           <span className="product-card__scrim" aria-hidden="true" />
@@ -72,7 +72,7 @@ export function ProductCard({ product, showQuickView = true, eagerLoading = fals
           }}
           aria-label={saved ? `Remove ${product.displayName} from wishlist` : `Save ${product.displayName} to wishlist`}
           aria-pressed={saved}
-          className="absolute right-3 top-3 z-[4] inline-flex h-8 w-8 items-center justify-center rounded-full bg-[#FAF8F4]/88 text-[#242126] backdrop-blur-sm transition-transform hover:scale-105"
+          className="absolute right-3.5 top-3.5 z-[4] inline-flex h-8 w-8 items-center justify-center rounded-full bg-[#FAF8F4]/92 text-[#242126] shadow-sm backdrop-blur-sm transition-transform hover:scale-110 active:scale-95"
         >
           <Heart
             size={14}

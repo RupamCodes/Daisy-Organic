@@ -220,8 +220,8 @@ export function ProductDetailClient({ product }: { product: Product }) {
           {/* Left: Clean Editorial Product Gallery */}
           <div className="pdp-gallery">
             <div
-              className="pdp-gallery__main group relative overflow-hidden !border-0"
-              style={{ background: '#F1EAE1' }}
+              className="pdp-gallery__main group relative overflow-hidden"
+              style={{ background: study.softHex }}
               onMouseMove={(e) => {
                 if (!zoomed) return;
                 const rect = e.currentTarget.getBoundingClientRect();
@@ -237,17 +237,29 @@ export function ProductDetailClient({ product }: { product: Product }) {
                   animate={{ opacity: 1, scale: 1 }}
                   exit={{ opacity: 0.5 }}
                   transition={{ duration: 0.34, ease: [0.22, 1, 0.36, 1] }}
-                  className="relative h-full w-full"
+                  className={
+                    activePlateIndex === 0
+                      ? 'relative h-full w-full p-5 sm:p-8'
+                      : 'relative h-full w-full'
+                  }
                 >
-                  <Image
-                    src={activePlate.src}
-                    alt={activePlate.alt}
-                    fill
-                    preload
-                    sizes="(max-width: 1024px) 100vw, 52vw"
-                    style={zoomed ? { transformOrigin: `${zoomOrigin.x}% ${zoomOrigin.y}%`, transform: 'scale(1.85)' } : undefined}
-                    className="object-cover transition-transform duration-300"
-                  />
+                  <div
+                    className={
+                      activePlateIndex === 0
+                        ? 'relative h-full w-full overflow-hidden rounded-[22px] bg-[#FAF8F4] shadow-[0_18px_40px_rgba(36,33,38,0.12)]'
+                        : 'relative h-full w-full'
+                    }
+                  >
+                    <Image
+                      src={activePlate.src}
+                      alt={activePlate.alt}
+                      fill
+                      preload
+                      sizes="(max-width: 1024px) 100vw, 52vw"
+                      style={zoomed ? { transformOrigin: `${zoomOrigin.x}% ${zoomOrigin.y}%`, transform: 'scale(1.85)' } : undefined}
+                      className="object-cover transition-transform duration-300"
+                    />
+                  </div>
                 </motion.div>
               </AnimatePresence>
 
@@ -302,10 +314,10 @@ export function ProductDetailClient({ product }: { product: Product }) {
                 <button
                   key={plate.id}
                   type="button"
-                  className={`group relative aspect-[4/3] overflow-hidden border transition-all ${
+                  className={`group relative aspect-[4/3] overflow-hidden rounded-xl border transition-all ${
                     activePlateIndex === index
-                      ? 'border-[#59376B]'
-                      : 'border-[rgba(36,33,38,0.12)] opacity-80 hover:opacity-100'
+                      ? 'border-[#59376B] ring-1 ring-[#59376B]'
+                      : 'border-[rgba(36,33,38,0.1)] opacity-80 hover:opacity-100'
                   }`}
                   aria-pressed={activePlateIndex === index}
                   aria-label={plate.label}
@@ -454,14 +466,19 @@ export function ProductDetailClient({ product }: { product: Product }) {
                     href={`/product/${related.slug}`}
                     data-accent={related.id}
                   >
-                    <div className="relative aspect-[4/5] w-full overflow-hidden bg-[#F1EAE1]">
-                      <Image
-                        src={relMedia.primary}
-                        alt={relMedia.alt}
-                        fill
-                        sizes="(max-width: 768px) 100vw, 30vw"
-                        className="object-cover transition-transform duration-500 group-hover:scale-105"
-                      />
+                    <div
+                      className="relative aspect-[4/5] w-full overflow-hidden rounded-[22px] p-4 transition-transform duration-300 group-hover:-translate-y-1"
+                      style={{ background: relMedia.softHex }}
+                    >
+                      <div className="relative h-full w-full overflow-hidden rounded-[16px] bg-[#FAF8F4] shadow-[0_12px_28px_rgba(36,33,38,0.1)]">
+                        <Image
+                          src={relMedia.primary}
+                          alt={relMedia.alt}
+                          fill
+                          sizes="(max-width: 768px) 100vw, 30vw"
+                          className="object-cover transition-transform duration-500 group-hover:scale-105"
+                        />
+                      </div>
                     </div>
                     <span className="related-card__name">{related.displayName}</span>
                     <span className="related-card__meta">

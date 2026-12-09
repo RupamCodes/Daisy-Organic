@@ -39,25 +39,25 @@ type MegaPreviewKey =
 const COLLECTION_PREVIEWS = {
   all: {
     eyebrow: 'Full Collection · 5 Essentials',
-    title: 'The Art of Everyday Care',
-    subtitle: 'Four 50 g face treatments and one 200 ml herbal hair essential.',
-    image: '/assets/hero/hero-desktop.webp',
+    title: 'Everyday Care, In Full Bloom',
+    subtitle: 'Four 50 g face care essentials and one 200 ml hair wash essential.',
+    image: '/assets/hero/hero-v4-desktop.webp',
     href: '/shop',
     cta: 'Shop All Products',
   },
   'face-treatment': {
-    eyebrow: 'Face Care · 4 Formulations',
-    title: 'Targeted Daily Skin Care',
-    subtitle: 'Gentle creams and lotions for blemishes, dark spots, and uneven tone.',
-    image: '/assets/collections/face-care-desktop.webp',
+    eyebrow: 'Face Care · 4 Essentials',
+    title: 'Daily Face Routines',
+    subtitle: 'Creams and face lotion in calm, cheerful everyday routines.',
+    image: '/assets/collections/face-care-v4-desktop.webp',
     href: '/shop?category=face-treatment',
-    cta: 'Discover Face Care',
+    cta: 'Explore Face Care',
   },
   'hair-care': {
     eyebrow: 'Hair Care · 200 ml',
-    title: 'Botanical Root Strength',
-    subtitle: 'Herbal hair formulation presented in a cool sage and mineral study.',
-    image: '/assets/collections/hair-care-desktop.webp',
+    title: 'Daily Hair Wash',
+    subtitle: 'Hair Fall Resistance Shampoo framed in sunlit Fresh Sage tones.',
+    image: '/assets/collections/hair-care-v4-desktop.webp',
     href: '/shop?category=hair-care',
     cta: 'Explore Hair Care',
   },
@@ -493,10 +493,10 @@ export function Header() {
                         </button>
                       )}
                     </div>
-                    <div className="relative aspect-[4/3] w-full overflow-hidden border border-white/15">
+                    <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[20px] border border-white/15">
                       <Image
-                        src="/assets/lifestyle/ritual-desktop.webp"
-                        alt="Sunlit botanical skincare ritual with floating white daisy petals"
+                        src="/assets/hero/hero-v4-desktop.webp"
+                        alt="Smiling model in warm sunlight applying a dot of face cream"
                         fill
                         sizes="90vw"
                         className="object-cover"
@@ -607,15 +607,18 @@ export function Header() {
                         onMouseEnter={() => setMegaPreview({ type: 'product', productId: product.id as ProductID })}
                         onFocus={() => setMegaPreview({ type: 'product', productId: product.id as ProductID })}
                         onClick={() => setMegaOpen(false)}
-                        className={`flex items-center gap-3.5 p-2 transition-colors ${
-                          active ? 'bg-[#F1EAE1]/85' : 'hover:bg-[#F1EAE1]/55'
+                        className={`flex items-center gap-3.5 rounded-2xl p-2 transition-colors ${
+                          active ? 'bg-[#E8D9F4]/55' : 'hover:bg-[#F3ECE2]/65'
                         }`}
                       >
-                        <span className="relative h-14 w-11 shrink-0 overflow-hidden bg-[#F1EAE1]">
+                        <span
+                          className="relative h-14 w-11 shrink-0 overflow-hidden rounded-xl"
+                          style={{ backgroundColor: media.softHex }}
+                        >
                           <Image src={media.thumb} alt="" fill sizes="48px" className="object-cover" />
                         </span>
                         <span className="min-w-0">
-                          <span className="block truncate font-display text-lg leading-tight text-[#242126]">
+                          <span className="block truncate font-ui text-sm font-semibold leading-tight text-[#242126]">
                             {product.displayName.replace('Daisy Organic ', '')}
                           </span>
                           <span className="mt-0.5 block font-ui text-[0.65rem] tracking-[0.06em] text-[#5E5661]">
@@ -629,8 +632,8 @@ export function Header() {
               </div>
 
               {/* Column 3: Visual Preview */}
-              <div className="flex flex-col justify-between bg-[#F1EAE1]/55 p-4">
-                <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#FAF8F4]">
+              <div className="flex flex-col justify-between rounded-2xl bg-[#F3ECE2]/60 p-4">
+                <div className="relative aspect-[16/10] w-full overflow-hidden rounded-xl bg-[#FAF8F4]">
                   <Image
                     src={activePreviewData.image}
                     alt={activePreviewData.title}

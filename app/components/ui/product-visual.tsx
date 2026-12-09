@@ -3,36 +3,36 @@
 import Image from 'next/image';
 import type { CSSProperties } from 'react';
 import { getProductMedia } from '@/domains/products/media';
+import { ProductArtMotif } from './joyful-botanicals';
 
 interface ProductVisualProps {
   productId: string;
   mode?: 'primary' | 'thumbnail' | 'cutout' | 'detail';
-  showSilhouetteBadge?: boolean;
+  showPackStatus?: boolean;
   hoverRevealDetail?: boolean;
   priority?: boolean;
   eagerLoading?: boolean;
   sizes?: string;
   className?: string;
-  badgeText?: string;
 }
 
 /**
- * Authoritative product visual stage. Renders clean formulation/vessel studio imagery
- * from `/domains/products/media.ts` alongside an unbranded pack-silhouette badge so
- * products look unmistakably like cosmetics SKUs while authentic packshots remain pending.
+ * Product-led joyful stage. Renders genuine authorized packshots full-bleed on pastel artwork
+ * once supplied in `public/assets/products/originals/`; while pending authorization, frames clean
+ * product-specific textures inside pastel vector artwork with a calm status note.
  */
 export function ProductVisual({
   productId,
   mode = 'primary',
-  showSilhouetteBadge = false,
+  showPackStatus = true,
   hoverRevealDetail = true,
   priority = false,
   eagerLoading = false,
   sizes = '(max-width: 768px) 100vw, 33vw',
   className = '',
-  badgeText = 'Form ref · Packshot pending',
 }: ProductVisualProps) {
   const media = getProductMedia(productId);
+  const isAuthorizedPackshot = media.rightsStatus === 'authorized-packshot';
   const src =
     mode === 'cutout'
       ? media.cutout
@@ -49,58 +49,74 @@ export function ProductVisual({
         ? media.detailAlt
         : media.alt;
 
+  if (isAuthorizedPackshot) {
+    return (
+      <div
+        className={`product-visual relative h-full w-full overflow-hidden ${className}`}
+        style={{ backgroundColor: media.softHex, '--pv-accent': media.accentHex, '--pv-soft': media.softHex } as CSSProperties}
+      >
+        <ProductArtMotif productId={productId} />
+        <Image
+          src={src}
+          alt={alt}
+          fill
+          preload={priority}
+          loading={eagerLoading ? 'eager' : undefined}
+          fetchPriority={priority ? 'high' : undefined}
+          sizes={sizes}
+          className="relative z-[1] object-contain p-5 drop-shadow-[0_20px_28px_rgba(36,33,38,0.16)] transition-transform duration-500 ease-out group-hover:scale-105"
+        />
+      </div>
+    );
+  }
+
   return (
     <div
       className={`product-visual relative h-full w-full overflow-hidden ${className}`}
-      style={{ '--pv-accent': media.accentHex, '--pv-soft': media.softHex } as CSSProperties}
+      style={{ backgroundColor: media.softHex, '--pv-accent': media.accentHex, '--pv-soft': media.softHex } as CSSProperties}
     >
-      <Image
-        src={src}
-        alt={alt}
-        fill
-        preload={priority}
-        loading={eagerLoading ? 'eager' : undefined}
-        fetchPriority={priority ? 'high' : undefined}
-        sizes={sizes}
-        className={
-          mode === 'cutout'
-            ? 'object-contain p-5 drop-shadow-[0_18px_28px_rgba(36,33,38,0.22)] transition-transform duration-500 ease-out group-hover:scale-105'
-            : 'object-cover transition-transform duration-700 ease-out group-hover:scale-105'
-        }
-      />
+      {/* Joyful product-specific pastel SVG composition */}
+      <ProductArtMotif productId={productId} />
 
-      {hoverRevealDetail && mode === 'primary' && (
+      {/* Organic sculpted texture window with soft studio shadow */}
+      <div className="absolute inset-[10%] z-[1] overflow-hidden rounded-[22px] bg-[#FAF8F4] shadow-[0_14px_30px_rgba(36,33,38,0.11)] transition-transform duration-500 ease-out group-hover:scale-[1.03] group-hover:-translate-y-0.5">
         <Image
-          src={media.detail}
-          alt=""
+          src={src}
+          alt={alt}
           fill
+          preload={priority}
           loading={eagerLoading ? 'eager' : undefined}
+          fetchPriority={priority ? 'high' : undefined}
           sizes={sizes}
-          aria-hidden="true"
-          className="object-cover opacity-0 transition-opacity duration-500 ease-out group-hover:opacity-100"
+          className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
         />
-      )}
 
-      {/* Subtle architectural pack-silhouette miniature pinned in bottom-left studio box */}
-      {showSilhouetteBadge && mode !== 'cutout' && (
-        <div
-          className="pointer-events-none absolute bottom-3 left-3 z-[3] flex items-center gap-2 border border-[rgba(36,33,38,0.16)] bg-[#FAF8F4]/92 px-2 py-1.5 backdrop-blur-md shadow-[0_6px_18px_rgba(36,33,38,0.08)]"
-          title="Unbranded pack geometry reference — official Daisy Organic photograph pending authorization"
+        {hoverRevealDetail && mode === 'primary' && (
+          <Image
+            src={media.detail}
+            alt=""
+            fill
+            loading={eagerLoading ? 'eager' : undefined}
+            sizes={sizes}
+            aria-hidden="true"
+            className="object-cover opacity-0 transition-opacity duration-500 ease-out group-hover:opacity-100"
+          />
+        )}
+      </div>
+
+      {/* Discreet honest visual status note (does not clutter card) */}
+      {showPackStatus && mode === 'primary' && (
+        <span
+          className="pointer-events-none absolute bottom-3 left-3 z-[3] inline-flex items-center gap-1.5 rounded-full bg-[#FAF8F4]/92 px-2.5 py-1 font-ui text-[0.58rem] font-semibold tracking-[0.06em] text-[#242126]/85 backdrop-blur-sm shadow-[0_4px_12px_rgba(36,33,38,0.06)]"
+          title="Temporary texture study — authentic Daisy Organic packshot pending owner upload"
         >
-          <span className="relative h-8 w-6 shrink-0 overflow-hidden bg-[#F1EAE1]/70">
-            <Image
-              src={media.cutout}
-              alt=""
-              fill
-              loading={eagerLoading ? 'eager' : undefined}
-              sizes="36px"
-              className="object-contain p-0.5"
-            />
-          </span>
-          <span className="font-ui text-[0.58rem] font-semibold uppercase tracking-[0.11em] text-[#242126]">
-            {badgeText}
-          </span>
-        </div>
+          <span
+            className="h-1.5 w-1.5 rounded-full shrink-0"
+            style={{ backgroundColor: media.accentHex }}
+            aria-hidden="true"
+          />
+          Texture study · Packshot pending
+        </span>
       )}
     </div>
   );

@@ -1,17 +1,16 @@
 'use client';
 
-import Image from 'next/image';
 import Link from 'next/link';
 import { ShoppingBag, ArrowRight, Heart, GitCompare } from 'lucide-react';
 import { useEffect, useState, type CSSProperties } from 'react';
 import { Dialog, DialogContent, DialogTrigger } from '@/components/ui/dialog';
 import { QuantityControl } from '@/components/ui/quantity-control';
+import { ProductVisual } from '@/components/ui/product-visual';
 import { useCart } from '@/domains/commerce/provider';
 import { useWishlist } from '@/domains/commerce/wishlist-provider';
 import { useCompare } from '@/domains/commerce/compare-provider';
 import { useRecentlyViewed } from '@/domains/commerce/recently-viewed-provider';
 import { useCartDrawerCtx } from '@/components/providers/cart-drawer-context';
-import { getProductMedia } from '@/domains/products/media';
 import { getProductStudy } from '@/domains/products/presentation';
 import { formatPriceMinor } from '@/lib/utils';
 import type { Product } from '@/domains/products/types';
@@ -34,7 +33,6 @@ export function ProductQuickView({ product, className = '', label = 'Quick view'
 
   const canAdd = canAddMore(product.id, qty);
   const study = getProductStudy(product.id);
-  const media = getProductMedia(product.id);
   const saved = isSaved(product.id);
   const comparing = isComparing(product.id);
 
@@ -89,14 +87,14 @@ export function ProductQuickView({ product, className = '', label = 'Quick view'
           data-accent={product.id}
           style={{ '--accent': study.accentHex, '--accent-soft': study.softHex } as CSSProperties}
         >
-          {/* Clean Studio Visual */}
-          <div className="relative min-h-[19rem] md:min-h-[27rem] overflow-hidden bg-[#F1EAE1]">
-            <Image
-              src={media.primary}
-              alt={media.alt}
-              fill
+          {/* Pastel Artwork & Texture Stage */}
+          <div className="relative min-h-[19rem] md:min-h-[27rem] overflow-hidden">
+            <ProductVisual
+              productId={product.id}
+              mode="primary"
+              showPackStatus
+              hoverRevealDetail={false}
               sizes="(max-width: 768px) 92vw, 440px"
-              className="object-cover"
             />
           </div>
 

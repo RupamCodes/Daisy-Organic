@@ -46,8 +46,8 @@ const PRODUCT_CATALOGUE_DATA = {
     packaging: { colorField: 'white', colorCode: 'white', colorMeaning: 'Seller specification; may describe product or pack; not visually verified.', packagingDetails: 'carton boxes' },
     images: [
       {
-        url: '/assets/products/p001/primary.webp',
-        alt: 'Daisy Organic Anti Pimple Cream — porcelain cream emulsion and magenta studio glass composition (authorized packshot pending)',
+        url: '/assets/products/p001/primary-v4.webp',
+        alt: 'Daisy Organic Anti Pimple Cream — smooth whipped cream texture swirl in sunlit studio tone (official packshot pending)',
         rightsStatus: 'authorized-photography-pending' as const,
         inspectionStatus: 'allowed' as const,
       },
@@ -240,8 +240,8 @@ const PRODUCT_CATALOGUE_DATA = {
     packaging: { colorField: 'white', colorCode: 'white', colorMeaning: 'Seller specification; may describe product or pack; not visually verified.', packagingDetails: 'carton boxes' },
     images: [
       {
-        url: '/assets/products/p004/primary.webp',
-        alt: 'Daisy Organic Spot Reducer Face Lotion — whipped skincare lotion swirl in stoneware dish under plum-toned daylight (authorized packshot pending)',
+        url: '/assets/products/p004/primary-v4.webp',
+        alt: 'Daisy Organic Spot Reducer Face Lotion — light skincare cream and gel swatches on butter-yellow and lilac ceramic tiles (official packshot pending)',
         rightsStatus: 'authorized-photography-pending' as const,
         inspectionStatus: 'allowed' as const,
       },
@@ -304,8 +304,8 @@ const PRODUCT_CATALOGUE_DATA = {
     packaging: { colorField: 'black', colorCode: 'black', colorMeaning: 'Seller specification; may describe product or pack; not visually verified.', packagingDetails: 'carton boxes' },
     images: [
       {
-        url: '/assets/products/p005/primary.webp',
-        alt: 'Daisy Organic Hair Fall Resistance Shampoo — frosted botanical glass bottle and golden herbal elixir with sage on travertine (authorized packshot pending)',
+        url: '/assets/products/p005/primary-v4.webp',
+        alt: 'Daisy Organic Hair Fall Resistance Shampoo — glossy healthy hair with airy water and lather droplets against fresh sage light (official packshot pending)',
         rightsStatus: 'authorized-photography-pending' as const,
         inspectionStatus: 'allowed' as const,
       },

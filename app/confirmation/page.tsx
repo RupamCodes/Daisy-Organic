@@ -16,11 +16,11 @@ function ConfirmationContent() {
     <div className="confirmation">
       <div className="confirmation__backdrop" aria-hidden="true">
         <Image
-          src="/assets/textures/dew-petal.webp"
+          src="/assets/campaigns/bloom-campaign-v4-desktop.webp"
           alt=""
           fill
           sizes="100vw"
-          className="object-cover opacity-20"
+          className="object-cover opacity-22"
         />
       </div>
       <Rosette className="confirmation__petal" />
@@ -35,7 +35,7 @@ function ConfirmationContent() {
           initial={{ scale: 0.85, rotate: -10 }}
           animate={{ scale: 1, rotate: 0 }}
           transition={{ type: 'spring', stiffness: 260, damping: 20, delay: 0.1 }}
-          className="flex h-16 w-16 items-center justify-center rounded-full border border-[#59376B]/30 bg-[#E6D9F2] text-[#59376B]"
+          className="flex h-16 w-16 items-center justify-center rounded-full border border-[#59376B]/20 bg-[#E8D9F4] text-[#59376B]"
         >
           <Check size={32} strokeWidth={1.4} aria-hidden="true" />
         </motion.div>

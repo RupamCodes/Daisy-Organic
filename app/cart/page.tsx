@@ -32,10 +32,10 @@ export default function CartPage() {
                 Shop the collection
               </Link>
             </div>
-            <div className="relative hidden aspect-[4/3] overflow-hidden border border-[rgba(36,33,38,0.14)] md:block">
+            <div className="relative hidden aspect-[4/3] overflow-hidden rounded-[24px] bg-[#E8D9F4]/40 md:block">
               <Image
-                src="/assets/lifestyle/ritual-desktop.webp"
-                alt="Sunlit skincare ritual with floating white daisy petals"
+                src="/assets/campaigns/concept-tiles-v4.webp"
+                alt="Pastel ceramic studio composition with light skincare swatches"
                 fill
                 sizes="45vw"
                 className="object-cover"
