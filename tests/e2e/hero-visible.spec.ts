@@ -39,10 +39,11 @@ test('hero heading, CTA, product grid and footer are visually rendered', async (
       h.textContent?.trim().startsWith('Care'),
     );
     const cta = [...document.querySelectorAll('#hero-section button, #hero-section a')].find((b) =>
-      b.textContent?.includes('Shop'),
+      /explore the five studies/i.test(b.textContent ?? ''),
     );
+    // D02 homepage structure: the index section lists all five studies as rows.
     const productLinks = Array.from(
-      document.querySelectorAll('#product-discovery a[href^="/product/"]'),
+      document.querySelectorAll('#index a.index-row[href^="/product/"]'),
     );
     const visibleProducts = productLinks.filter((l) => {
       const r = l.getBoundingClientRect();
@@ -67,8 +68,8 @@ test('hero heading, CTA, product grid and footer are visually rendered', async (
   expect(state.headingVisible, 'hero heading invisible (opacity/visibility/size)').toBe(true);
   expect(state.ctaFound, 'hero CTA missing from DOM').toBe(true);
   expect(state.ctaVisible, 'hero CTA invisible (opacity/visibility/size)').toBe(true);
-  expect(state.productCount, 'no product cards rendered').toBe(5);
-  expect(state.visibleProducts, 'product cards invisible').toBe(5);
+  expect(state.productCount, 'index should list all five studies').toBe(5);
+  expect(state.visibleProducts, 'index rows invisible').toBe(5);
   expect(state.footerFound, 'footer missing from DOM').toBe(true);
   expect(state.footerVisible, 'footer invisible').toBe(true);
 });
@@ -80,7 +81,7 @@ test('hero heading is inside the initial viewport (desktop)', async ({ page }) =
   await page.waitForTimeout(1000);
 
   await expect(page.locator('h1', { hasText: 'Care' })).toBeInViewport();
-  await expect(page.getByRole('link', { name: /Shop the Collection/ })).toBeInViewport();
+  await expect(page.getByRole('link', { name: /Explore the five studies/ })).toBeInViewport();
 });
 
 test('reduced-motion still renders the hero visible', async ({ page }) => {

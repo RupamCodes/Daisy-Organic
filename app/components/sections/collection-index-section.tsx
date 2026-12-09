@@ -1,0 +1,46 @@
+import Link from 'next/link';
+import { ArrowRight } from 'lucide-react';
+import { Reveal } from '@/components/animation/reveal';
+import { CollectionDiscoverySection } from '@/components/sections/collection-discovery-section';
+import { getProductByID } from '@/domains/products/adapter';
+import { PRODUCT_STUDIES } from '@/domains/products/presentation';
+
+export function CollectionIndexSection() {
+  return (
+    <section className="section index-section" id="index" aria-labelledby="index-title">
+      <div className="container">
+        <Reveal trigger="view" className="index-section__head">
+          <div>
+            <p className="eyebrow"><span className="eyebrow__index">04</span> The index</p>
+            <h2 className="title-1" id="index-title">The collection, <em>considered.</em></h2>
+          </div>
+          <Link className="text-link" href="/shop">Open the full collection</Link>
+        </Reveal>
+
+        <div className="index-list">
+          {PRODUCT_STUDIES.map((study, index) => {
+            const product = getProductByID(study.id);
+            if (!product) return null;
+            return (
+              <Link
+                className="index-row"
+                href={`/product/${product.slug}`}
+                data-accent={study.id}
+                key={study.id}
+              >
+                <span className="index-row__num">{String(index + 1).padStart(2, '0')}</span>
+                <span className="index-row__name">{study.name}</span>
+                <span className="index-row__concern">{study.concernLabel}</span>
+                <span className="index-row__pack">{study.pack} · {study.format}</span>
+                <span className="index-row__arrow" aria-hidden="true"><ArrowRight size={16} strokeWidth={1.2} /></span>
+                <span className="index-row__preview" aria-hidden="true">{study.id}</span>
+              </Link>
+            );
+          })}
+        </div>
+      </div>
+
+      <CollectionDiscoverySection />
+    </section>
+  );
+}

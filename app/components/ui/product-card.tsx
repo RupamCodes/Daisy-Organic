@@ -1,99 +1,71 @@
+'use client';
+
 import Link from 'next/link';
 import Image from 'next/image';
-import { Product } from '@/domains/products/types';
+import { ShoppingBag } from 'lucide-react';
+import { useState } from 'react';
+import type { Product } from '@/domains/products/types';
 import { useCart } from '@/domains/commerce/provider';
 import { Button } from './button';
-import { ShoppingBag } from 'lucide-react';
+import { ProductQuickView } from './product-quick-view';
 
 interface ProductCardProps {
   product: Product;
   showQuickView?: boolean;
 }
 
-/**
- * A card is always visible by default. Entrance/reveal animation is owned by
- * the section that renders it (see Reveal), never by opacity-gating inside the
- * card, so a card can never render blank.
- */
 export function ProductCard({ product, showQuickView = true }: ProductCardProps) {
+  const [added, setAdded] = useState(false);
   const { addToCart, canAddMore } = useCart();
+  const canAdd = canAddMore(product.id, 1);
 
   const handleAddToCart = () => {
     addToCart(product.id, 1);
+    setAdded(true);
   };
 
-  const productAccentColor = {
-    P001: 'bg-petal-magenta',
-    P002: 'bg-rose',
-    P003: 'bg-mineral-cyan',
-    P004: 'bg-deep-orchid',
-    P005: 'bg-deep-sage',
-  } as const;
-
-  const accentColor = productAccentColor[product.id as keyof typeof productAccentColor] || 'bg-deep-orchid';
-
   return (
-    <div className="group relative">
-      <div className="bg-porcelain border border-border-subtle rounded-none shadow-sm hover:shadow-md transition-shadow">
-        <Link href={`/product/${product.slug}`} className="block">
-          <div className="aspect-[4/5] w-full overflow-hidden relative">
-            {product.images[0]?.url ? (
-              <Image
-                src={product.images[0].url}
-                alt={product.images[0].alt}
-                fill
-                sizes="(max-width: 640px) 100vw, (max-width: 1024px) 33vw, 25vw"
-                className="object-cover transition-transform group-hover:scale-105"
-                priority={false}
-              />
-            ) : (
-              <div
-                className={`${accentColor} flex items-center justify-center h-full w-full`}
-                style={{ backgroundColor: product.images[0]?.rightsStatus === 'placeholder' ? 'var(--color-petal-magenta)' : undefined }}
-              >
-                <span className="text-porcelain font-display font-light text-lg">{product.displayName}</span>
-              </div>
-            )}
-          </div>
-
-          <div className="p-4">
-            <h3 className="font-display font-light text-deep-orchid text-base sm:text-lg leading-tight mb-1 group-hover:text-petal-magenta transition-colors">
-              {product.displayName}
-            </h3>
-
-            <p className="text-secondary text-xs font-ui mb-2">{product.packSize.value} {product.packSize.unit}</p>
-
-            <div className="flex items-center justify-between">
-              <span className="text-editorial-ink font-ui font-medium text-sm">
-                ₹{(product.price.amountMinor / 100).toFixed(2)}
-              </span>
-              <Button
-                variant="primary"
-                size="sm"
-                onClick={handleAddToCart}
-                className="opacity-0 group-hover:opacity-100 transition-opacity"
-                aria-label={`Add ${product.displayName} to bag`}
-              >
-                <ShoppingBag className="h-4 w-4" />
-              </Button>
-            </div>
-          </div>
+    <article className="product-card group" data-product-card={product.id}>
+      <div className="product-card__visual">
+        <Link href={`/product/${product.slug}`} className="product-card__image-link" tabIndex={-1} aria-hidden="true">
+          <Image
+            src={product.images[0].url}
+            alt=""
+            fill
+            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 33vw, 25vw"
+            className="object-cover transition-transform duration-500 group-hover:scale-105"
+          />
         </Link>
-
-        {/* Quick View Button */}
         {showQuickView && (
-          <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
-            <Button
-              variant="outline"
-              size="sm"
-              className="bg-porcelain/95 backdrop-blur-sm"
-              aria-label={`Quick view ${product.displayName}`}
-            >
-              Quick View
-            </Button>
-          </div>
+          <ProductQuickView
+            product={product}
+            className="button button--outline button--small product-card__quick"
+          />
         )}
       </div>
-    </div>
+
+      <div className="product-card__info">
+        <Link href={`/product/${product.slug}`} className="product-card__name">
+          {product.displayName}
+        </Link>
+        <p className="product-card__pack">{product.packSize.value} {product.packSize.unit} · {product.format.listed}</p>
+        <div className="product-card__buy">
+          <span className="product-card__price">
+            ₹{(product.price.amountMinor / 100).toFixed(2)} <small>demo</small>
+          </span>
+          <Button
+            variant="primary"
+            size="sm"
+            onClick={handleAddToCart}
+            disabled={!canAdd}
+            aria-label={`Add ${product.displayName} to bag`}
+          >
+            <ShoppingBag className="h-4 w-4" aria-hidden="true" />
+            <span className="ml-2">{added ? 'Added' : 'Add'}</span>
+          </Button>
+        </div>
+        <span className="sr-only" role="status">{added ? `${product.displayName} added to the demonstration bag.` : ''}</span>
+      </div>
+    </article>
   );
 }

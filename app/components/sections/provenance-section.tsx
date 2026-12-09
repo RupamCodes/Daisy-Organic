@@ -1,72 +1,70 @@
-'use client';
-
-import { Reveal } from '@/components/animation/reveal';
 import Image from 'next/image';
-import { useState, useEffect } from 'react';
+import { Reveal } from '@/components/animation/reveal';
+
+const PANELS = [
+  {
+    title: 'Seller-listed',
+    copy: 'Product identity, pack size and wholesale listing price are recorded from TradeIndia. These are marketplace statements, not audited facts.',
+    tag: 'Recorded',
+    tagClass: 'tag--research',
+  },
+  {
+    title: 'Awaiting confirmation',
+    copy: 'Full INCI, directions, warnings, shelf life, consumer MRP, current stock and authorized pack photography are not available.',
+    tag: 'Owner confirmation required',
+    tagClass: 'tag--pending',
+  },
+  {
+    title: 'Never invented',
+    copy: 'No certification, clinical evidence, dermatologist approval, reviews, manufacturing history or founder story is produced to fill a gap.',
+    tag: 'Editorial rule',
+    tagClass: 'tag--verified',
+  },
+] as const;
 
 export function ProvenanceSection() {
-  const [isMobile, setIsMobile] = useState(false);
-
-  useEffect(() => {
-    const checkMobile = () => setIsMobile(window.innerWidth < 1024);
-    checkMobile();
-    window.addEventListener('resize', checkMobile);
-    return () => window.removeEventListener('resize', checkMobile);
-  }, []);
-
   return (
-    <section className="py-16 sm:py-24 bg-porcelain" id="provenance" aria-labelledby="provenance-title">
-      <div className="container mx-auto px-4">
-        <div className="provenance__grid lg:grid-cols-[1fr_1fr] gap-8 lg:gap-12 items-center">
-          {/* Provenance Copy */}
-          <Reveal className="provenance__copy">
-            <p className="eyebrow mb-4 sm:mb-6">
-              <span className="eyebrow__index">05</span> Brand Storytelling
-            </p>
-            <h2 className="display-2 text-deep-orchid mb-6" id="provenance-title">
-              The honesty layer.
-            </h2>
-            <p className="text-body-large mb-6 text-secondary">
-              This concept separates what the marketplace states from what the brand can prove. Ingredients, directions, certification and consumer pricing remain pending owner confirmation. The gaps are designed, not hidden.
-            </p>
-            <blockquote className="text-display-3 text-deep-orchid font-light italic font-display mb-6">
-              Nothing here is dressed up as proof.
-            </blockquote>
+    <section className="section provenance" id="provenance" aria-labelledby="provenance-title">
+      <div className="container provenance__grid">
+        <Reveal trigger="view" className="provenance__copy">
+          <p className="eyebrow"><span className="eyebrow__index">05</span> Provenance</p>
+          <h2 className="display-2" id="provenance-title">The honesty layer.</h2>
+          <p className="lede">
+            This concept separates what the marketplace states from what the brand can prove. Ingredients, directions,
+            certification and consumer pricing remain pending owner confirmation. The gaps are designed, not hidden.
+          </p>
+          <blockquote className="provenance__quote">“Nothing here is dressed up as proof.”</blockquote>
+        </Reveal>
+
+        <div>
+          <Reveal trigger="view" className="provenance__panels">
+            {PANELS.map((panel, index) => (
+              <article className="provenance-panel" key={panel.title}>
+                <span className="provenance-panel__mark" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+                <div>
+                  <h3>{panel.title}</h3>
+                  <p>{panel.copy}</p>
+                  <span className={`tag ${panel.tagClass}`}>{panel.tag}</span>
+                </div>
+              </article>
+            ))}
           </Reveal>
-
-          {/* Brand Storytelling Campaign Art */}
-          <Reveal delay={0.15} className="provenance__panels">
-            <div className="relative w-full">
-              {/* Desktop Campaign Image */}
-              <div className="hidden lg:block relative aspect-[20/13] overflow-hidden">
-                <Image
-                  src="/assets/campaigns/storytelling-desktop.svg"
-                  alt="Macro botanical composition with abstract leaf venation structures, cellular petal forms, seed pod textures in orchid and sage tones"
-                  fill
-                  priority={false}
-                  sizes="(max-width: 1440px) 100vw, 50vw"
-                  className="object-cover"
-                  quality={100}
-                />
-              </div>
-
-              {/* Mobile Campaign Image */}
-              <div className="lg:hidden relative aspect-[4/7] overflow-hidden">
-                <Image
-                  src="/assets/campaigns/storytelling-mobile.svg"
-                  alt="Vertical macro botanical composition with vertical leaf venation, cellular forms, seed pod texture"
-                  fill
-                  priority={false}
-                  sizes="100vw"
-                  className="object-cover"
-                  quality={100}
-                />
-              </div>
-
-              <div className="absolute bottom-4 left-1/2 -translate-x-1/2 text-xs text-secondary font-ui">
-                A study in everyday care · 2026
-              </div>
-            </div>
+          <Reveal trigger="view" delay={0.1} className="provenance__campaign">
+            <Image
+              src="/assets/campaigns/storytelling-desktop.svg"
+              alt="Macro botanical concept artwork"
+              fill
+              sizes="(max-width: 1024px) 100vw, 50vw"
+              className="hidden object-cover lg:block"
+            />
+            <Image
+              src="/assets/campaigns/storytelling-mobile.svg"
+              alt=""
+              fill
+              sizes="100vw"
+              className="object-cover lg:hidden"
+            />
+            <span>A study in everyday care · 2026</span>
           </Reveal>
         </div>
       </div>

@@ -1,0 +1,550 @@
+{
+  "d02-desktop": {
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "document": {
+      "width": 1440,
+      "height": 6094
+    },
+    "header": {
+      "x": 0,
+      "y": 32,
+      "width": 1440,
+      "height": 85,
+      "opacity": "1",
+      "visibility": "visible"
+    },
+    "hero": {
+      "x": 0,
+      "y": 117,
+      "width": 1440,
+      "height": 784,
+      "opacity": "1",
+      "visibility": "visible"
+    },
+    "heading": {
+      "x": 48.73,
+      "y": 249.53,
+      "width": 768.45,
+      "height": 277.38,
+      "opacity": "1",
+      "visibility": "visible"
+    },
+    "cta": {
+      "x": 57.59,
+      "y": 702.03,
+      "width": 260.33,
+      "height": 52,
+      "opacity": "1",
+      "visibility": "visible"
+    },
+    "headingFont": "\"Cormorant Garamond\", \"Iowan Old Style\", Baskerville, Georgia, serif",
+    "headingFontWeight": "300",
+    "cormorantLoaded": true,
+    "fonts": [
+      {
+        "family": "Cormorant Garamond",
+        "status": "loaded"
+      },
+      {
+        "family": "Cormorant Garamond",
+        "status": "loaded"
+      },
+      {
+        "family": "Manrope",
+        "status": "loaded"
+      }
+    ],
+    "sections": [
+      {
+        "id": "",
+        "label": null,
+        "heading": "Care, in full bloom.",
+        "x": 0,
+        "y": 117,
+        "width": 1440,
+        "height": 784,
+        "opacity": "1",
+        "visibility": "visible"
+      },
+      {
+        "id": "collection",
+        "label": null,
+        "heading": "Five studies in everyday care.",
+        "x": 0,
+        "y": 945.41,
+        "width": 1440,
+        "height": 1236.06,
+        "opacity": "1",
+        "visibility": "visible"
+      },
+      {
+        "id": "practice",
+        "label": null,
+        "heading": "Care is a practice, not a promise.",
+        "x": 0,
+        "y": 2181.47,
+        "width": 1440,
+        "height": 832,
+        "opacity": "1",
+        "visibility": "visible"
+      },
+      {
+        "id": "index",
+        "label": null,
+        "heading": "The collection, considered.",
+        "x": 0,
+        "y": 3013.47,
+        "width": 1440,
+        "height": 879.38,
+        "opacity": "1",
+        "visibility": "visible"
+      },
+      {
+        "id": "provenance",
+        "label": null,
+        "heading": "The honesty layer.",
+        "x": 0,
+        "y": 3892.84,
+        "width": 1440,
+        "height": 841.38,
+        "opacity": "1",
+        "visibility": "visible"
+      },
+      {
+        "id": "wholesale",
+        "label": null,
+        "heading": "A quieter kind of shelf.",
+        "x": 0,
+        "y": 4734.22,
+        "width": 1440,
+        "height": 703.33,
+        "opacity": "1",
+        "visibility": "visible"
+      }
+    ],
+    "horizontalOverflow": false,
+    "errors": []
+  },
+  "d02-mobile": {
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "document": {
+      "width": 390,
+      "height": 7627
+    },
+    "header": {
+      "x": 0,
+      "y": 39.78,
+      "width": 390,
+      "height": 73,
+      "opacity": "1",
+      "visibility": "visible"
+    },
+    "hero": {
+      "x": 0,
+      "y": 112.78,
+      "width": 390,
+      "height": 1057.66,
+      "opacity": "1",
+      "visibility": "visible"
+    },
+    "heading": {
+      "x": 14.55,
+      "y": 200.97,
+      "width": 301.31,
+      "height": 120.72,
+      "opacity": "1",
+      "visibility": "visible"
+    },
+    "cta": {
+      "x": 18.41,
+      "y": 491,
+      "width": 353.19,
+      "height": 52,
+      "opacity": "1",
+      "visibility": "visible"
+    },
+    "headingFont": "\"Cormorant Garamond\", \"Iowan Old Style\", Baskerville, Georgia, serif",
+    "headingFontWeight": "300",
+    "cormorantLoaded": true,
+    "fonts": [
+      {
+        "family": "Cormorant Garamond",
+        "status": "loaded"
+      },
+      {
+        "family": "Cormorant Garamond",
+        "status": "loaded"
+      },
+      {
+        "family": "Manrope",
+        "status": "loaded"
+      }
+    ],
+    "sections": [
+      {
+        "id": "",
+        "label": null,
+        "heading": "Care, in full bloom.",
+        "x": 0,
+        "y": 112.78,
+        "width": 390,
+        "height": 1057.66,
+        "opacity": "1",
+        "visibility": "visible"
+      },
+      {
+        "id": "collection",
+        "label": null,
+        "heading": "Five studies in everyday care.",
+        "x": 0,
+        "y": 1232.66,
+        "width": 390,
+        "height": 1573.48,
+        "opacity": "1",
+        "visibility": "visible"
+      },
+      {
+        "id": "practice",
+        "label": null,
+        "heading": "Care is a practice, not a promise.",
+        "x": 0,
+        "y": 2806.14,
+        "width": 390,
+        "height": 1015.19,
+        "opacity": "1",
+        "visibility": "visible"
+      },
+      {
+        "id": "index",
+        "label": null,
+        "heading": "The collection, considered.",
+        "x": 0,
+        "y": 3821.33,
+        "width": 390,
+        "height": 907.66,
+        "opacity": "1",
+        "visibility": "visible"
+      },
+      {
+        "id": "provenance",
+        "label": null,
+        "heading": "The honesty layer.",
+        "x": 0,
+        "y": 4728.98,
+        "width": 390,
+        "height": 1210.06,
+        "opacity": "1",
+        "visibility": "visible"
+      },
+      {
+        "id": "wholesale",
+        "label": null,
+        "heading": "A quieter kind of shelf.",
+        "x": 0,
+        "y": 5939.05,
+        "width": 390,
+        "height": 841.92,
+        "opacity": "1",
+        "visibility": "visible"
+      }
+    ],
+    "horizontalOverflow": false,
+    "errors": []
+  },
+  "app-desktop": {
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "document": {
+      "width": 1440,
+      "height": 7990
+    },
+    "header": {
+      "x": 0,
+      "y": 32,
+      "width": 1440,
+      "height": 85,
+      "opacity": "1",
+      "visibility": "visible"
+    },
+    "hero": {
+      "x": 0,
+      "y": 117,
+      "width": 1440,
+      "height": 784,
+      "opacity": "1",
+      "visibility": "visible"
+    },
+    "heading": {
+      "x": 48.73,
+      "y": 249.53,
+      "width": 768.45,
+      "height": 277.38,
+      "opacity": "1",
+      "visibility": "visible"
+    },
+    "cta": {
+      "x": 57.59,
+      "y": 702.03,
+      "width": 260.33,
+      "height": 52,
+      "opacity": "1",
+      "visibility": "visible"
+    },
+    "headingFont": "\"Cormorant Garamond\", \"Iowan Old Style\", Baskerville, Georgia, serif",
+    "headingFontWeight": "300",
+    "cormorantLoaded": true,
+    "fonts": [
+      {
+        "family": "Cormorant Garamond",
+        "status": "loaded"
+      },
+      {
+        "family": "Cormorant Garamond",
+        "status": "loaded"
+      },
+      {
+        "family": "Manrope",
+        "status": "loaded"
+      },
+      {
+        "family": "__nextjs-Geist",
+        "status": "unloaded"
+      },
+      {
+        "family": "__nextjs-Geist Mono",
+        "status": "unloaded"
+      },
+      {
+        "family": "__nextjs-Geist",
+        "status": "loaded"
+      },
+      {
+        "family": "__nextjs-Geist Mono",
+        "status": "unloaded"
+      }
+    ],
+    "sections": [
+      {
+        "id": "hero-section",
+        "label": null,
+        "heading": "Care, infull bloom.",
+        "x": 0,
+        "y": 117,
+        "width": 1440,
+        "height": 784,
+        "opacity": "1",
+        "visibility": "visible"
+      },
+      {
+        "id": "product-discovery",
+        "label": null,
+        "heading": "Five studies in everyday care.",
+        "x": 0,
+        "y": 945.41,
+        "width": 1440,
+        "height": 1983.02,
+        "opacity": "1",
+        "visibility": "visible"
+      },
+      {
+        "id": "practice",
+        "label": null,
+        "heading": "Care is a practice, not a promise.",
+        "x": 0,
+        "y": 2928.42,
+        "width": 1440,
+        "height": 832,
+        "opacity": "1",
+        "visibility": "visible"
+      },
+      {
+        "id": "index",
+        "label": null,
+        "heading": "The collection, considered.",
+        "x": 0,
+        "y": 3760.42,
+        "width": 1440,
+        "height": 1655.69,
+        "opacity": "1",
+        "visibility": "visible"
+      },
+      {
+        "id": "provenance",
+        "label": null,
+        "heading": "The honesty layer.",
+        "x": 0,
+        "y": 5416.11,
+        "width": 1440,
+        "height": 1188.98,
+        "opacity": "1",
+        "visibility": "visible"
+      },
+      {
+        "id": "wholesale",
+        "label": null,
+        "heading": "A quieter kind of shelf.",
+        "x": 0,
+        "y": 6605.09,
+        "width": 1440,
+        "height": 727.63,
+        "opacity": "1",
+        "visibility": "visible"
+      }
+    ],
+    "horizontalOverflow": false,
+    "errors": []
+  },
+  "app-mobile": {
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "document": {
+      "width": 390,
+      "height": 10033
+    },
+    "header": {
+      "x": 0,
+      "y": 54.08,
+      "width": 390,
+      "height": 73,
+      "opacity": "1",
+      "visibility": "visible"
+    },
+    "hero": {
+      "x": 0,
+      "y": 127.08,
+      "width": 390,
+      "height": 1057.66,
+      "opacity": "1",
+      "visibility": "visible"
+    },
+    "heading": {
+      "x": 14.55,
+      "y": 215.27,
+      "width": 301.31,
+      "height": 120.72,
+      "opacity": "1",
+      "visibility": "visible"
+    },
+    "cta": {
+      "x": 18.41,
+      "y": 505.3,
+      "width": 353.19,
+      "height": 52,
+      "opacity": "1",
+      "visibility": "visible"
+    },
+    "headingFont": "\"Cormorant Garamond\", \"Iowan Old Style\", Baskerville, Georgia, serif",
+    "headingFontWeight": "300",
+    "cormorantLoaded": true,
+    "fonts": [
+      {
+        "family": "Cormorant Garamond",
+        "status": "loaded"
+      },
+      {
+        "family": "Cormorant Garamond",
+        "status": "loaded"
+      },
+      {
+        "family": "Manrope",
+        "status": "loaded"
+      },
+      {
+        "family": "__nextjs-Geist",
+        "status": "unloaded"
+      },
+      {
+        "family": "__nextjs-Geist Mono",
+        "status": "unloaded"
+      },
+      {
+        "family": "__nextjs-Geist",
+        "status": "loaded"
+      },
+      {
+        "family": "__nextjs-Geist Mono",
+        "status": "unloaded"
+      }
+    ],
+    "sections": [
+      {
+        "id": "hero-section",
+        "label": null,
+        "heading": "Care, infull bloom.",
+        "x": 0,
+        "y": 127.08,
+        "width": 390,
+        "height": 1057.66,
+        "opacity": "1",
+        "visibility": "visible"
+      },
+      {
+        "id": "product-discovery",
+        "label": null,
+        "heading": "Five studies in everyday care.",
+        "x": 0,
+        "y": 1246.95,
+        "width": 390,
+        "height": 3282.58,
+        "opacity": "1",
+        "visibility": "visible"
+      },
+      {
+        "id": "practice",
+        "label": null,
+        "heading": "Care is a practice, not a promise.",
+        "x": 0,
+        "y": 4529.53,
+        "width": 390,
+        "height": 1015.19,
+        "opacity": "1",
+        "visibility": "visible"
+      },
+      {
+        "id": "index",
+        "label": null,
+        "heading": "The collection, considered.",
+        "x": 0,
+        "y": 5544.72,
+        "width": 390,
+        "height": 1270.19,
+        "opacity": "1",
+        "visibility": "visible"
+      },
+      {
+        "id": "provenance",
+        "label": null,
+        "heading": "The honesty layer.",
+        "x": 0,
+        "y": 6814.91,
+        "width": 390,
+        "height": 1506.06,
+        "opacity": "1",
+        "visibility": "visible"
+      },
+      {
+        "id": "wholesale",
+        "label": null,
+        "heading": "A quieter kind of shelf.",
+        "x": 0,
+        "y": 8320.97,
+        "width": 390,
+        "height": 866.22,
+        "opacity": "1",
+        "visibility": "visible"
+      }
+    ],
+    "horizontalOverflow": false,
+    "errors": []
+  }
+}

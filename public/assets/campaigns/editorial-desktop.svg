@@ -25,29 +25,29 @@
       <circle cx="2" cy="2" r="0.5" fill="#FFFFFF" opacity="0.02"/>
     </pattern>
   </defs>
-  
+
   <!-- Deep orchid background -->
   <rect width="2400" height="1400" fill="url(#orchidBg)"/>
   <rect width="2400" height="1400" fill="url(#fineTexture)"/>
   <ellipse cx="480" cy="420" rx="900" ry="600" fill="url(#deepGlow1)"/>
   <ellipse cx="1920" cy="980" rx="800" ry="500" fill="url(#deepGlow2)"/>
   <ellipse cx="1200" cy="700" rx="1000" ry="700" fill="url(#deepGlow3)"/>
-  
+
   <!-- Sculptural dark forms -->
   <g filter="url(#orchidShadow)">
     <!-- Main architectural podium -->
-    <path d="M300,900 C300,900 150,1200 400,1400 C650,1600 1100,1400 1400,1200 C1700,1000 1600,900 1600,900 L300,900 Z" 
+    <path d="M300,900 C300,900 150,1200 400,1400 C650,1600 1100,1400 1400,1200 C1700,1000 1600,900 1600,900 L300,900 Z"
           fill="#1A181C" stroke="#59376B" stroke-width="1" opacity="0.8"/>
-    
+
     <!-- Secondary dark form -->
-    <path d="M600,1050 C600,1050 450,1300 800,1400 C1150,1500 1550,1350 1700,1100 C1850,850 1600,1050 1600,1050 L600,1050 Z" 
-          fill="#242126" stroke="#A83978" stroke-width="0.5" opacity="0.6"/>
-    
+    <path d="M600,1050 C600,1050 450,1300 800,1400 C1150,1500 1550,1350 1700,1100 C1850,850 1600,1050 1600,1050 L600,1050 Z"
+          fill="#242126" stroke="#A8376B" stroke-width="0.5" opacity="0.6"/>
+
     <!-- Tertiary subtle form -->
-    <path d="M1000,950 C1000,950 850,1150 1150,1300 C1450,1450 1800,1250 1900,1000 C2000,750 1800,950 1800,950 L1000,950 Z" 
+    <path d="M1000,950 C1000,950 850,1150 1150,1300 C1450,1450 1800,1250 1900,1000 C2000,750 1800,950 1800,950 L1000,950 Z"
           fill="#2E2833" stroke="none" opacity="0.4"/>
   </g>
-  
+
   <!-- Delicate flower details in deep orchid -->
   <g opacity="0.25">
     <!-- Main flower form -->
@@ -58,7 +58,7 @@
       <ellipse cx="0" cy="0" rx="80" ry="120" fill="none" stroke="#E6D9F2" stroke-width="1.5" opacity="0.4" transform="rotate(135)"/>
       <circle cx="0" cy="0" r="25" fill="#A83978" opacity="0.5"/>
     </g>
-    
+
     <!-- Secondary flower -->
     <g transform="translate(1900, 1000)">
       <ellipse cx="0" cy="0" rx="50" ry="80" fill="none" stroke="#E6D9F2" stroke-width="1" opacity="0.3" transform="rotate(15)"/>
@@ -67,16 +67,16 @@
       <ellipse cx="0" cy="0" rx="50" ry="80" fill="none" stroke="#E6D9F2" stroke-width="1" opacity="0.3" transform="rotate(150)"/>
       <circle cx="0" cy="0" r="18" fill="#E6D9F2" opacity="0.3"/>
     </g>
-    
+
     <!-- Tertiary flower detail -->
     <g transform="translate(1200, 200)">
-      <path d="M0,-60 C-20,-30 -40,-20 -30,10 C-15,40 15,40 30,10 C40,-20 20,-30 0,-60" 
+      <path d="M0,-60 C-20,-30 -40,-20 -30,10 C-15,40 15,40 30,10 C40,-20 20,-30 0,-60"
             fill="none" stroke="#E6D9F2" stroke-width="1" opacity="0.25"/>
-      <path d="M0,-60 C20,-30 40,-20 30,10 C15,40 -15,40 -30,10 C-40,-20 -20,-30 0,-60" 
+      <path d="M0,-60 C20,-30 40,-20 30,10 C15,40 -15,40 -30,10 C-40,-20 -20,-30 0,-60"
             fill="none" stroke="#E6D9F2" stroke-width="1" opacity="0.25" transform="rotate(90)"/>
     </g>
   </g>
-  
+
   <!-- Petal scatter in deep tones -->
   <g opacity="0.15">
     <ellipse cx="300" cy="500" rx="40" ry="22" fill="#A83978" transform="rotate(-20 300 500)"/>
@@ -86,7 +86,7 @@
     <ellipse cx="2200" cy="700" rx="28" ry="16" fill="#A83978" transform="rotate(-25 2200 700)"/>
     <ellipse cx="2000" cy="1000" rx="22" ry="13" fill="#E6D9F2" transform="rotate(40 2000 1000)"/>
   </g>
-  
+
   <!-- Fine botanical line work -->
   <g stroke="#E6D9F2" stroke-width="0.8" fill="none" opacity="0.12" stroke-linecap="round">
     <path d="M100,1200 C150,1100 250,1000 350,950"/>
@@ -95,21 +95,5 @@
     <path d="M2200,1250 C2150,1150 2050,1050 1950,1000"/>
     <path d="M1200,100 C1250,200 1350,300 1400,400"/>
     <path d="M1150,150 C1100,250 1000,350 950,450"/>
-  </g>
-  
-  <!-- Reserved space for oversized editorial typography -->
-  <g opacity="0.1">
-    <rect x="200" y="150" width="2000" height="180" fill="none" stroke="#E6D9F2" stroke-width="1" stroke-dasharray="12,24" rx="2"/>
-    <text x="1200" y="270" text-anchor="middle" font-family="Manrope, sans-serif" font-size="16" fill="#E6D9F2" font-weight="500" letter-spacing="0.14em">
-      [Editorial Campaign Headline Zone — Cormorant Garamond Display]
-    </text>
-  </g>
-  
-  <!-- Reserved space for supporting line -->
-  <g opacity="0.08">
-    <rect x="400" y="350" width="1600" height="80" fill="none" stroke="#A83978" stroke-width="0.5" stroke-dasharray="8,16" rx="2"/>
-    <text x="1200" y="405" text-anchor="middle" font-family="Manrope, sans-serif" font-size="13" fill="#A83978" font-weight="400">
-      [Supporting Editorial Line Zone — Manrope]
-    </text>
   </g>
 </svg>

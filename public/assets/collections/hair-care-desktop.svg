@@ -24,54 +24,54 @@
       <path d="M4,0 L4,8 M0,4 L8,4" stroke="#5E7054" stroke-width="0.3" opacity="0.02"/>
     </pattern>
   </defs>
-  
+
   <!-- Porcelain/sage background -->
   <rect width="1600" height="1200" fill="url(#hairCareBg)"/>
   <rect width="1600" height="1200" fill="url(#hairTexture)"/>
   <ellipse cx="480" cy="240" rx="700" ry="500" fill="url(#hairGlow1)"/>
   <ellipse cx="1120" cy="960" rx="600" ry="400" fill="url(#hairGlow2)"/>
   <ellipse cx="800" cy="600" rx="800" ry="600" fill="url(#hairGlow3)"/>
-  
+
   <!-- Flowing fabric forms in sage/porcelain -->
   <g filter="url(#hairShadow)">
     <!-- Main flowing form -->
-    <path d="M150,800 C150,800 50,1000 300,1150 C550,1300 950,1250 1200,1050 C1450,850 1100,800 1100,800 L150,800 Z" 
+    <path d="M150,800 C150,800 50,1000 300,1150 C550,1300 950,1250 1200,1050 C1450,850 1100,800 1100,800 L150,800 Z"
           fill="#FFFFFF" stroke="#C8D4BC" stroke-width="1" opacity="0.95"/>
-    
+
     <!-- Secondary flowing drape -->
-    <path d="M300,850 C300,850 150,1050 450,1200 C750,1350 1150,1250 1350,1000 C1550,750 1200,850 1200,850 L300,850 Z" 
+    <path d="M300,850 C300,850 150,1050 450,1200 C750,1350 1150,1250 1350,1000 C1550,750 1200,850 1200,850 L300,850 Z"
           fill="#F8FAF6" stroke="#C8D4BC" stroke-width="0.5" opacity="0.7"/>
-    
+
     <!-- Tertiary subtle flow -->
-    <path d="M550,800 C550,800 400,1000 700,1150 C1000,1300 1300,1150 1400,950 C1500,750 1250,800 1250,800 L550,800 Z" 
+    <path d="M550,800 C550,800 400,1000 700,1150 C1000,1300 1300,1150 1400,950 C1500,750 1250,800 1250,800 L550,800 Z"
           fill="#F0F2EB" stroke="none" opacity="0.5"/>
   </g>
-  
+
   <!-- Abstract flowing botanical forms -->
   <g opacity="0.22">
     <!-- Main flowing stem -->
-    <path d="M200,350 C220,300 280,220 260,150 C240,80 200,50 180,30 C160,10 140,40 140,80 C140,120 160,180 180,220 C200,260 220,320 200,350" 
+    <path d="M200,350 C220,300 280,220 260,150 C240,80 200,50 180,30 C160,10 140,40 140,80 C140,120 160,180 180,220 C200,260 220,320 200,350"
           fill="#C8D4BC" opacity="0.4"/>
-    <path d="M190,350 C170,300 110,220 130,150 C150,80 190,50 210,30 C230,10 250,40 250,80 C250,120 230,180 210,220 C190,260 170,320 190,350" 
+    <path d="M190,350 C170,300 110,220 130,150 C150,80 190,50 210,30 C230,10 250,40 250,80 C250,120 230,180 210,220 C190,260 170,320 190,350"
           fill="#E4E8DD" opacity="0.5"/>
-    
+
     <!-- Secondary flowing forms -->
     <g transform="translate(1200, 400)">
-      <path d="M0,0 C30,-50 80,-120 50,-180 C20,-240 -30,-220 -60,-160 C-90,-100 -50,0 0,0" 
+      <path d="M0,0 C30,-50 80,-120 50,-180 C20,-240 -30,-220 -60,-160 C-90,-100 -50,0 0,0"
             fill="#C8D4BC" opacity="0.35"/>
-      <path d="M0,0 C-30,-50 -80,-120 -50,-180 C-20,-240 30,-220 60,-160 C90,-100 50,0 0,0" 
+      <path d="M0,0 C-30,-50 -80,-120 -50,-180 C-20,-240 30,-220 60,-160 C90,-100 50,0 0,0"
             fill="#E4E8DD" opacity="0.45"/>
     </g>
-    
+
     <!-- Tertiary delicate flows -->
     <g transform="translate(800, 200)">
-      <path d="M0,0 C15,-40 40,-100 20,-140 C0,-180 -20,-160 -20,-100 C-20,-40 0,0 0,0" 
+      <path d="M0,0 C15,-40 40,-100 20,-140 C0,-180 -20,-160 -20,-100 C-20,-40 0,0 0,0"
             fill="#C8D4BC" opacity="0.3"/>
-      <path d="M0,0 C-15,-40 -40,-100 -20,-140 C0,-180 20,-160 20,-100 C20,-40 0,0 0,0" 
+      <path d="M0,0 C-15,-40 -40,-100 -20,-140 C0,-180 20,-160 20,-100 C20,-40 0,0 0,0"
             fill="#E4E8DD" opacity="0.4"/>
     </g>
   </g>
-  
+
   <!-- Leaf/petal scatter in sage tones -->
   <g opacity="0.12">
     <ellipse cx="180" cy="350" rx="25" ry="14" fill="#C8D4BC" transform="rotate(-15 180 350)"/>
@@ -81,7 +81,7 @@
     <ellipse cx="1420" cy="480" rx="18" ry="11" fill="#C8D4BC" transform="rotate(-25 1420 480)"/>
     <ellipse cx="1480" cy="720" rx="15" ry="9" fill="#E4E8DD" transform="rotate(35 1480 720)"/>
   </g>
-  
+
   <!-- Fine botanical line work -->
   <g stroke="#5E7054" stroke-width="0.5" fill="none" opacity="0.08" stroke-linecap="round">
     <path d="M100,1050 C150,980 250,900 350,880"/>
@@ -90,21 +90,5 @@
     <path d="M1150,1100 C1100,1030 1000,950 900,930"/>
     <path d="M800,150 C750,220 650,320 600,400"/>
     <path d="M850,150 C900,220 1000,320 1050,400"/>
-  </g>
-  
-  <!-- Reserved space for collection label -->
-  <g opacity="0.1">
-    <rect x="150" y="100" width="1300" height="120" fill="none" stroke="#5E7054" stroke-width="1" stroke-dasharray="10,20" rx="2"/>
-    <text x="800" y="185" text-anchor="middle" font-family="Manrope, sans-serif" font-size="16" fill="#5E7054" font-weight="500" letter-spacing="0.14em">
-      [Hair Care Collection Label Zone]
-    </text>
-  </g>
-  
-  <!-- Reserved space for category description -->
-  <g opacity="0.08">
-    <rect x="200" y="950" width="1200" height="80" fill="none" stroke="#5E7054" stroke-width="0.5" stroke-dasharray="8,16" rx="2"/>
-    <text x="800" y="1005" text-anchor="middle" font-family="Manrope, sans-serif" font-size="13" fill="#5E7054" font-weight="400">
-      [Category Description Zone]
-    </text>
   </g>
 </svg>

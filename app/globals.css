@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import "./styles/components.css";
 
 @font-face {
   font-family: "Cormorant Garamond";
@@ -40,6 +41,7 @@
   --color-deep-sage: #5E7054;
   --color-secondary: #5E5661;
   --color-disabled: #8A8385;
+  --color-warning: #8A5A18;
 
   /* Status colors */
   --color-status-error: #9B2C2C;
@@ -280,21 +282,7 @@
   transition-timing-function: var(--motion-ease-exit);
 }
 
-/* Eyebrow typography */
-.eyebrow {
-  font-size: var(--text-label);
-  line-height: 1.3;
-  color: var(--color-secondary);
-}
-
-.eyebrow__index {
-  color: var(--color-deep-orchid);
-}
-
-.eyebrow__index::before {
-  content: '';
-  margin-right: 0.25em;
-}
+/* Eyebrow typography now lives in styles/components.css (D02 port). */
 
 /* Safe progressive-enhancement reveal.
    Essential content is fully visible by default (opacity: 1) so a JS failure,

@@ -1,138 +1,44 @@
+import Link from 'next/link';
+
 export function Footer() {
   return (
-    <footer className="bg-porcelain border-t border-border-subtle" role="contentinfo">
-      <div className="container mx-auto px-4">
-        {/* Footer Top Content */}
-        <div className="pt-12 pb-8">
-          <h3 className="font-display font-light text-deep-orchid text-h3 mb-4">Signature</h3>
-          <p className="text-secondary text-sm leading-relaxed mb-6">
-            A contemporary botanical study, made for the ordinary ritual.
-          </p>
-
-          <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3">
-            {/* Collection */}
-            <div>
-              <span className="text-xs text-secondary font-ui mb-3 block">Collection</span>
-              <ul className="space-y-2">
-                <li>
-                  <a
-                    href="/shop"
-                    className="text-editorial-ink text-sm font-ui hover:text-deep-orchid transition-colors"
-                  >
-                    All studies
-                  </a>
-                </li>
-                <li>
-                  <a
-                    href="/product/anti-pimple-cream"
-                    className="text-editorial-ink text-sm font-ui hover:text-deep-orchid transition-colors"
-                  >
-                    P001 · Anti Pimple Cream
-                  </a>
-                </li>
-                <li>
-                  <a
-                    href="/product/anti-acne-cream"
-                    className="text-editorial-ink text-sm font-ui hover:text-deep-orchid transition-colors"
-                  >
-                    P003 · Anti Acne
-                  </a>
-                </li>
-                <li>
-                  <a
-                    href="/product/hair-fall-resistance-shampoo"
-                    className="text-editorial-ink text-sm font-ui hover:text-deep-orchid transition-colors"
-                  >
-                    P005 · Hair
-                  </a>
-                </li>
-              </ul>
-            </div>
-
-            {/* House */}
-            <div>
-              <span className="text-xs text-secondary font-ui mb-3 block">House</span>
-              <ul className="space-y-2">
-                <li>
-                  <a
-                    href="#practice"
-                    className="text-editorial-ink text-sm font-ui hover:text-deep-orchid transition-colors"
-                  >
-                    Our practice
-                  </a>
-                </li>
-                <li>
-                  <a
-                    href="#provenance"
-                    className="text-editorial-ink text-sm font-ui hover:text-deep-orchid transition-colors"
-                  >
-                    Provenance
-                  </a>
-                </li>
-                <li>
-                  <a
-                    href="#wholesale"
-                    className="text-editorial-ink text-sm font-ui hover:text-deep-orchid transition-colors"
-                  >
-                    Wholesale
-                  </a>
-                </li>
-                <li>
-                  <a
-                    href="/cart"
-                    className="text-editorial-ink text-sm font-ui hover:text-deep-orchid transition-colors"
-                  >
-                    Demonstration bag
-                  </a>
-                </li>
-              </ul>
-            </div>
-
-            {/* Concept */}
-            <div>
-              <span className="text-xs text-secondary font-ui mb-3 block">Concept only</span>
-              <p className="text-secondary text-xs leading-relaxed mb-3">
-                Independent concept study. Not an official store. No products are for sale.
-              </p>
-              <ul className="space-y-2">
-                <li>
-                  <a
-                    href="/cart"
-                    className="text-editorial-ink text-sm font-ui hover:text-deep-orchid transition-colors"
-                  >
-                    Demonstration bag
-                  </a>
-                </li>
-              </ul>
-            </div>
+    <footer className="site-footer">
+      <div className="container site-footer__top">
+        <p className="site-footer__statement">A contemporary botanical study, made for the ordinary ritual.</p>
+        <nav className="site-footer__nav" aria-label="Footer">
+          <div className="footer-col">
+            <span className="label">Collection</span>
+            <Link href="/shop">All studies</Link>
+            <Link href="/product/daisy-organic-anti-pimple-cream">P001 · Anti Pimple Cream</Link>
+            <Link href="/product/daisy-organic-anti-acne-cream">P003 · Anti Acne</Link>
+            <Link href="/product/daisy-organic-hair-fall-resistance-shampoo">P005 · Hair</Link>
           </div>
-        </div>
-
-        {/* Signature Wordmark */}
-        <div className="text-center py-8 mb-4" aria-hidden="true">
-          <h2
-            className="font-display font-light"
-            style={{
-              fontSize: 'clamp(2rem, 8vw, 8rem)',
-              lineHeight: 1,
-              letterSpacing: 'var(--tracking-tightest)',
-            }}
-          >
-            DAISY
-          </h2>
-        </div>
-
-        {/* Legal */}
-        <div className="border-t border-border-subtle pt-6">
-          <p className="text-secondary text-xs leading-relaxed mb-2">
-            Independent, unofficial concept study. Not affiliated with or authorized by Rupnagar Organics or Daisy
-            Organic. The DAISY name and any related marks belong to their respective owners. Product information is
-            unverified; imagery is pending authorization. No products are offered for sale and no genuine order or
-            payment can be placed.
-          </p>
-          <p className="text-secondary text-xs leading-relaxed">
-            Concept direction · Synthetic demos · 2026
-          </p>
+          <div className="footer-col">
+            <span className="label">House</span>
+            <Link href="/#practice">Our practice</Link>
+            <Link href="/#provenance">Provenance</Link>
+            <Link href="/#wholesale">Wholesale</Link>
+            <Link href="/cart">Demonstration bag</Link>
+          </div>
+          <div className="footer-col">
+            <span className="label">Concept only</span>
+            <p>No contact channel is active. No orders, payments or customer information are collected.</p>
+            <Link href="/cart">Demonstration bag</Link>
+            <Link href="/shop">Collection composition</Link>
+          </div>
+        </nav>
+      </div>
+      <div className="site-footer__wordmark" aria-hidden="true"><span>DAISY</span></div>
+      <div className="site-footer__legal">
+        <p>
+          Independent, unofficial concept study. Not affiliated with or authorized by Rupnagar Organics or Daisy
+          Organic. The DAISY name and any related marks belong to their respective owners. Product information is
+          unverified; imagery is pending authorization. No products are offered for sale and no genuine order or
+          payment can be placed.
+        </p>
+        <div className="legal-meta">
+          <span>Concept direction · D02 restoration · 2026</span>
+          <span>Five researched records · one everyday practice</span>
         </div>
       </div>
     </footer>

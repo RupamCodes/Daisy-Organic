@@ -1,199 +1,131 @@
 'use client';
 
-import { Button } from '@/components/ui/button';
-import { Reveal } from '@/components/animation/reveal';
 import Image from 'next/image';
-import { useRef, useEffect, useState } from 'react';
-
-const PRODUCT_ACCENT_COLORS = {
-  P001: 'bg-petal-magenta',
-  P002: 'bg-rose',
-  P003: 'bg-mineral-cyan',
-  P004: 'bg-deep-orchid',
-  P005: 'bg-deep-sage',
-} as const;
-
-const PRODUCTS = [
-  { id: 'P001', displayName: 'Anti Pimple Cream', packSize: 'Face · 50 g' },
-  { id: 'P002', displayName: 'De Pigmentation Cream', packSize: 'Face · 50 g' },
-  { id: 'P003', displayName: 'Anti Acne Cream / Gel', packSize: 'Face · 50 g' },
-  { id: 'P004', displayName: 'Spot Reducer Face Lotion', packSize: 'Face · 50 g' },
-  { id: 'P005', displayName: 'Hair Fall Resistance Shampoo', packSize: 'Hair · 200 ml' },
-];
+import Link from 'next/link';
+import { ArrowRight } from 'lucide-react';
+import { Reveal } from '@/components/animation/reveal';
+import { Rosette } from '@/components/ui/rosette';
+import { useEffect, useRef } from 'react';
 
 export function HeroSection() {
-  const heroRef = useRef<HTMLDivElement>(null);
-  const specimenRef = useRef<HTMLDivElement>(null);
-  const [isMobile, setIsMobile] = useState(false);
+  const heroRef = useRef<HTMLElement>(null);
+  const campaignRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const hero = heroRef.current;
-    const specimen = specimenRef.current;
-    if (!hero || !specimen) return;
+    const campaign = campaignRef.current;
+    if (!hero || !campaign) return;
 
-    let lastScrollY = window.scrollY;
-    let animationFrameId: number;
-
-    const handleScroll = () => {
-      lastScrollY = window.scrollY;
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      if (reducedMotion.matches || window.innerWidth < 769) {
+        campaign.style.removeProperty('--parallax-y');
+        return;
+      }
+      const rect = hero.getBoundingClientRect();
+      const progress = Math.max(-1, Math.min(1, -rect.top / Math.max(rect.height, 1)));
+      campaign.style.setProperty('--parallax-y', `${(progress * 38).toFixed(2)}px`);
+    };
+    const queueUpdate = () => {
+      if (!frame) frame = window.requestAnimationFrame(update);
     };
 
-    const updateParallax = () => {
-      if (!specimen) return;
-      const parallax = lastScrollY * 0.035;
-      specimen.style.transform = `translateY(${parallax}px)`;
-      animationFrameId = requestAnimationFrame(updateParallax);
-    };
-
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    animationFrameId = requestAnimationFrame(updateParallax);
-
+    update();
+    window.addEventListener('scroll', queueUpdate, { passive: true });
+    window.addEventListener('resize', queueUpdate);
+    reducedMotion.addEventListener('change', queueUpdate);
     return () => {
-      window.removeEventListener('scroll', handleScroll);
-      cancelAnimationFrame(animationFrameId);
+      window.removeEventListener('scroll', queueUpdate);
+      window.removeEventListener('resize', queueUpdate);
+      reducedMotion.removeEventListener('change', queueUpdate);
+      if (frame) window.cancelAnimationFrame(frame);
     };
   }, []);
-
-  useEffect(() => {
-    const checkMobile = () => setIsMobile(window.innerWidth < 1024);
-    checkMobile();
-    window.addEventListener('resize', checkMobile);
-    return () => window.removeEventListener('resize', checkMobile);
-  }, []);
-
-  const currentProduct = PRODUCTS[0]; // P001
-  const accentColor = PRODUCT_ACCENT_COLORS[currentProduct.id as keyof typeof PRODUCT_ACCENT_COLORS] || 'bg-deep-orchid';
 
   return (
-    <section
-      ref={heroRef}
-      className="relative min-h-screen flex flex-col items-center justify-start overflow-hidden bg-porcelain"
-      id="hero-section"
-    >
-      <div className="container mx-auto px-4 pt-8 sm:pt-12 lg:pt-16 relative z-10">
-        <div className="home-hero__grid lg:grid-cols-[1fr_1fr] gap-8 lg:gap-12 items-center">
-          {/* Hero Copy */}
-          <Reveal className="home-hero__copy text-center lg:text-left">
-            <p className="eyebrow mb-4 sm:mb-6">
+    <>
+      <section ref={heroRef} className="home-hero" id="hero-section" aria-labelledby="hero-title">
+        <div className="home-hero__grid">
+          <Reveal className="home-hero__copy">
+            <p className="eyebrow home-hero__eyebrow">
               <span className="eyebrow__index">01</span> A study in everyday care
             </p>
-            <h1 className="display-1 home-hero__title mb-6 sm:mb-8" id="hero-title">
+            <h1 className="display-1 home-hero__title" id="hero-title">
               <span className="line-mask"><span>Care, in</span></span>
               <span className="line-mask"><span><em>full bloom.</em></span></span>
             </h1>
-            <p className="home-hero__lede text-body-large mb-6 sm:mb-8 max-w-2xl mx-auto lg:mx-0">
-              The Art of Everyday Care — five essentials, one quiet standard.
+            <p className="home-hero__lede">
+              A contemporary botanical beauty house, imagined around five seller-listed everyday care products from
+              Hooghly, West Bengal. An independent concept study, not an official store.
             </p>
-            <div className="home-hero__actions mb-6">
-              <Button variant="primary" size="lg">
-                <a href="/shop">Explore the collection</a>
-              </Button>
+            <div className="home-hero__actions">
+              <Link className="button button--primary" href="/shop">
+                Explore the five studies <ArrowRight size={16} strokeWidth={1.4} aria-hidden="true" />
+              </Link>
+              <Link className="text-link" href="#practice">Read our approach</Link>
             </div>
-            <p className="home-hero__micro text-xs text-secondary">
-              <span>[CONCEPT] Unofficial demonstration. Product images pending authorization.</span>
+            <p className="home-hero__micro">
+              <span>Five researched records</span><span className="dot" aria-hidden="true" />
+              <span>One everyday practice</span><span className="dot" aria-hidden="true" />
+              <span>Imagery reserved</span>
             </p>
           </Reveal>
 
-          {/* Hero Art / Campaign Image */}
           <Reveal delay={0.15} className="home-hero__art">
-            <div
-              ref={specimenRef}
-              className="hero-specimen w-full relative"
-              aria-label="Cinematic hero campaign artwork"
-            >
-              {/* Campaign Image - Desktop */}
-              <div className="hidden lg:block relative aspect-[12/7] overflow-hidden">
+            <div className="hero-specimen" aria-label="Reserved product image study for P001 Anti Pimple Cream">
+              <span className="hero-specimen__bar" aria-hidden="true" />
+              <div className="hero-specimen__campaign" ref={campaignRef} aria-hidden="true">
                 <Image
                   src="/assets/hero/hero-desktop.svg"
-                  alt="Luxurious botanical beauty composition with sculptural fabric forms in porcelain and soft lilac"
+                  alt=""
                   fill
                   priority
-                  sizes="(max-width: 1440px) 100vw, 50vw"
-                  className="object-cover"
-                  quality={100}
+                  sizes="(max-width: 1024px) 100vw, 42vw"
+                  className="hidden lg:block object-cover"
                 />
-                {/* Product cutout zone - reserved transparent area for future authentic product PNG */}
-                <div
-                  className="absolute inset-0 pointer-events-none"
-                  aria-hidden="true"
-                  style={{
-                    background: 'linear-gradient(180deg, transparent 0%, transparent 100%)',
-                  }}
-                />
-              </div>
-
-              {/* Campaign Image - Mobile */}
-              <div className="lg:hidden relative aspect-[9/16] overflow-hidden">
                 <Image
                   src="/assets/hero/hero-mobile.svg"
-                  alt="Vertical botanical composition with flowing fabric forms, single elegant stem gesture"
+                  alt=""
                   fill
                   priority
                   sizes="100vw"
-                  className="object-cover"
-                  quality={100}
-                />
-                {/* Product cutout zone */}
-                <div
-                  className="absolute inset-0 pointer-events-none"
-                  aria-hidden="true"
-                  style={{
-                    background: 'linear-gradient(180deg, transparent 0%, transparent 100%)',
-                  }}
+                  className="lg:hidden object-cover"
                 />
               </div>
-
-              {/* Product Specimen Frame (fallback when no campaign image) */}
-              <div className="lg:hidden relative">
-                <div
-                  className="hero-specimen__frame border-2 rounded-none relative bg-porcelain flex items-center justify-center overflow-hidden mx-auto max-w-sm"
-                  style={{ borderColor: 'rgba(36, 33, 38, 0.16)' }}
-                >
-                  <div className="absolute top-2 left-2 text-xs text-secondary z-10">P001</div>
-                  <div className="absolute bottom-2 left-2 text-xs text-secondary z-10">50 g Cream</div>
-                  <div className="absolute top-2 right-2 text-xs text-secondary z-10">Concept identity</div>
-
-                  <div
-                    className="flex flex-col items-center justify-center p-4 text-center"
-                    style={{ borderColor: 'var(--color-petal-magenta)' }}
-                  >
-                    <div className="w-24 h-24 rounded-full bg-petal-magenta/10 flex items-center justify-center mb-2">
-                      <div className="w-16 h-16 rounded-full bg-petal-magenta"></div>
-                    </div>
-                    <span className="text-xs text-editorial-ink font-ui font-medium">
-                      Anti Pimple<br />
-                      Cream
-                    </span>
-                    <span className="text-xs text-secondary mt-1">Study 01 / 05</span>
-                  </div>
-                </div>
-
-                {/* Rosette Overlay */}
-                <div
-                  className="hero-specimen__rosette absolute -top-4 -right-4 w-20 h-20 border-2 border-dashed border-petal-magenta/30 rounded-full pointer-events-none"
-                  aria-hidden="true"
-                />
+              <div className="hero-specimen__meta">
+                <span className="label">Study 01 / 05<br />Face · cream</span>
+                <span className="label">Hooghly, WB<br />Concept identity</span>
               </div>
-
-              {/* Vertical Metadata */}
-              <div className="mt-4 text-center text-xs text-secondary">
-                <span>Unofficial concept · no genuine packaging shown</span>
+              <Rosette className="hero-specimen__rosette" />
+              <div className="hero-specimen__frame">
+                <span className="frame-id">P001</span>
+                <span className="frame-rule" aria-hidden="true" />
+                <span className="frame-copy">Authorized packshot<br />reserved</span>
+              </div>
+              <span className="hero-specimen__vertical">Unofficial concept · no genuine packaging shown</span>
+              <div className="hero-specimen__foot">
+                <span className="specimen-name">Anti Pimple<br />Cream</span>
+                <span className="specimen-meta">50 g<br />Demo pricing only</span>
               </div>
             </div>
           </Reveal>
         </div>
-      </div>
-
-      {/* Product Index Bar */}
-      <div className="mt-16 sm:mt-24 text-center">
-        <span className="inline-flex items-center gap-6 text-xs text-secondary">
+        <div className="home-hero__foot">
           <span>P001—P005</span>
-          <span className="dot" aria-hidden="true"></span>
           <span>50 g — 200 ml</span>
-          <span className="dot" aria-hidden="true"></span>
-          <span>Concept direction · 2026</span>
-        </span>
+          <span className="foot-accent">Concept direction · 2026</span>
+        </div>
+      </section>
+
+      <div className="name-band" aria-label="Concept summary">
+        <div className="name-band__inner">
+          <span><strong>Daisy Organic</strong> · a concept study</span>
+          <span>Botanical · editorial · everyday</span>
+          <span>Hooghly, West Bengal</span>
+        </div>
       </div>
-    </section>
+    </>
   );
 }

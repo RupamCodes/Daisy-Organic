@@ -21,28 +21,28 @@
       <circle cx="2" cy="2" r="0.5" fill="#FFFFFF" opacity="0.015"/>
     </pattern>
   </defs>
-  
+
   <!-- Deep orchid background -->
   <rect width="1200" height="1400" fill="url(#orchidMobileBg)"/>
   <rect width="1200" height="1400" fill="url(#mobileFineTexture)"/>
   <ellipse cx="600" cy="280" rx="800" ry="500" fill="url(#mobileDeepGlow1)"/>
   <ellipse cx="600" cy="1120" rx="700" ry="400" fill="url(#mobileDeepGlow2)"/>
-  
+
   <!-- Vertical sculptural forms -->
   <g filter="url(#mobileOrchidShadow)">
     <!-- Main podium -->
-    <path d="M150,800 C150,800 50,1050 300,1250 C550,1450 950,1350 1100,1100 C1250,850 1050,800 1050,800 L150,800 Z" 
+    <path d="M150,800 C150,800 50,1050 300,1250 C550,1450 950,1350 1100,1100 C1250,850 1050,800 1050,800 L150,800 Z"
           fill="#1A181C" stroke="#59376B" stroke-width="1" opacity="0.85"/>
-    
+
     <!-- Secondary form -->
-    <path d="M250,900 C250,900 100,1150 400,1300 C700,1450 1100,1350 1200,1050 C1300,750 1150,900 1150,900 L250,900 Z" 
+    <path d="M250,900 C250,900 100,1150 400,1300 C700,1450 1100,1350 1200,1050 C1300,750 1150,900 1150,900 L250,900 Z"
           fill="#242126" stroke="#A83978" stroke-width="0.5" opacity="0.6"/>
-    
+
     <!-- Tertiary -->
-    <path d="M450,850 C450,850 300,1100 600,1250 C900,1400 1150,1250 1200,1000 C1250,750 1000,850 1000,850 L450,850 Z" 
+    <path d="M450,850 C450,850 300,1100 600,1250 C900,1400 1150,1250 1200,1000 C1250,750 1000,850 1000,850 L450,850 Z"
           fill="#2E2833" stroke="none" opacity="0.4"/>
   </g>
-  
+
   <!-- Delicate flower details -->
   <g opacity="0.25">
     <!-- Main flower - centered top -->
@@ -53,7 +53,7 @@
       <ellipse cx="0" cy="0" rx="70" ry="100" fill="none" stroke="#E6D9F2" stroke-width="1.5" opacity="0.4" transform="rotate(135)"/>
       <circle cx="0" cy="0" r="22" fill="#A83978" opacity="0.5"/>
     </g>
-    
+
     <!-- Secondary flower - lower -->
     <g transform="translate(900, 1100)">
       <ellipse cx="0" cy="0" rx="40" ry="65" fill="none" stroke="#E6D9F2" stroke-width="1" opacity="0.3" transform="rotate(15)"/>
@@ -63,7 +63,7 @@
       <circle cx="0" cy="0" r="15" fill="#E6D9F2" opacity="0.3"/>
     </g>
   </g>
-  
+
   <!-- Petal scatter -->
   <g opacity="0.15">
     <ellipse cx="200" cy="400" rx="30" ry="18" fill="#A83978" transform="rotate(-20 200 400)"/>
@@ -73,7 +73,7 @@
     <ellipse cx="1100" cy="600" rx="22" ry="13" fill="#A83978" transform="rotate(-25 1100 600)"/>
     <ellipse cx="1000" cy="900" rx="18" ry="11" fill="#E6D9F2" transform="rotate(40 1000 900)"/>
   </g>
-  
+
   <!-- Fine botanical line work -->
   <g stroke="#E6D9F2" stroke-width="0.6" fill="none" opacity="0.1" stroke-linecap="round">
     <path d="M50,1300 C100,1200 200,1100 300,1050"/>
@@ -82,20 +82,5 @@
     <path d="M1150,1350 C1100,1250 1000,1150 900,1100"/>
     <path d="M600,100 C650,200 750,300 800,400"/>
     <path d="M550,100 C500,200 400,300 350,400"/>
-  </g>
-  
-  <!-- Reserved space for editorial typography -->
-  <g opacity="0.12">
-    <rect x="100" y="120" width="1000" height="140" fill="none" stroke="#E6D9F2" stroke-width="1" stroke-dasharray="10,20" rx="2"/>
-    <text x="600" y="215" text-anchor="middle" font-family="Manrope, sans-serif" font-size="14" fill="#E6D9F2" font-weight="500" letter-spacing="0.14em">
-      [Mobile Editorial Headline Zone]
-    </text>
-  </g>
-  
-  <g opacity="0.1">
-    <rect x="150" y="280" width="900" height="80" fill="none" stroke="#A83978" stroke-width="0.5" stroke-dasharray="8,16" rx="2"/>
-    <text x="600" y="335" text-anchor="middle" font-family="Manrope, sans-serif" font-size="12" fill="#A83978" font-weight="400">
-      [Mobile Supporting Line Zone]
-    </text>
   </g>
 </svg>

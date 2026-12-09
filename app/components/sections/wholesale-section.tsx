@@ -1,102 +1,59 @@
 'use client';
 
+import Image from 'next/image';
+import Link from 'next/link';
+import { useState } from 'react';
 import { Reveal } from '@/components/animation/reveal';
 import { Button } from '@/components/ui/button';
-import Image from 'next/image';
-import { useState, useEffect } from 'react';
+import { Dialog, DialogContent, DialogTrigger } from '@/components/ui/dialog';
+import { Rosette } from '@/components/ui/rosette';
 
 export function WholesaleSection() {
-  const [isMobile, setIsMobile] = useState(false);
-
-  useEffect(() => {
-    const checkMobile = () => setIsMobile(window.innerWidth < 1024);
-    checkMobile();
-    window.addEventListener('resize', checkMobile);
-    return () => window.removeEventListener('resize', checkMobile);
-  }, []);
+  const [open, setOpen] = useState(false);
 
   return (
-    <section className="py-16 sm:py-24 bg-porcelain" id="wholesale" aria-labelledby="wholesale-title">
-      <div className="container mx-auto px-4">
-        <div className="wholesale__grid lg:grid-cols-[1fr_1fr] gap-8 lg:gap-12 items-center">
-          {/* Wholesale Copy */}
-          <Reveal className="wholesale__copy">
-            <p className="eyebrow mb-4 sm:mb-6">
-              <span className="eyebrow__index">06</span> Wholesale
-            </p>
-            <h2 className="display-2 text-deep-orchid mb-6" id="wholesale-title">
-              A quieter kind <em>of shelf.</em>
-            </h2>
-            <p className="text-body-large mb-6 text-secondary">
-              A considered range for stockists who care about provenance as much as presentation. The wholesale
-              conversation begins with confirmed product information, not a catalogue of claims.
-            </p>
-            <ul className="space-y-2 mb-6">
-              <li className="flex text-sm text-secondary">
-                <span className="font-ui font-medium mr-2">Current line</span>
-                <span>5 researched studies</span>
-              </li>
-              <li className="flex text-sm text-secondary">
-                <span className="font-ui font-medium mr-2">Minimum order</span>
-                <span>Marketplace-listed, not confirmed</span>
-              </li>
-              <li className="flex text-sm text-secondary">
-                <span className="font-ui font-medium mr-2">Consumer pricing</span>
-                <span>Pending owner confirmation</span>
-              </li>
-            </ul>
-            <div className="flex flex-col sm:flex-row gap-3">
-              <Button variant="primary" size="lg">
-                Open a wholesale conversation
-              </Button>
-              <a
-                href="/shop"
-                className="inline-flex items-center justify-center px-4 py-2 border border-editorial-ink text-editorial-ink font-ui font-medium text-sm rounded-none hover:bg-editorial-ink hover:text-porcelain transition-colors"
-              >
-                Review the collection
-              </a>
-            </div>
-            <p className="mt-4 text-xs text-secondary">
-              This is a concept dialog. No message is sent and no distribution capability is claimed.
-            </p>
-          </Reveal>
-
-          {/* Wholesale Campaign Art */}
-          <Reveal delay={0.15} className="wholesale__art">
-            <div className="relative w-full">
-              {/* Desktop Campaign Image */}
-              <div className="hidden lg:block relative aspect-[20/11] overflow-hidden">
-                <Image
-                  src="/assets/campaigns/wholesale-desktop.svg"
-                  alt="Restrained deep editorial composition with architectural dark forms, subtle geometric dividers, minimal botanical stem reference"
-                  fill
-                  priority={false}
-                  sizes="(max-width: 1440px) 100vw, 50vw"
-                  className="object-cover"
-                  quality={100}
-                />
-              </div>
-
-              {/* Mobile Campaign Image */}
-              <div className="lg:hidden relative aspect-[2/3] overflow-hidden">
-                <Image
-                  src="/assets/campaigns/wholesale-mobile.svg"
-                  alt="Vertical deep editorial composition with vertical architectural forms, horizontal dividers"
-                  fill
-                  priority={false}
-                  sizes="100vw"
-                  className="object-cover"
-                  quality={100}
-                />
-              </div>
-
-              <div className="absolute bottom-4 left-1/2 -translate-x-1/2 px-4 py-2 bg-porcelain/80 backdrop-blur-sm rounded-sm text-xs text-secondary font-ui">
-                Campaign study 01 · Original concept art
-              </div>
-            </div>
-          </Reveal>
-        </div>
+    <section className="section wholesale" id="wholesale" aria-labelledby="wholesale-title">
+      <div className="wholesale__campaign" aria-hidden="true">
+        <Image src="/assets/campaigns/wholesale-desktop.svg" alt="" fill sizes="100vw" className="hidden object-cover lg:block" />
+        <Image src="/assets/campaigns/wholesale-mobile.svg" alt="" fill sizes="100vw" className="object-cover lg:hidden" />
       </div>
+      <div className="container wholesale__grid">
+        <Reveal trigger="view">
+          <p className="eyebrow"><span className="eyebrow__index">06</span> Wholesale</p>
+          <h2 className="display-2" id="wholesale-title">A quieter kind <em>of shelf.</em></h2>
+        </Reveal>
+        <Reveal trigger="view" delay={0.1} className="wholesale__copy">
+          <p>
+            A considered range for stockists who care about provenance as much as presentation. The wholesale
+            conversation begins with confirmed product information, not a catalogue of claims.
+          </p>
+          <ul className="wholesale__list">
+            <li><span>Current line</span><span>5 researched studies</span></li>
+            <li><span>Minimum order</span><span>Marketplace-listed, not confirmed</span></li>
+            <li><span>Consumer pricing</span><span>Pending owner confirmation</span></li>
+          </ul>
+          <div className="wholesale__actions">
+            <Dialog open={open} onOpenChange={setOpen}>
+              <DialogTrigger asChild>
+                <button className="button button--campaign" type="button">Open a wholesale conversation</button>
+              </DialogTrigger>
+              <DialogContent
+                title="Wholesale conversation"
+                description="A concept dialog, not a live enquiry form."
+                footer={<Button variant="outline" onClick={() => setOpen(false)}>Return to the study</Button>}
+              >
+                <div className="space-y-4 text-sm leading-relaxed text-secondary">
+                  <p>In a production engagement, this panel would collect a verified stockist brief and request a current line sheet from an authorized brand representative.</p>
+                  <p>No message has been sent. No wholesale capability, distribution network or commercial term is claimed by this demonstration.</p>
+                </div>
+              </DialogContent>
+            </Dialog>
+            <Link className="button button--outline" href="/shop">Review the collection</Link>
+          </div>
+          <p className="wholesale__note">The conversation button opens a concept dialog. No message is sent and no distribution capability is claimed.</p>
+        </Reveal>
+      </div>
+      <Rosette className="wholesale__petal" />
     </section>
   );
 }

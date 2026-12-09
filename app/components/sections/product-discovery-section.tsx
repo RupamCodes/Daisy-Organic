@@ -1,168 +1,176 @@
 'use client';
 
+import Link from 'next/link';
+import { useEffect, useRef, useState, type KeyboardEvent } from 'react';
 import { ProductCard } from '@/components/ui/product-card';
-import { getAllProducts } from '@/domains/products/adapter';
-import { Product } from '@/domains/products/types';
+import { ProductQuickView } from '@/components/ui/product-quick-view';
 import { Reveal } from '@/components/animation/reveal';
-import { useState, useEffect, useRef } from 'react';
+import { Rosette } from '@/components/ui/rosette';
+import { getProductByID } from '@/domains/products/adapter';
+import { getProductStudy, PRODUCT_STUDIES, type ProductStudyID } from '@/domains/products/presentation';
 
-const PRODUCTS = [
-  { id: 'P001', displayName: 'Anti Pimple Cream', packSize: 'Face · 50 g' },
-  { id: 'P002', displayName: 'De Pigmentation Cream', packSize: 'Face · 50 g' },
-  { id: 'P003', displayName: 'Anti Acne Cream / Gel', packSize: 'Face · 50 g' },
-  { id: 'P004', displayName: 'Spot Reducer Face Lotion', packSize: 'Face · 50 g' },
-  { id: 'P005', displayName: 'Hair Fall Resistance Shampoo', packSize: 'Hair · 200 ml' },
-];
-
-const PRODUCT_ACCENT_COLORS = {
-  P001: 'bg-petal-magenta',
-  P002: 'bg-rose',
-  P003: 'bg-mineral-cyan',
-  P004: 'bg-deep-orchid',
-  P005: 'bg-deep-sage',
-} as const;
-
-const PRODUCT_CONCERNS = {
-  P001: { primary: 'Breakouts', secondary: 'clarity' },
-  P002: { primary: 'Tone', secondary: 'dark spots' },
-  P003: { primary: 'Cream vs gel', secondary: 'clarification pending' },
-  P004: { primary: 'Spots', secondary: 'blemishes' },
-  P005: { primary: 'Hair', secondary: 'shampoo vs oil' },
-} as const;
+const PRODUCT_GROUPS: Record<ProductStudyID, ProductStudyID[]> = {
+  P001: ['P001', 'P005', 'P002'],
+  P002: ['P002', 'P001', 'P003'],
+  P003: ['P003', 'P002', 'P004'],
+  P004: ['P004', 'P003', 'P005'],
+  P005: ['P005', 'P001', 'P004'],
+};
 
 export function ProductDiscoverySection() {
-  const [activeProduct, setActiveProduct] = useState('P001');
-  const [displayedProducts, setDisplayedProducts] = useState<string[]>(['P001', 'P002', 'P003', 'P004', 'P005']);
-  const products = Object.values(getAllProducts()) as unknown as Product[];
+  const [activeProduct, setActiveProduct] = useState<ProductStudyID>('P001');
+  const detailRef = useRef<HTMLDivElement>(null);
+  const visualRef = useRef<HTMLDivElement>(null);
+  const firstRender = useRef(true);
+  const study = getProductStudy(activeProduct);
+  const product = getProductByID(activeProduct);
 
-  const productsByActive = {
-    P001: ['P001', 'P005', 'P002'],
-    P002: ['P002', 'P001', 'P003'],
-    P003: ['P003', 'P002', 'P004'],
-    P004: ['P004', 'P003', 'P005'],
-    P005: ['P005', 'P001', 'P004'],
+  useEffect(() => {
+    if (firstRender.current) {
+      firstRender.current = false;
+      return;
+    }
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    const detail = detailRef.current;
+    const visual = visualRef.current;
+    if (!detail || !visual) return;
+    detail.dataset.transitioning = 'true';
+    const animations = [
+      detail.animate(
+        [{ opacity: 0.25, transform: 'translateY(8px)' }, { opacity: 1, transform: 'translateY(0)' }],
+        { duration: 420, easing: 'cubic-bezier(.22,1,.36,1)' },
+      ),
+      visual.animate(
+        [{ opacity: 0.55, transform: 'scale(.985)' }, { opacity: 1, transform: 'scale(1)' }],
+        { duration: 560, easing: 'cubic-bezier(.22,1,.36,1)' },
+      ),
+    ];
+    Promise.allSettled(animations.map((animation) => animation.finished)).then(() => {
+      delete detail.dataset.transitioning;
+    });
+    return () => animations.forEach((animation) => animation.cancel());
+  }, [activeProduct]);
+
+  const selectWithKeyboard = (event: KeyboardEvent<HTMLButtonElement>, index: number) => {
+    const keys = ['ArrowDown', 'ArrowUp', 'ArrowLeft', 'ArrowRight', 'Home', 'End'];
+    if (!keys.includes(event.key)) return;
+    event.preventDefault();
+    let next = index;
+    if (event.key === 'ArrowDown' || event.key === 'ArrowRight') next = (index + 1) % PRODUCT_STUDIES.length;
+    if (event.key === 'ArrowUp' || event.key === 'ArrowLeft') next = (index - 1 + PRODUCT_STUDIES.length) % PRODUCT_STUDIES.length;
+    if (event.key === 'Home') next = 0;
+    if (event.key === 'End') next = PRODUCT_STUDIES.length - 1;
+    const nextID = PRODUCT_STUDIES[next].id;
+    setActiveProduct(nextID);
+    document.getElementById(`discovery-tab-${nextID}`)?.focus();
   };
 
-  const activeProducts = productsByActive[activeProduct as keyof typeof productsByActive] || ['P001'];
+  if (!product) return null;
 
   return (
-    <section className="py-16 sm:py-24 bg-porcelain" id="product-discovery">
-      <div className="container mx-auto px-4">
-        {/* Section Heading */}
-        <Reveal trigger="view" className="text-center mb-12 sm:mb-16">
-          <h2 className="font-display font-light text-deep-orchid text-display-2 sm:text-display-3 mb-4">
-            Product Discovery
-          </h2>
-          <p className="text-secondary text-body max-w-2xl mx-auto">
-            Carefully curated formulations for everyday beauty care.
-          </p>
-        </Reveal>
-
-        {/* Interactive Product Tabs */}
-        <Reveal trigger="view" className="mb-12">
-          <div className="flex flex-col sm:flex-row items-center gap-4 mb-8" role="tablist" aria-label="Choose a product study">
-            {PRODUCTS.map((product, index) => {
-              const isActive = activeProduct === product.id;
-              const accentClass = PRODUCT_ACCENT_COLORS[product.id as keyof typeof PRODUCT_ACCENT_COLORS];
-              const concerns = PRODUCT_CONCERNS[product.id as keyof typeof PRODUCT_CONCERNS];
-
-              return (
-                <button
-                  key={product.id}
-                  type="button"
-                  role="tab"
-                  id={`discovery-tab-${product.id}`}
-                  aria-selected={isActive}
-                  aria-controls="discovery-panel"
-                  tabIndex={isActive ? 0 : -1}
-                  onClick={() => setActiveProduct(product.id)}
-                  className={`
-                    discovery-tab flex items-center gap-3 px-4 py-2 rounded-none
-                    transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-ring
-                    ${isActive ? `bg-${accentClass} text-porcelain` : 'bg-white text-editorial-ink hover:bg-border-subtle'}
-                  `}
-                >
-                  <span className={`w-2 h-2 rounded-full ${isActive ? 'bg-porcelain' : 'bg-editorial-ink'}`} aria-hidden="true" />
-                  <div className="flex flex-col text-left">
-                    <span className="font-ui font-medium text-sm">{product.displayName}</span>
-                    <span className="text-xs opacity-70">{product.packSize}</span>
-                  </div>
-                </button>
-              );
-            })}
+    <section className="section discovery" id="product-discovery" aria-labelledby="discovery-title">
+      <div className="container">
+        <Reveal trigger="view" className="discovery__head">
+          <div>
+            <p className="eyebrow"><span className="eyebrow__index">02</span> The collection</p>
+            <h2 className="title-1" id="discovery-title">Five studies in <em>everyday care.</em></h2>
           </div>
-
-          {/* Product Concern Tags */}
-          {(() => {
-            const concerns = PRODUCT_CONCERNS[activeProduct as keyof typeof PRODUCT_CONCERNS];
-            if (!concerns) return null;
-            return (
-              <div className="flex gap-2 mb-6">
-                <span className="text-xs font-ui text-secondary">{concerns.primary}</span>
-                <span className="text-xs text-secondary opacity-50">·</span>
-                <span className="text-xs text-secondary">{concerns.secondary}</span>
-              </div>
-            );
-          })()}
+          <div className="discovery__intro">
+            <p>Select a study to explore what the marketplace lists, what the owner still needs to confirm, and what this concept deliberately does not claim.</p>
+            <p>Formats, ingredients and pack photography remain research records — not final product facts.</p>
+          </div>
         </Reveal>
 
-        {/* Product Cards Grid */}
-        <Reveal trigger="view" className="mb-16">
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
-            {activeProducts.map((productId, index) => {
-              const product = products.find((p) => p.id === productId);
-              if (!product) return null;
+        <Reveal trigger="view">
+          <div className="discovery__stage" data-discovery data-accent={activeProduct}>
+            <div className="discovery__index" role="tablist" aria-label="Choose a product study" aria-orientation="vertical">
+              <div className="discovery__index-head">Index / five studies</div>
+              {PRODUCT_STUDIES.map((item, index) => {
+                const selected = item.id === activeProduct;
+                return (
+                  <button
+                    className="discovery-tab"
+                    type="button"
+                    role="tab"
+                    id={`discovery-tab-${item.id}`}
+                    data-accent={item.id}
+                    aria-selected={selected}
+                    aria-controls="discovery-panel"
+                    tabIndex={selected ? 0 : -1}
+                    onClick={() => setActiveProduct(item.id)}
+                    onKeyDown={(event) => selectWithKeyboard(event, index)}
+                    key={item.id}
+                  >
+                    <span className="discovery-tab__num">{String(index + 1).padStart(2, '0')}</span>
+                    <span className="discovery-tab__name"><strong>{item.name}</strong><span>{item.category} · {item.pack}</span></span>
+                  </button>
+                );
+              })}
+            </div>
 
+            <div className="discovery__visual" data-accent={activeProduct} ref={visualRef}>
+              <Rosette className="rosette" />
+              <div className="discovery-frame">
+                <span className="frame-id">{study.id}</span>
+                <span className="frame-copy">Authorized packshot<br />reserved · {study.pack}</span>
+              </div>
+              <div className="discovery__visual-meta">
+                <span>{study.name}</span>
+                <span>Plate {study.id.slice(2)} / image pending</span>
+              </div>
+            </div>
+
+            <div
+              className="discovery__detail"
+              id="discovery-panel"
+              role="tabpanel"
+              aria-labelledby={`discovery-tab-${activeProduct}`}
+              aria-live="polite"
+              data-accent={activeProduct}
+              ref={detailRef}
+            >
+              <p className="eyebrow"><span className="eyebrow__index">{study.id}</span> {study.category} study</p>
+              <h3>{study.name}</h3>
+              <p className="detail-copy">{study.description}</p>
+              <div className="product-meta-line"><span>{study.pack}</span><span className="dot" /><span>{study.format}</span></div>
+              <div className="detail-tags">{study.concerns.slice(0, 3).map((concern) => <span className="tag tag--accent" key={concern}>{concern}</span>)}</div>
+              <div className="price-pending">
+                <span className="price-pending__value">₹{(product.price.amountMinor / 100).toFixed(2)}</span>
+                <span className="price-pending__note">Synthetic demonstration value only. Consumer price and availability are not established.</span>
+              </div>
+              <div className="detail-actions">
+                <Link className="button button--primary button--small" href={`/product/${product.slug}`}>View the study</Link>
+                <ProductQuickView product={product} className="button button--outline button--small" />
+              </div>
+              <p className="detail-foot">{study.status}. Ingredients, directions, certification and current packaging remain unverified.</p>
+            </div>
+          </div>
+          <div className="discovery__foot">
+            <p>Research records only · not a consumer product feed</p>
+            <div className="discovery__progress" aria-hidden="true">
+              {PRODUCT_STUDIES.map((item) => <span className={item.id === activeProduct ? 'is-active' : ''} key={item.id} />)}
+            </div>
+          </div>
+        </Reveal>
+
+        <div className="discovery-shelf" aria-labelledby="discovery-shelf-title">
+          <div className="discovery-shelf__head">
+            <h3 id="discovery-shelf-title">On the demonstration shelf</h3>
+            <p>Add items to the local demonstration bag or open a quick view. No order can be placed.</p>
+          </div>
+          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 lg:gap-8">
+            {PRODUCT_GROUPS[activeProduct].map((id, index) => {
+              const item = getProductByID(id);
+              if (!item) return null;
               return (
-                <Reveal key={productId} trigger="view" delay={index * 0.05} className="group">
-                  <ProductCard product={product} />
+                <Reveal key={id} trigger="view" delay={index * 0.05}>
+                  <ProductCard product={item} />
                 </Reveal>
               );
             })}
           </div>
-        </Reveal>
-
-        {/* Product Index */}
-        <Reveal trigger="view">
-          <div className="border-t border-border-subtle pt-12">
-            <h3 className="font-display font-light text-deep-orchid text-display-3 mb-8">
-              The collection, considered.
-            </h3>
-
-            <div className="grid grid-cols-1 gap-4">
-              {PRODUCTS.map((product, index) => {
-                const accentClass = PRODUCT_ACCENT_COLORS[product.id as keyof typeof PRODUCT_ACCENT_COLORS];
-
-                return (
-                  <a
-                    key={product.id}
-                    href={`/product/${product.id.toLowerCase()}`}
-                    className={`index-row group flex items-center gap-4 p-3 rounded-none transition-all
-                      ${product.id === activeProduct ? `bg-${accentClass}/10` : 'hover:bg-border-subtle/50'}`}
-                    style={{ '--row-accent': `var(--color-${product.id.toLowerCase().slice(1)})`, '--row-soft': 'rgba(168, 57, 120, 0.05)' } as React.CSSProperties}
-                  >
-                    <span className={`text-xs font-ui font-medium w-6 ${product.id === activeProduct ? 'text-' + accentClass.split('-')[1] : 'text-secondary'}`}>
-                      {String(index + 1).padStart(2, '0')}
-                    </span>
-                    <span className="font-display font-light text-deep-orchid text-base group-hover:text-petal-magenta transition-colors">
-                      {product.displayName}
-                    </span>
-                    <span className="hidden sm:inline text-xs text-secondary gap-2">
-                      {(PRODUCT_CONCERNS as Record<string, { primary: string; secondary: string }>)[product.id]?.primary || 'Product'} ·
-                      {product.packSize}
-                    </span>
-                    <span className="ml-auto hidden sm:inline text-xs text-secondary">
-                      ₹{(getAllProducts()[product.id as keyof ReturnType<typeof getAllProducts>].price.amountMinor / 100).toFixed(2)}
-                    </span>
-                    <span className="hidden sm:block text-secondary opacity-60" aria-hidden="true">
-                      →
-                    </span>
-                  </a>
-                );
-              })}
-            </div>
-          </div>
-        </Reveal>
+        </div>
       </div>
     </section>
   );

@@ -20,44 +20,44 @@
       <path d="M4,0 L4,8 M0,4 L8,4" stroke="#5E7054" stroke-width="0.3" opacity="0.015"/>
     </pattern>
   </defs>
-  
+
   <rect width="800" height="1400" fill="url(#hairMobileBg)"/>
   <rect width="800" height="1400" fill="url(#hairMobileTexture)"/>
   <ellipse cx="400" cy="280" rx="500" ry="400" fill="url(#hairMobileGlow1)"/>
   <ellipse cx="400" cy="1120" rx="450" ry="350" fill="url(#hairMobileGlow2)"/>
-  
+
   <g filter="url(#hairMobileShadow)">
-    <path d="M80,800 C80,800 20,1050 250,1300 C480,1550 720,1450 780,1150 C840,850 680,800 680,800 L80,800 Z" 
+    <path d="M80,800 C80,800 20,1050 250,1300 C480,1550 720,1450 780,1150 C840,850 680,800 680,800 L80,800 Z"
           fill="#FFFFFF" stroke="#C8D4BC" stroke-width="1" opacity="0.95"/>
-    <path d="M150,850 C150,850 50,1100 350,1350 C650,1600 800,1500 850,1150 C900,800 750,850 750,850 L150,850 Z" 
+    <path d="M150,850 C150,850 50,1100 350,1350 C650,1600 800,1500 850,1150 C900,800 750,850 750,850 L150,850 Z"
           fill="#F8FAF6" stroke="#C8D4BC" stroke-width="0.5" opacity="0.7"/>
-    <path d="M250,800 C250,800 100,1050 400,1250 C700,1450 850,1300 900,1050 C950,800 800,800 800,800 L250,800 Z" 
+    <path d="M250,800 C250,800 100,1050 400,1250 C700,1450 850,1300 900,1050 C950,800 800,800 800,800 L250,800 Z"
           fill="#F0F2EB" stroke="none" opacity="0.5"/>
   </g>
-  
+
   <g opacity="0.22">
     <g transform="translate(150, 300)">
-      <path d="M0,0 C15,-40 40,-100 20,-140 C0,-180 -20,-160 -20,-100 C-20,-40 0,0 0,0" 
+      <path d="M0,0 C15,-40 40,-100 20,-140 C0,-180 -20,-160 -20,-100 C-20,-40 0,0 0,0"
             fill="#C8D4BC" opacity="0.4"/>
-      <path d="M0,0 C-15,-40 -40,-100 -20,-140 C0,-180 20,-160 20,-100 C20,-40 0,0 0,0" 
+      <path d="M0,0 C-15,-40 -40,-100 -20,-140 C0,-180 20,-160 20,-100 C20,-40 0,0 0,0"
             fill="#E4E8DD" opacity="0.5"/>
     </g>
-    
+
     <g transform="translate(600, 400)">
-      <path d="M0,0 C20,-50 60,-120 30,-180 C0,-240 -30,-220 -30,-160 C-30,-100 0,0 0,0" 
+      <path d="M0,0 C20,-50 60,-120 30,-180 C0,-240 -30,-220 -30,-160 C-30,-100 0,0 0,0"
             fill="#C8D4BC" opacity="0.35"/>
-      <path d="M0,0 C-20,-50 -60,-120 -30,-180 C0,-240 30,-220 30,-160 C30,-100 0,0 0,0" 
+      <path d="M0,0 C-20,-50 -60,-120 -30,-180 C0,-240 30,-220 30,-160 C30,-100 0,0 0,0"
             fill="#E4E8DD" opacity="0.45"/>
     </g>
-    
+
     <g transform="translate(400, 200)">
-      <path d="M0,0 C10,-35 25,-90 15,-130 C5,-170 -5,-150 -5,-90 C-5,-35 0,0 0,0" 
+      <path d="M0,0 C10,-35 25,-90 15,-130 C5,-170 -5,-150 -5,-90 C-5,-35 0,0 0,0"
             fill="#C8D4BC" opacity="0.3"/>
-      <path d="M0,0 C-10,-35 -25,-90 -15,-130 C-5,-170 5,-150 5,-90 C5,-35 0,0 0,0" 
+      <path d="M0,0 C-10,-35 -25,-90 -15,-130 C-5,-170 5,-150 5,-90 C5,-35 0,0 0,0"
             fill="#E4E8DD" opacity="0.4"/>
     </g>
   </g>
-  
+
   <g opacity="0.12">
     <ellipse cx="120" cy="300" rx="20" ry="12" fill="#C8D4BC" transform="rotate(-15 120 300)"/>
     <ellipse cx="220" cy="240" rx="16" ry="10" fill="#E4E8DD" transform="rotate(30 220 240)"/>
@@ -66,7 +66,7 @@
     <ellipse cx="700" cy="440" rx="15" ry="9" fill="#C8D4BC" transform="rotate(-25 700 440)"/>
     <ellipse cx="730" cy="650" rx="12" ry="7" fill="#E4E8DD" transform="rotate(35 730 650)"/>
   </g>
-  
+
   <g stroke="#5E7054" stroke-width="0.4" fill="none" opacity="0.08" stroke-linecap="round">
     <path d="M50,1250 C100,1180 200,1100 300,1080"/>
     <path d="M200,1300 C250,1230 350,1150 450,1130"/>
@@ -74,19 +74,5 @@
     <path d="M500,1300 C450,1230 350,1150 250,1130"/>
     <path d="M400,100 C350,170 250,270 200,350"/>
     <path d="M450,100 C500,170 600,270 650,350"/>
-  </g>
-  
-  <g opacity="0.12">
-    <rect x="60" y="80" width="680" height="100" fill="none" stroke="#5E7054" stroke-width="1" stroke-dasharray="8,16" rx="2"/>
-    <text x="400" y="150" text-anchor="middle" font-family="Manrope, sans-serif" font-size="14" fill="#5E7054" font-weight="500" letter-spacing="0.14em">
-      [Mobile Hair Care Label Zone]
-    </text>
-  </g>
-  
-  <g opacity="0.1">
-    <rect x="80" y="1200" width="640" height="80" fill="none" stroke="#5E7054" stroke-width="0.5" stroke-dasharray="6,12" rx="2"/>
-    <text x="400" y="1255" text-anchor="middle" font-family="Manrope, sans-serif" font-size="12" fill="#5E7054" font-weight="400">
-      [Mobile Category Description Zone]
-    </text>
   </g>
 </svg>

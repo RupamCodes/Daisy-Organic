@@ -1,164 +1,145 @@
 'use client';
 
 import Link from 'next/link';
-import { useCart } from '@/domains/commerce/provider';
+import * as DialogPrimitive from '@radix-ui/react-dialog';
 import { Menu, X, ShoppingBag, Search } from 'lucide-react';
-import { useState, useEffect, useRef } from 'react';
+import { useEffect, useState } from 'react';
+import { useCart } from '@/domains/commerce/provider';
+import { searchProducts } from '@/domains/products/adapter';
+import { getProductStudy } from '@/domains/products/presentation';
 
 const NAVIGATION_LINKS = [
-  { href: '/shop', label: 'Shop' },
-  { href: '/about', label: 'About' },
-  { href: '/contact', label: 'Contact' },
+  { href: '/shop', label: 'The collection' },
+  { href: '/#practice', label: 'Our practice' },
+  { href: '/#provenance', label: 'Provenance' },
+  { href: '/#wholesale', label: 'Wholesale' },
 ];
+
+function Wordmark({ onClick }: { onClick?: () => void }) {
+  return (
+    <Link className="wordmark" href="/" aria-label="Daisy Organic concept home" onClick={onClick}>
+      <span className="wordmark__name">DAISY</span>
+      <span className="wordmark__sub">Organic</span>
+    </Link>
+  );
+}
 
 export function Header() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [searchOpen, setSearchOpen] = useState(false);
+  const [query, setQuery] = useState('');
   const [scrolled, setScrolled] = useState(false);
   const { itemCount } = useCart();
-  const mobileMenuRef = useRef<HTMLDivElement>(null);
-  const lastScrollY = useRef(0);
+  const results = searchProducts(query);
 
   useEffect(() => {
-    const handleScroll = () => {
-      const currentY = window.scrollY;
-      if (currentY > 50) {
-        setScrolled(true);
-      } else {
-        setScrolled(false);
-      }
-      lastScrollY.current = currentY;
-    };
-
+    const handleScroll = () => setScrolled(window.scrollY > 50);
+    handleScroll();
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  const handleCloseMobileMenu = () => {
-    setMobileMenuOpen(false);
-    document.body.style.overflow = '';
-  };
-
-  useEffect(() => {
-    if (mobileMenuOpen) {
-      document.body.style.overflow = 'hidden';
-    } else {
-      document.body.style.overflow = '';
-    }
-
-    return () => {
-      document.body.style.overflow = '';
-    };
-  }, [mobileMenuOpen]);
-
   return (
-    <header
-      className={`fixed inset-x-0 top-0 z-header flex items-center justify-between px-6 py-3 transition-all duration-200 ${
-        scrolled ? 'bg-porcelain shadow-md h-16' : 'bg-transparent h-20'
-      }`}
-    >
-      {/* Mobile Menu Overlay */}
-      {mobileMenuOpen && (
-        <div
-          ref={mobileMenuRef}
-          className="fixed inset-0 z-drawer bg-editorial-ink/95 backdrop-blur-sm flex flex-col items-center justify-center"
-          role="dialog"
-          aria-modal="true"
-          aria-label="Mobile navigation menu"
-        >
-          <button
-            onClick={handleCloseMobileMenu}
-            className="absolute top-4 right-4 text-porcelain hover:text-petal-magenta focus:outline-none focus:ring-2 focus:ring-petal-magenta"
-            aria-label="Close menu"
-          >
-            <X className="h-8 w-8" />
-          </button>
-
-          <nav className="flex flex-col items-center gap-8">
-            {NAVIGATION_LINKS.map((link) => (
-              <Link
-                key={link.href}
-                href={link.href}
-                className="text-porcelain text-2xl font-display font-light"
-                onClick={handleCloseMobileMenu}
-              >
-                {link.label}
-              </Link>
-            ))}
+    <>
+      <header className={`site-header${scrolled ? ' is-scrolled' : ''}`}>
+        <div className="site-header__inner">
+          <Wordmark />
+          <nav className="primary-nav" aria-label="Primary">
+            {NAVIGATION_LINKS.map((link) => <Link href={link.href} key={link.href}>{link.label}</Link>)}
           </nav>
-        </div>
-      )}
+          <div className="header-actions">
+            <DialogPrimitive.Root open={searchOpen} onOpenChange={setSearchOpen}>
+              <DialogPrimitive.Trigger asChild>
+                <button className="icon-button" type="button" aria-label="Search the collection">
+                  <Search aria-hidden="true" />
+                </button>
+              </DialogPrimitive.Trigger>
+              <DialogPrimitive.Portal>
+                <DialogPrimitive.Overlay className="search-overlay" />
+                <DialogPrimitive.Content className="search-panel" aria-describedby={undefined}>
+                  <DialogPrimitive.Title className="sr-only">Search the collection</DialogPrimitive.Title>
+                  <div className="search-panel__head">
+                    <Search size={20} strokeWidth={1.4} aria-hidden="true" />
+                    <input
+                      type="search"
+                      value={query}
+                      onChange={(event) => setQuery(event.target.value)}
+                      placeholder="Search face, hair, tone, clarity…"
+                      aria-label="Search studies"
+                    />
+                    <DialogPrimitive.Close className="search-panel__close">Close</DialogPrimitive.Close>
+                  </div>
+                  <div className="search-results" aria-live="polite">
+                    {results.length > 0 ? results.map((product) => {
+                      const study = getProductStudy(product.id);
+                      return (
+                        <Link
+                          className="search-result"
+                          href={`/product/${product.slug}`}
+                          data-accent={product.id}
+                          key={product.id}
+                          onClick={() => setSearchOpen(false)}
+                        >
+                          <span className="search-result__num">{product.id.slice(2)}</span>
+                          <span className="search-result__name">{study.name}</span>
+                          <span className="search-result__meta">{study.pack} · {study.format}</span>
+                        </Link>
+                      );
+                    }) : (
+                      <p className="search-empty">No studies match “{query}”. Try “face”, “hair”, “tone” or “clarity”.</p>
+                    )}
+                  </div>
+                </DialogPrimitive.Content>
+              </DialogPrimitive.Portal>
+            </DialogPrimitive.Root>
 
-      <div className="flex-1 flex items-center justify-between">
-        {/* Mobile: Menu Button */}
-        <button
-          className="sm:hidden text-editorial-ink hover:text-deep-orchid focus:outline-none focus:ring-2 focus:ring-deep-orchid"
-          onClick={() => setMobileMenuOpen(true)}
-          aria-label="Open navigation menu"
-        >
-          <Menu className="h-6 w-6" />
-        </button>
-
-        {/* Logo/Wordmark */}
-        <div className="flex-1 flex items-center justify-center">
-          <h1 className="text-deep-orchid font-display text-3xl sm:text-4xl md:text-5xl font-light tracking-tightest leading-tight">
-            DAISY
-          </h1>
-        </div>
-
-        {/* Desktop Navigation */}
-        <nav className="hidden sm:flex items-center gap-8">
-          {NAVIGATION_LINKS.map((link) => (
-            <Link
-              key={link.href}
-              href={link.href}
-              className="text-editorial-ink text-sm font-ui font-medium hover:text-deep-orchid transition-colors"
-            >
-              {link.label}
+            <Link className="icon-button bag-link" href="/cart" aria-label={`View demonstration bag, ${itemCount} items`}>
+              <ShoppingBag aria-hidden="true" />
+              <span className="bag-count" aria-live="polite">{itemCount}</span>
             </Link>
-          ))}
-        </nav>
 
-        {/* Right side: Search, Cart, Mobile Menu */}
-        <div className="flex items-center gap-4">
-          <button
-            className="hidden sm:flex items-center justify-center text-editorial-ink hover:text-deep-orchid focus:outline-none focus:ring-2 focus:ring-deep-orchid"
-            aria-label="Search products"
-          >
-            <Search className="h-5 w-5" />
-          </button>
-
-          <Link
-            href="/cart"
-            className="hidden sm:flex items-center justify-center text-editorial-ink hover:text-deep-orchid focus:outline-none focus:ring-2 focus:ring-deep-orchid"
-            aria-label="View shopping bag"
-          >
-            <ShoppingBag className="h-5 w-5" />
-            {itemCount > 0 && (
-              <span
-                className="absolute -top-1 -right-1 flex h-5 w-5 items-center justify-center rounded-full bg-petal-magenta text-porcelain text-xs font-bold"
-                aria-label={`${itemCount} items in bag`}>
-                {itemCount}
-              </span>
-            )}
-          </Link>
-
-          {/* Mobile: Cart Button */}
-          <Link
-            href="/cart"
-            className="sm:hidden relative flex items-center justify-center text-editorial-ink hover:text-deep-orchid focus:outline-none focus:ring-2 focus:ring-deep-orchid"
-            aria-label="View shopping bag"
-          >
-            <ShoppingBag className="h-6 w-6" />
-            {itemCount > 0 && (
-              <span
-                className="absolute -top-1 -right-1 flex h-5 w-5 items-center justify-center rounded-full bg-petal-magenta text-porcelain text-xs font-bold"
-                aria-label={`${itemCount} items in bag`}>
-                {itemCount}
-              </span>
-            )}
-          </Link>
+            <DialogPrimitive.Root open={mobileMenuOpen} onOpenChange={setMobileMenuOpen}>
+              <DialogPrimitive.Trigger asChild>
+                <button className="menu-button" type="button" aria-label="Open navigation menu" aria-expanded={mobileMenuOpen}>
+                  <span className="menu-button__lines" aria-hidden="true"><span /><span /></span>
+                  Menu
+                </button>
+              </DialogPrimitive.Trigger>
+              <DialogPrimitive.Portal>
+                <DialogPrimitive.Content className="menu-overlay" aria-describedby={undefined}>
+                  <DialogPrimitive.Title className="sr-only">Site menu</DialogPrimitive.Title>
+                  <div className="menu-overlay__top">
+                    <Wordmark onClick={() => setMobileMenuOpen(false)} />
+                    <DialogPrimitive.Close className="icon-button menu-overlay__close" aria-label="Close menu">
+                      <X aria-hidden="true" />
+                    </DialogPrimitive.Close>
+                  </div>
+                  <div className="menu-overlay__body">
+                    <nav className="menu-nav" aria-label="Mobile primary">
+                      {NAVIGATION_LINKS.map((link, index) => (
+                        <DialogPrimitive.Close asChild key={link.href}>
+                          <Link href={link.href}><span>{String(index + 1).padStart(2, '0')}</span>{link.label}</Link>
+                        </DialogPrimitive.Close>
+                      ))}
+                      <DialogPrimitive.Close asChild>
+                        <Link href="/cart"><span>05</span>Demonstration bag</Link>
+                      </DialogPrimitive.Close>
+                    </nav>
+                    <div className="menu-aside">
+                      <div>
+                        <p className="label">The concept</p>
+                        <p>A contemporary botanical beauty house, imagined around five seller-listed studies from Hooghly, West Bengal.</p>
+                      </div>
+                      <p>Independent concept study. Not an official store. No products are for sale.</p>
+                    </div>
+                  </div>
+                  <div className="menu-overlay__foot">Concept direction · D02 restoration · 2026 · Product imagery reserved</div>
+                </DialogPrimitive.Content>
+              </DialogPrimitive.Portal>
+            </DialogPrimitive.Root>
+          </div>
         </div>
-      </div>
-    </header>
+      </header>
+    </>
   );
 }

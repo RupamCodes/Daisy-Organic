@@ -20,35 +20,35 @@
       <path d="M1200,100 C1450,50 1600,200 1700,400 C1850,700 1750,1000 1500,1200 C1200,1450 800,1300 600,1000 C300,600 500,200 850,150 C1050,80 1200,100 Z"/>
     </clipPath>
   </defs>
-  
+
   <!-- Base background -->
   <rect width="2400" height="1600" fill="url(#heroBg)"/>
   <ellipse cx="720" cy="320" rx="800" ry="500" fill="url(#softGlow)"/>
   <ellipse cx="1680" cy="1280" rx="700" ry="400" fill="url(#orchidGlow)"/>
-  
+
   <!-- Sculptural fabric forms -->
   <g filter="url(#softShadow)">
     <!-- Main podium form -->
-    <path d="M600,900 C600,900 500,1100 700,1350 C900,1600 1300,1600 1500,1350 C1700,1100 1600,900 1600,900 L600,900 Z" 
+    <path d="M600,900 C600,900 500,1100 700,1350 C900,1600 1300,1600 1500,1350 C1700,1100 1600,900 1600,900 L600,900 Z"
           fill="#FFFFFF" stroke="#E6D9F2" stroke-width="1" opacity="0.9"/>
-    
+
     <!-- Secondary fabric drape -->
-    <path d="M900,1100 C900,1100 800,1350 1050,1550 C1300,1750 1700,1650 1800,1350 C1900,1050 1750,1100 1750,1100 L900,1100 Z" 
+    <path d="M900,1100 C900,1100 800,1350 1050,1550 C1300,1750 1700,1650 1800,1350 C1900,1050 1750,1100 1750,1100 L900,1100 Z"
           fill="#FAF8F4" stroke="#E6D9F2" stroke-width="0.5" opacity="0.7"/>
-    
+
     <!-- Tertiary subtle form -->
-    <path d="M1200,1000 C1200,1000 1100,1200 1300,1400 C1500,1600 1800,1500 1900,1250 C2000,1000 1850,1000 1850,1000 L1200,1000 Z" 
+    <path d="M1200,1000 C1200,1000 1100,1200 1300,1400 C1500,1600 1800,1500 1900,1250 C2000,1000 1850,1000 1850,1000 L1200,1000 Z"
           fill="#F1EAE1" stroke="none" opacity="0.5"/>
   </g>
-  
+
   <!-- Botanical elements - single stem gesture -->
   <g transform="translate(1800, 400)" opacity="0.15">
-    <path d="M0,0 C-50,-100 -150,-200 -100,-350 C-50,-450 50,-400 0,-300 C-50,-200 -50,-50 0,0" 
+    <path d="M0,0 C-50,-100 -150,-200 -100,-350 C-50,-450 50,-400 0,-300 C-50,-200 -50,-50 0,0"
           fill="none" stroke="#59376B" stroke-width="3" stroke-linecap="round"/>
     <ellipse cx="-80" cy="-320" rx="40" ry="60" fill="#E6D9F2" opacity="0.5"/>
     <ellipse cx="-100" cy="-360" rx="25" ry="40" fill="#A83978" opacity="0.3"/>
   </g>
-  
+
   <!-- Petal scatter -->
   <g opacity="0.12">
     <ellipse cx="400" cy="500" rx="35" ry="20" fill="#E6D9F2" transform="rotate(-15 400 500)"/>
@@ -58,24 +58,8 @@
     <ellipse cx="2000" cy="600" rx="25" ry="15" fill="#E6D9F2" transform="rotate(-20 2000 600)"/>
     <ellipse cx="2150" cy="900" rx="20" ry="12" fill="#F0DCE7" transform="rotate(30 2150 900)"/>
   </g>
-  
+
   <!-- Natural stone podium accent -->
-  <path d="M800,1350 C800,1350 750,1400 900,1480 C1050,1560 1300,1520 1400,1450 C1500,1380 1400,1350 1400,1350 L800,1350 Z" 
+  <path d="M800,1350 C800,1350 750,1400 900,1480 C1050,1560 1300,1520 1400,1450 C1500,1380 1400,1350 1400,1350 L800,1350 Z"
         fill="#F1EAE1" stroke="#C8D4BC" stroke-width="0.5" opacity="0.4"/>
-  
-  <!-- Reserved space indicator for product cutout -->
-  <g opacity="0.08">
-    <rect x="950" y="400" width="500" height="700" fill="none" stroke="#59376B" stroke-width="2" stroke-dasharray="10,20" rx="4"/>
-    <text x="1200" y="780" text-anchor="middle" font-family="Manrope, sans-serif" font-size="18" fill="#59376B" font-weight="500">
-      [Product Cutout Zone]
-    </text>
-  </g>
-  
-  <!-- Reserved space for editorial headline -->
-  <g opacity="0.06">
-    <rect x="200" y="150" width="800" height="200" fill="none" stroke="#242126" stroke-width="1" stroke-dasharray="8,16" rx="2"/>
-    <text x="600" y="280" text-anchor="middle" font-family="Manrope, sans-serif" font-size="14" fill="#242126" font-weight="500">
-      [Hero Headline Zone — Cormorant Garamond]
-    </text>
-  </g>
 </svg>

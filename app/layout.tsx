@@ -1,7 +1,11 @@
 import './globals.css';
+import type { Metadata } from 'next';
+import { PageReady } from '@/components/animation/page-ready';
 import { InterlockProvider } from '@/components/providers/interlock-provider';
+import { DisclosureBanner } from '@/components/ui/disclosure-banner';
+import { Footer } from '@/components/ui/footer';
+import { Header } from '@/components/ui/header';
 import { CartProvider } from '@/domains/commerce/provider';
-import { Metadata } from 'next';
 
 export const metadata: Metadata = {
   title: 'Daisy Organic — Care, in full bloom',
@@ -13,18 +17,17 @@ export const metadata: Metadata = {
   },
 };
 
-export default function RootLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <head />
       <body>
         <InterlockProvider>
           <CartProvider>
+            <PageReady />
+            <DisclosureBanner />
+            <Header />
             {children}
+            <Footer />
           </CartProvider>
         </InterlockProvider>
       </body>
