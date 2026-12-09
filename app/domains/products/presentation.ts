@@ -1,3 +1,11 @@
+export interface ProductGalleryPlate {
+  id: string;
+  label: string;
+  caption: string;
+  src: string;
+  alt: string;
+}
+
 export const PRODUCT_STUDIES = [
   {
     id: 'P001',
@@ -7,8 +15,43 @@ export const PRODUCT_STUDIES = [
     format: 'Cream',
     concerns: ['Breakouts', 'Blackheads', 'Whiteheads'],
     concernLabel: 'Breakouts · clarity',
+    accentHex: '#A83978',
+    softHex: '#F0DCE7',
+    image: '/assets/products/p001.webp',
+    alt: 'Concept botanical cream swirl and clary sage study for Daisy Organic Anti Pimple Cream — 50 g',
+    moodLabel: 'Petal Magenta · Clary Sage Concept',
     description: 'A 50 g face cream listed for pimples, blackheads and whiteheads. The seller describes a clary-sage based formula; the complete formula, directions and current pack remain pending owner confirmation.',
     status: 'Seller-listed research record',
+    galleryPlates: [
+      {
+        id: 'concept',
+        label: '01 · Concept',
+        caption: 'Petal Magenta botanical cream study — authorized packshot pending',
+        src: '/assets/products/p001.webp',
+        alt: 'Concept botanical cream swirl and clary sage study for Anti Pimple Cream',
+      },
+      {
+        id: 'texture',
+        label: '02 · Texture',
+        caption: 'Unbranded conceptual satin emulsion surface study',
+        src: '/assets/textures/cream-swirl.webp',
+        alt: 'Close-up silky porcelain cream texture study in morning light',
+      },
+      {
+        id: 'ritual',
+        label: '03 · Ritual',
+        caption: 'Everyday calm botanical rinse atmosphere',
+        src: '/assets/lifestyle/ritual-desktop.webp',
+        alt: 'Quiet luxury skincare water basin with floating daisy petals',
+      },
+      {
+        id: 'atelier',
+        label: '04 · Atelier',
+        caption: 'West Bengal botanical concept composition',
+        src: '/assets/campaigns/storytelling-desktop.webp',
+        alt: 'Overhead botanical atelier study with fresh white daisies and sage',
+      },
+    ],
   },
   {
     id: 'P002',
@@ -18,8 +61,43 @@ export const PRODUCT_STUDIES = [
     format: 'Cream',
     concerns: ['Pigmentation', 'Dark spots', 'Uneven tone'],
     concernLabel: 'Tone · dark spots',
+    accentHex: '#A6506C',
+    softHex: '#F2DFE4',
+    image: '/assets/products/p002.webp',
+    alt: 'Concept rose-marble and pearl cream study for Daisy Organic De Pigmentation Cream — 50 g',
+    moodLabel: 'Antique Rose · Luminous Emulsion Concept',
     description: 'A 50 g face cream listed for pigmentation and uneven tone. The listing names minerals and vitamin C but gives no complete formula. Fairness and “no side effects” language in the seller copy is not repeated here.',
     status: 'Formula conflict · confirmation required',
+    galleryPlates: [
+      {
+        id: 'concept',
+        label: '01 · Concept',
+        caption: 'Rose-marble pearl cream study — authorized packshot pending',
+        src: '/assets/products/p002.webp',
+        alt: 'Concept rose-marble and pearl cream ribbon study for De Pigmentation Cream',
+      },
+      {
+        id: 'texture',
+        label: '02 · Texture',
+        caption: 'Unbranded alabaster skincare texture & rose petal study',
+        src: '/assets/collections/face-care-desktop.webp',
+        alt: 'Sculpted alabaster dish holding luminous cream swirl and petals',
+      },
+      {
+        id: 'dew',
+        label: '03 · Macro',
+        caption: 'Dewy botanical petal refraction study',
+        src: '/assets/textures/dew-petal.webp',
+        alt: 'Macro dew droplets resting on white daisy petals and lilac silk',
+      },
+      {
+        id: 'ritual',
+        label: '04 · Ritual',
+        caption: 'Quiet morning beauty ritual atmosphere',
+        src: '/assets/lifestyle/ritual-desktop.webp',
+        alt: 'Morning window light over travertine skincare basin and daisy blooms',
+      },
+    ],
   },
   {
     id: 'P003',
@@ -29,8 +107,43 @@ export const PRODUCT_STUDIES = [
     format: 'Cream / Gel',
     concerns: ['Acne', 'Spots', 'Redness', 'Oiliness'],
     concernLabel: 'Cream vs gel · clarification pending',
+    accentHex: '#2E7784',
+    softHex: '#DDECEC',
+    image: '/assets/products/p003.webp',
+    alt: 'Concept mineral sea-glass gel and cream duality study for Daisy Organic Anti Acne Cream / Gel — 50 g',
+    moodLabel: 'Mineral Cyan · Gel & Cream Duality Study',
     description: 'A 50 g face product caught between two identities: the listing says cream, while a prior observation of the pack says gel. The format, full formula and label copy must be confirmed before this product can be shown as final.',
     status: 'Format conflict · confirmation required',
+    galleryPlates: [
+      {
+        id: 'concept',
+        label: '01 · Concept',
+        caption: 'Dual gel & cream sea-glass study — Cream vs Gel format pending confirmation',
+        src: '/assets/products/p003.webp',
+        alt: 'Dual translucent water-gel droplets and pearl emulsion on frosted sea-glass',
+      },
+      {
+        id: 'dew',
+        label: '02 · Clarity',
+        caption: 'Pure morning water droplet and petal macro study',
+        src: '/assets/textures/dew-petal.webp',
+        alt: 'Macro morning water droplets on white daisy petals',
+      },
+      {
+        id: 'texture',
+        label: '03 · Emulsion',
+        caption: 'Unbranded conceptual cream study (format unresolved)',
+        src: '/assets/textures/cream-swirl.webp',
+        alt: 'Smooth white cream swirl in stoneware dish',
+      },
+      {
+        id: 'atelier',
+        label: '04 · Atelier',
+        caption: 'Chamomile and botanical research study',
+        src: '/assets/campaigns/storytelling-desktop.webp',
+        alt: 'Overhead botanical atelier study with chamomile and daisies',
+      },
+    ],
   },
   {
     id: 'P004',
@@ -40,8 +153,43 @@ export const PRODUCT_STUDIES = [
     format: 'Lotion',
     concerns: ['Spots', 'Blemishes', 'Redness'],
     concernLabel: 'Spots · blemishes',
+    accentHex: '#59376B',
+    softHex: '#E6D9F2',
+    image: '/assets/products/p004.webp',
+    alt: 'Concept deep-orchid dew and botanical petal study for Daisy Organic Spot Reducer Face Lotion — 50 g',
+    moodLabel: 'Deep Orchid · Dewy Botanical Silk Study',
     description: 'A 50 g face lotion listed for spots and blemishes. The listing contains two conflicting ingredient sentences and no shelf life. Regulatory classification and the complete formula remain pending.',
     status: 'Ingredient conflict · confirmation required',
+    galleryPlates: [
+      {
+        id: 'concept',
+        label: '01 · Concept',
+        caption: 'Deep Orchid dew & lilac silk study — authorized packshot pending',
+        src: '/assets/products/p004.webp',
+        alt: 'Dew droplets on crisp white daisy petals over deep lilac silk',
+      },
+      {
+        id: 'editorial',
+        label: '02 · Orchid',
+        caption: 'Signature Deep Orchid botanical atmosphere',
+        src: '/assets/campaigns/editorial-desktop.webp',
+        alt: 'Dew-kissed lilac flower against velvety dark orchid pleated organza',
+      },
+      {
+        id: 'texture',
+        label: '03 · Texture',
+        caption: 'Soft lightweight cream-lotion conceptual texture',
+        src: '/assets/textures/cream-swirl.webp',
+        alt: 'Lightweight pearl emulsion swirl in porcelain dish',
+      },
+      {
+        id: 'atelier',
+        label: '04 · Atelier',
+        caption: 'Botanical study on travertine and linen',
+        src: '/assets/campaigns/storytelling-desktop.webp',
+        alt: 'Overhead linen and travertine botanical study',
+      },
+    ],
   },
   {
     id: 'P005',
@@ -51,8 +199,43 @@ export const PRODUCT_STUDIES = [
     format: 'Shampoo / Oil',
     concerns: ['Hair fall', 'Hair strength'],
     concernLabel: 'Hair · shampoo vs oil',
+    accentHex: '#5E7054',
+    softHex: '#E4E8DD',
+    image: '/assets/products/p005.webp',
+    alt: 'Concept botanical sage water and basalt stone study for Daisy Organic Hair Fall Resistance Shampoo — 200 ml',
+    moodLabel: 'Deep Sage · Flowing Water Concept (Shampoo / Oil Unconfirmed)',
     description: 'A 200 ml hair product listed as a shampoo, with an “Oil” form field in the same listing. The format, formula and the meaning of “Black Oil” are unresolved. No packaging observation exists.',
     status: 'Format conflict · confirmation required',
+    galleryPlates: [
+      {
+        id: 'concept',
+        label: '01 · Concept',
+        caption: 'Botanical sage & rippling water study — Shampoo vs Oil format pending confirmation',
+        src: '/assets/products/p005.webp',
+        alt: 'Smooth basalt stone and sage frosted glass in shimmering botanical water',
+      },
+      {
+        id: 'collection',
+        label: '02 · Environment',
+        caption: 'Hair Care collection sunlit water basin',
+        src: '/assets/collections/hair-care-desktop.webp',
+        alt: 'Sunlit travertine water basin with eucalyptus and frosted sage glass',
+      },
+      {
+        id: 'atelier',
+        label: '03 · Atelier',
+        caption: 'Botanical oil & herbal infusion concept flat-lay',
+        src: '/assets/campaigns/storytelling-desktop.webp',
+        alt: 'Overhead frosted apothecary vessel with golden botanical oil and sage leaves',
+      },
+      {
+        id: 'ritual',
+        label: '04 · Ritual',
+        caption: 'Cleansing water ritual atmosphere',
+        src: '/assets/lifestyle/ritual-desktop.webp',
+        alt: 'Morning daylight illuminating clear water basin and daisy petals',
+      },
+    ],
   },
 ] as const;
 

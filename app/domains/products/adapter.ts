@@ -46,9 +46,9 @@ const PRODUCT_CATALOGUE_DATA = {
     packaging: { colorField: 'white', colorCode: 'white', colorMeaning: 'Seller specification; may describe product or pack; not visually verified.', packagingDetails: 'carton boxes' },
     images: [
       {
-        url: '/assets/products/p001.svg',
-        alt: 'Concept placeholder for Daisy Organic Anti Pimple Cream — 50 g',
-        rightsStatus: 'placeholder' as const,
+        url: '/assets/products/p001.webp',
+        alt: 'Concept botanical cream swirl and clary sage study for Daisy Organic Anti Pimple Cream — 50 g (authorized packshot pending)',
+        rightsStatus: 'authorized-photography-pending' as const,
         inspectionStatus: 'allowed' as const,
       },
     ],
@@ -111,9 +111,9 @@ const PRODUCT_CATALOGUE_DATA = {
     packaging: { colorField: null, colorCode: null, colorMeaning: 'No colour field observed in the listing.', packagingDetails: 'carton boxes' },
     images: [
       {
-        url: '/assets/products/p002.svg',
-        alt: 'Concept placeholder for Daisy Organic De Pigmentation Cream — 50 g',
-        rightsStatus: 'placeholder' as const,
+        url: '/assets/products/p002.webp',
+        alt: 'Concept rose-marble and pearl cream study for Daisy Organic De Pigmentation Cream — 50 g (authorized packshot pending)',
+        rightsStatus: 'authorized-photography-pending' as const,
         inspectionStatus: 'allowed' as const,
       },
     ],
@@ -175,9 +175,9 @@ const PRODUCT_CATALOGUE_DATA = {
     packaging: { colorField: 'black', colorCode: 'black', colorMeaning: 'Seller specification; may describe product or pack; not visually verified.', packagingDetails: 'carton boxes' },
     images: [
       {
-        url: '/assets/products/p003.svg',
-        alt: 'Concept placeholder for Daisy Organic Anti Acne Cream — 50 g',
-        rightsStatus: 'placeholder' as const,
+        url: '/assets/products/p003.webp',
+        alt: 'Concept mineral sea-glass gel and cream texture study for Daisy Organic Anti Acne Cream / Gel — 50 g (authorized packshot pending)',
+        rightsStatus: 'authorized-photography-pending' as const,
         inspectionStatus: 'allowed' as const,
       },
     ],
@@ -240,9 +240,9 @@ const PRODUCT_CATALOGUE_DATA = {
     packaging: { colorField: 'white', colorCode: 'white', colorMeaning: 'Seller specification; may describe product or pack; not visually verified.', packagingDetails: 'carton boxes' },
     images: [
       {
-        url: '/assets/products/p004.svg',
-        alt: 'Concept placeholder for Daisy Organic Spot Reducer Face Lotion — 50 g',
-        rightsStatus: 'placeholder' as const,
+        url: '/assets/products/p004.webp',
+        alt: 'Concept deep-orchid dew and botanical petal study for Daisy Organic Spot Reducer Face Lotion — 50 g (authorized packshot pending)',
+        rightsStatus: 'authorized-photography-pending' as const,
         inspectionStatus: 'allowed' as const,
       },
     ],
@@ -304,9 +304,9 @@ const PRODUCT_CATALOGUE_DATA = {
     packaging: { colorField: 'black', colorCode: 'black', colorMeaning: 'Seller specification; may describe product or pack; not visually verified.', packagingDetails: 'carton boxes' },
     images: [
       {
-        url: '/assets/products/p005.svg',
-        alt: 'Concept placeholder for Daisy Organic Hair Fall Resistance Shampoo — 200 ml',
-        rightsStatus: 'placeholder' as const,
+        url: '/assets/products/p005.webp',
+        alt: 'Concept botanical sage water and basalt stone study for Daisy Organic Hair Fall Resistance Shampoo — 200 ml (authorized packshot pending)',
+        rightsStatus: 'authorized-photography-pending' as const,
         inspectionStatus: 'allowed' as const,
       },
     ],

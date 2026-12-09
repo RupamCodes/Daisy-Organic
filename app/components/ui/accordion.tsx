@@ -3,7 +3,6 @@
 import * as React from 'react';
 import * as AccordionPrimitive from '@radix-ui/react-accordion';
 import { ChevronDown } from 'lucide-react';
-import { motion, AnimatePresence } from 'framer-motion';
 
 interface AccordionItem {
   id: string;
@@ -18,71 +17,50 @@ interface AccordionProps {
 }
 
 export function Accordion({ items, allowMultiple = false, defaultValue }: AccordionProps) {
+  const renderItems = () =>
+    items.map((item) => (
+      <AccordionPrimitive.Item
+        key={item.id}
+        value={item.id}
+        className="border-b border-[rgba(36,33,38,0.16)] first:border-t"
+      >
+        <AccordionPrimitive.Header className="m-0">
+          <AccordionPrimitive.Trigger className="group flex w-full items-center justify-between gap-4 bg-transparent px-1 py-4 text-left font-display text-[1.4rem] font-normal leading-tight text-[#242126] transition-colors hover:text-[#59376B]">
+            <span>{item.title}</span>
+            <ChevronDown
+              size={18}
+              strokeWidth={1.5}
+              aria-hidden="true"
+              className="shrink-0 text-[#59376B] transition-transform duration-300 ease-out group-data-[state=open]:rotate-180"
+            />
+          </AccordionPrimitive.Trigger>
+        </AccordionPrimitive.Header>
+        <AccordionPrimitive.Content className="overflow-hidden px-1 pb-4 pt-0.5 text-sm leading-relaxed text-[#5E5661]">
+          {item.content}
+        </AccordionPrimitive.Content>
+      </AccordionPrimitive.Item>
+    ));
+
+  if (allowMultiple) {
+    return (
+      <AccordionPrimitive.Root
+        type="multiple"
+        defaultValue={defaultValue as string[] | undefined}
+        className="w-full"
+      >
+        {renderItems()}
+      </AccordionPrimitive.Root>
+    );
+  }
+
   return (
-    <>
-      {allowMultiple ? (
-        <AccordionPrimitive.Root type="multiple" defaultValue={defaultValue as string[] | undefined} className="w-full">
-          {items.map((item) => (
-            <AccordionPrimitive.Item key={item.id} value={item.id} className="border-b border-border-subtle last:border-b-0">
-              <AccordionPrimitive.Header>
-                <AccordionPrimitive.Trigger className="flex items-center justify-between w-full p-4 text-left font-ui font-medium text-editorial-ink hover:text-deep-orchid hover:bg-sage-wash transition-colors">
-                  <span>{item.title}</span>
-                  <ChevronDown
-                    className="h-5 w-5 text-secondary transition-transform duration-200"
-                    data-state="closed"
-                  />
-                  <ChevronDown
-                    className="absolute h-5 w-5 text-deep-orchid transition-transform duration-200 rotate-180"
-                    data-state="open"
-                  />
-                </AccordionPrimitive.Trigger>
-              </AccordionPrimitive.Header>
-              <AccordionPrimitive.Content asChild>
-                <motion.div
-                  initial={{ opacity: 0, height: 0 }}
-                  animate={{ opacity: 1, height: 'auto' }}
-                  exit={{ opacity: 0, height: 0 }}
-                  transition={{ duration: 0.2 }}
-                  className="px-4 pb-4"
-                >
-                  {item.content}
-                </motion.div>
-              </AccordionPrimitive.Content>
-            </AccordionPrimitive.Item>
-          ))}
-        </AccordionPrimitive.Root>
-      ) : (
-        <AccordionPrimitive.Root type="single" defaultValue={defaultValue as string | undefined} className="w-full">
-          {items.map((item) => (
-            <AccordionPrimitive.Item key={item.id} value={item.id} className="border-b border-border-subtle last:border-b-0">
-              <AccordionPrimitive.Header>
-                <AccordionPrimitive.Trigger className="flex items-center justify-between w-full p-4 text-left font-ui font-medium text-editorial-ink hover:text-deep-orchid hover:bg-sage-wash transition-colors">
-                  <span>{item.title}</span>
-                  <ChevronDown
-                    className="h-5 w-5 text-secondary transition-transform duration-200"
-                    data-state="closed"
-                  />
-                  <ChevronDown
-                    className="absolute h-5 w-5 text-deep-orchid transition-transform duration-200 rotate-180"
-                    data-state="open"
-                  />
-                </AccordionPrimitive.Trigger>
-              </AccordionPrimitive.Header>
-              <AccordionPrimitive.Content asChild>
-                <motion.div
-                  initial={{ opacity: 0, height: 0 }}
-                  animate={{ opacity: 1, height: 'auto' }}
-                  exit={{ opacity: 0, height: 0 }}
-                  transition={{ duration: 0.2 }}
-                  className="px-4 pb-4"
-                >
-                  {item.content}
-                </motion.div>
-              </AccordionPrimitive.Content>
-            </AccordionPrimitive.Item>
-          ))}
-        </AccordionPrimitive.Root>
-      )}
-    </>
+    <AccordionPrimitive.Root
+      type="single"
+      collapsible
+      defaultValue={defaultValue as string | undefined}
+      className="w-full"
+    >
+      {renderItems()}
+    </AccordionPrimitive.Root>
   );
 }

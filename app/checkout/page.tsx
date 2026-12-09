@@ -1,29 +1,15 @@
 'use client';
 
-import { useState, FormEvent } from 'react';
+import Image from 'next/image';
 import Link from 'next/link';
+import { useState, FormEvent, type CSSProperties } from 'react';
 import { useRouter } from 'next/navigation';
+import { AlertTriangle, Check } from 'lucide-react';
 import { useCart } from '@/domains/commerce/provider';
 import { getAllProducts } from '@/domains/products/adapter';
+import { getProductStudy } from '@/domains/products/presentation';
 import { Reveal } from '@/components/animation/reveal';
 import { formatPriceMinor } from '@/lib/utils';
-import { AlertTriangle, Check } from 'lucide-react';
-import type { CSSProperties } from 'react';
-
-const ACCENT_COLORS: Record<string, string> = {
-  P001: 'var(--accent-p001)',
-  P002: 'var(--accent-p002)',
-  P003: 'var(--accent-p003)',
-  P004: 'var(--accent-p004)',
-  P005: 'var(--accent-p005)',
-};
-const ACCENT_SOFT: Record<string, string> = {
-  P001: 'var(--accent-p001-soft)',
-  P002: 'var(--accent-p002-soft)',
-  P003: 'var(--accent-p003-soft)',
-  P004: 'var(--accent-p004-soft)',
-  P005: 'var(--accent-p005-soft)',
-};
 
 export default function CheckoutPage() {
   const router = useRouter();
@@ -41,6 +27,7 @@ export default function CheckoutPage() {
   const handleSubmit = (e: FormEvent) => {
     e.preventDefault();
     if (items.length === 0) return;
+    setSubmitted(true);
     const orderId = `DEMO-${Date.now().toString(36).toUpperCase()}`;
     clearCart();
     router.push(`/confirmation?order=${orderId}`);
@@ -63,7 +50,6 @@ export default function CheckoutPage() {
   return (
     <div className="checkout">
       <div className="container">
-        {/* Demo banner */}
         <Reveal>
           <div className="demo-banner" role="note" aria-live="polite">
             <AlertTriangle aria-hidden="true" />
@@ -74,7 +60,6 @@ export default function CheckoutPage() {
           </div>
         </Reveal>
 
-        {/* Progress */}
         <div className="progress-steps" aria-label="Checkout progress">
           <div className="progress-step is-done"><span className="progress-step__num"><Check size={11} /></span>Bag</div>
           <div className="progress-line" aria-hidden="true" />
@@ -86,7 +71,6 @@ export default function CheckoutPage() {
         <div className="checkout__grid">
           <Reveal delay={0.05}>
             <form className="checkout-form" onSubmit={handleSubmit}>
-              {/* Name */}
               <div className="checkout-section">
                 <div className="checkout-section__head">
                   <h2>Shipping details</h2>
@@ -108,7 +92,6 @@ export default function CheckoutPage() {
                 </div>
               </div>
 
-              {/* Address */}
               <div className="checkout-section">
                 <div className="checkout-section__head">
                   <h2>Address</h2>
@@ -130,7 +113,6 @@ export default function CheckoutPage() {
                 </div>
               </div>
 
-              {/* Payment (simulated) */}
               <div className="checkout-section">
                 <div className="checkout-section__head">
                   <h2>Payment</h2>
@@ -156,7 +138,6 @@ export default function CheckoutPage() {
             </form>
           </Reveal>
 
-          {/* Summary */}
           <Reveal delay={0.1}>
             <aside className="checkout-summary">
               <h2>Order summary</h2>
@@ -164,12 +145,17 @@ export default function CheckoutPage() {
                 {items.map((item) => {
                   const product = products[item.productId as keyof typeof products];
                   if (!product) return null;
-                  const accent = ACCENT_COLORS[product.id] ?? 'var(--deep-orchid)';
-                  const accentSoft = ACCENT_SOFT[product.id] ?? 'var(--surface-editorial)';
+                  const study = getProductStudy(product.id);
                   return (
-                    <div key={item.productId} className="checkout-summary__line" style={{ '--item-accent': accent, '--item-soft': accentSoft } as CSSProperties}>
-                      <div className="checkout-summary__thumb" style={{ background: accentSoft, color: accent }}>
-                        {product.id}
+                    <div key={item.productId} className="checkout-summary__line" style={{ '--item-accent': study.accentHex, '--item-soft': study.softHex } as CSSProperties}>
+                      <div className="checkout-summary__thumb relative overflow-hidden">
+                        <Image
+                          src={study.image}
+                          alt={study.alt}
+                          fill
+                          sizes="48px"
+                          className="object-cover"
+                        />
                       </div>
                       <div>
                         <span className="checkout-summary__name">{product.displayName}</span>

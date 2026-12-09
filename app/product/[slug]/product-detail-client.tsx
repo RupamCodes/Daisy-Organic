@@ -1,52 +1,56 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
-import { ArrowLeft, ShoppingBag, Plus, Minus, X } from 'lucide-react';
+import { ShoppingBag, Check } from 'lucide-react';
+import { motion, AnimatePresence } from 'framer-motion';
 import { Product } from '@/domains/products/types';
 import { useCart } from '@/domains/commerce/provider';
+import { useCartDrawerCtx } from '@/components/providers/cart-drawer-context';
 import { getAllProducts } from '@/domains/products/adapter';
-import { Rosette } from '@/components/ui/rosette';
+import { getProductStudy } from '@/domains/products/presentation';
 import { Reveal } from '@/components/animation/reveal';
 import { QuantityControl } from '@/components/ui/quantity-control';
 import { Accordion } from '@/components/ui/accordion';
 import { Tabs } from '@/components/ui/tabs';
 import { formatPriceMinor } from '@/lib/utils';
-import type { CSSProperties } from 'react';
-
-const ACCENT_COLORS: Record<string, string> = {
-  P001: 'var(--accent-p001)',
-  P002: 'var(--accent-p002)',
-  P003: 'var(--accent-p003)',
-  P004: 'var(--accent-p004)',
-  P005: 'var(--accent-p005)',
-};
-
-const ACCENT_SOFT: Record<string, string> = {
-  P001: 'var(--accent-p001-soft)',
-  P002: 'var(--accent-p002-soft)',
-  P003: 'var(--accent-p003-soft)',
-  P004: 'var(--accent-p004-soft)',
-  P005: 'var(--accent-p005-soft)',
-};
 
 export function ProductDetailClient({ product }: { product: Product }) {
-  const { addToCart, canAddMore, itemCount } = useCart();
+  const { addToCart, canAddMore } = useCart();
+  const { showAddToast } = useCartDrawerCtx();
   const [quantity, setQuantity] = useState(1);
   const [added, setAdded] = useState(false);
+  const [activePlateIndex, setActivePlateIndex] = useState(0);
+  const [showStickyBar, setShowStickyBar] = useState(false);
+  const buyBlockRef = useRef<HTMLDivElement>(null);
 
-  const accent = ACCENT_COLORS[product.id] ?? 'var(--accent-p001)';
-  const accentSoft = ACCENT_SOFT[product.id] ?? 'var(--accent-p001-soft)';
+  useEffect(() => {
+    const el = buyBlockRef.current;
+    if (!el || typeof IntersectionObserver === 'undefined') return;
+    const obs = new IntersectionObserver(
+      ([entry]) => {
+        setShowStickyBar(!entry.isIntersecting && entry.boundingClientRect.top < 0);
+      },
+      { threshold: 0 },
+    );
+    obs.observe(el);
+    return () => obs.disconnect();
+  }, []);
+
+  const study = getProductStudy(product.id);
+  const plates = study.galleryPlates;
+  const activePlate = plates[activePlateIndex] ?? plates[0];
 
   const relatedProducts = Object.values(getAllProducts())
-    .filter((p) => p.id !== product.id && p.category === product.category)
+    .filter((p) => p.id !== product.id)
     .slice(0, 3);
 
   const handleAddToCart = () => {
     if (canAddMore(product.id, quantity)) {
       addToCart(product.id, quantity);
       setAdded(true);
+      showAddToast(`${product.displayName} added to bag`);
       setQuantity(1);
       setTimeout(() => setAdded(false), 2000);
     }
@@ -57,7 +61,7 @@ export function ProductDetailClient({ product }: { product: Product }) {
       id: 'about',
       label: 'About',
       content: (
-        <p style={{ color: 'var(--text-secondary)', fontSize: 'var(--text-body-small)', lineHeight: 1.65 }}>
+        <p className="text-sm leading-relaxed text-[#5E5661]">
           {product.listingTitle}. This is a seller-listed research record. The complete formula, directions,
           and consumer pricing remain pending owner confirmation. No clinical evidence or certification is
           asserted here.
@@ -69,19 +73,22 @@ export function ProductDetailClient({ product }: { product: Product }) {
       label: 'Ingredients',
       content: (
         <div>
-          <ul style={{ display: 'grid', gap: '0.4rem', listStyle: 'none', padding: 0 }}>
+          <ul className="grid gap-1.5 list-none p-0">
             {product.ingredients.sellerReported.length > 0 ? product.ingredients.sellerReported.map((ing, i) => (
-              <li key={i} style={{ fontSize: 'var(--text-body-small)', color: 'var(--text-secondary)', paddingLeft: '0.9rem', position: 'relative' }}>
-                <span style={{ position: 'absolute', left: 0, color: 'var(--deep-orchid)' }}>—</span>
+              <li key={i} className="relative pl-4 text-sm text-[#5E5661]">
+                <span className="absolute left-0 text-[#59376B]">—</span>
                 {ing}
               </li>
             )) : (
-              <li style={{ fontSize: 'var(--text-body-small)', color: 'var(--text-secondary)' }}>
+              <li className="text-sm text-[#5E5661]">
                 No ingredients listed in the source record.
               </li>
             )}
           </ul>
-          <p style={{ marginTop: '0.6rem', fontSize: 'var(--text-micro)', color: 'var(--text-secondary)', letterSpacing: '0.06em', textTransform: 'uppercase' }}>
+          {product.ingredients.conflictNote && (
+            <p className="mt-2.5 text-xs text-[#8A5A18]">{product.ingredients.conflictNote}</p>
+          )}
+          <p className="mt-2.5 text-[0.6875rem] uppercase tracking-[0.08em] text-[#5E5661]">
             Full INCI: {product.ingredients.fullInci ?? 'Not available'}
           </p>
         </div>
@@ -91,9 +98,9 @@ export function ProductDetailClient({ product }: { product: Product }) {
       id: 'concerns',
       label: 'Concerns',
       content: (
-        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.4rem' }}>
+        <div className="flex flex-wrap gap-2">
           {product.concernTags.map((tag) => (
-            <span key={tag} className="tag tag--accent" style={{ color: 'var(--accent, var(--deep-orchid))' }}>
+            <span key={tag} className="tag tag--accent" style={{ color: study.accentHex }}>
               {tag}
             </span>
           ))}
@@ -108,18 +115,16 @@ export function ProductDetailClient({ product }: { product: Product }) {
       title: 'Packaging & format',
       content: (
         <div>
-          <p style={{ fontSize: 'var(--text-body-small)', color: 'var(--text-secondary)', lineHeight: 1.55 }}>
+          <p>
             Pack size: {product.packSize.value} {product.packSize.unit}. Format: {product.format.listed}.
           </p>
           {product.format.conflict && (
-            <p style={{ marginTop: '0.4rem', fontSize: 'var(--text-micro)', color: 'var(--warning)', letterSpacing: '0.06em', textTransform: 'uppercase' }}>
+            <p className="mt-2 text-xs uppercase tracking-[0.06em] text-[#8A5A18]">
               Format conflict noted: {product.format.note}
             </p>
           )}
           {product.packaging.colorMeaning && (
-            <p style={{ marginTop: '0.4rem', fontSize: 'var(--text-body-small)', color: 'var(--text-secondary)' }}>
-              {product.packaging.colorMeaning}
-            </p>
+            <p className="mt-2">{product.packaging.colorMeaning}</p>
           )}
         </div>
       ),
@@ -128,10 +133,10 @@ export function ProductDetailClient({ product }: { product: Product }) {
       id: 'verification',
       title: 'Verification status',
       content: (
-        <div style={{ fontSize: 'var(--text-body-small)', color: 'var(--text-secondary)', lineHeight: 1.6 }}>
+        <div className="space-y-1.5">
           <p>Seller-reported, unverified. Source: {product.provenance.sourceType} ({product.provenance.sourceId}).</p>
-          <p style={{ marginTop: '0.35rem' }}>Retrieved: {product.provenance.retrieved}.</p>
-          <p style={{ marginTop: '0.35rem', fontSize: 'var(--text-micro)', letterSpacing: '0.06em', textTransform: 'uppercase', color: 'var(--warning)' }}>
+          <p>Retrieved: {product.provenance.retrieved}.</p>
+          <p className="text-xs uppercase tracking-[0.06em] text-[#8A5A18]">
             {product.ownerConfirmationRequired.length} item{product.ownerConfirmationRequired.length !== 1 ? 's' : ''} pending owner confirmation
           </p>
         </div>
@@ -141,7 +146,7 @@ export function ProductDetailClient({ product }: { product: Product }) {
       id: 'disclaimer',
       title: 'Important note',
       content: (
-        <p style={{ fontSize: 'var(--text-body-small)', color: 'var(--text-secondary)', lineHeight: 1.65 }}>
+        <p>
           This is an unofficial private demonstration. Product information is sourced from third-party marketplace
           listings and has not been independently verified. Prices shown are synthetic demonstration values, not
           consumer MRP. No real products or payments are involved.
@@ -151,7 +156,7 @@ export function ProductDetailClient({ product }: { product: Product }) {
   ];
 
   return (
-    <div data-accent={product.id} style={{ '--accent': accent, '--accent-soft': accentSoft } as CSSProperties} className="pdp">
+    <div data-accent={product.id} style={{ '--accent': study.accentHex, '--accent-soft': study.softHex } as CSSProperties} className="pdp">
       <div className="container">
         <nav className="breadcrumb" aria-label="Breadcrumb">
           <Link href="/">Home</Link>
@@ -162,20 +167,60 @@ export function ProductDetailClient({ product }: { product: Product }) {
         </nav>
 
         <div className="pdp__grid">
-          {/* Gallery */}
+          {/* Interactive Multi-Plate Concept Gallery */}
           <div className="pdp-gallery">
-            <div className="pdp-gallery__main" style={{ background: accentSoft }}>
-              <Rosette className="rosette" />
-              <div className="pdp-frame">
-                <span className="frame-id">{product.id}</span>
-                <span className="frame-rule" aria-hidden="true" />
-                <span className="frame-copy">Authorized packshot<br />reserved · {product.packSize.value} {product.packSize.unit}</span>
-              </div>
-              <span className="gallery-label">Concept view · {product.format.listed}</span>
+            <div className="pdp-gallery__main" style={{ background: study.softHex }}>
+              <AnimatePresence mode="wait">
+                <motion.div
+                  key={activePlate.id}
+                  initial={{ opacity: 0.45, scale: 1.04 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  exit={{ opacity: 0.45 }}
+                  transition={{ duration: 0.36, ease: [0.22, 1, 0.36, 1] }}
+                  className="relative h-full w-full"
+                >
+                  <Image
+                    src={activePlate.src}
+                    alt={activePlate.alt}
+                    fill
+                    preload
+                    sizes="(max-width: 1024px) 100vw, 52vw"
+                    className="object-cover"
+                  />
+                </motion.div>
+              </AnimatePresence>
+
+              <span className="gallery-label">
+                {product.id} · {activePlate.label}
+              </span>
+
               <div className="gallery-foot">
-                <span>{product.packSize.value} {product.packSize.unit} · {product.format.listed}</span>
-                <span>Image pending</span>
+                <span>{activePlate.caption}</span>
+                <span>{product.packSize.value} {product.packSize.unit}</span>
               </div>
+            </div>
+
+            <div className="pdp-gallery__thumbs" role="group" aria-label="Concept gallery views">
+              {plates.map((plate, index) => (
+                <button
+                  key={plate.id}
+                  type="button"
+                  className="gallery-thumb group"
+                  aria-pressed={activePlateIndex === index}
+                  onClick={() => setActivePlateIndex(index)}
+                >
+                  <div className="relative h-full w-full overflow-hidden">
+                    <Image
+                      src={plate.src}
+                      alt={plate.alt}
+                      fill
+                      sizes="140px"
+                      className="object-cover transition-transform duration-300 group-hover:scale-105"
+                    />
+                    <span className="gallery-thumb__label">{plate.label}</span>
+                  </div>
+                </button>
+              ))}
             </div>
           </div>
 
@@ -183,7 +228,7 @@ export function ProductDetailClient({ product }: { product: Product }) {
           <div className="pdp-details">
             <Reveal>
               <p className="eyebrow" style={{ color: 'var(--text-secondary)' }}>
-                <span className="eyebrow__index" style={{ color: accent }}>{product.id}</span>
+                <span className="eyebrow__index" style={{ color: study.accentHex }}>{product.id}</span>
                 {product.category.replace('-', ' ')} · {product.format.listed}
               </p>
             </Reveal>
@@ -206,7 +251,7 @@ export function ProductDetailClient({ product }: { product: Product }) {
               </div>
             </Reveal>
 
-            <Reveal delay={0.15}>
+            <Reveal delay={0.15} className="w-full">
               <div className="pdp-price-block">
                 <div className="price-pending" style={{ border: 'none', padding: 0, background: 'transparent' }}>
                   <span className="price-pending__value">{formatPriceMinor(product.price.amountMinor)}</span>
@@ -219,8 +264,9 @@ export function ProductDetailClient({ product }: { product: Product }) {
               </div>
             </Reveal>
 
-            <Reveal delay={0.2}>
-              <div className="pdp-buy">
+            <div ref={buyBlockRef} className="w-full">
+              <Reveal delay={0.2} className="w-full">
+                <div className="pdp-buy">
                 <QuantityControl
                   value={quantity}
                   min={1}
@@ -233,7 +279,7 @@ export function ProductDetailClient({ product }: { product: Product }) {
                   disabled={!canAddMore(product.id, quantity)}
                   style={{ flex: 1 }}
                 >
-                  <ShoppingBag size={16} strokeWidth={1.4} aria-hidden="true" />
+                  {added ? <Check size={16} aria-hidden="true" /> : <ShoppingBag size={16} strokeWidth={1.4} aria-hidden="true" />}
                   {added ? 'Added to bag' : 'Add to bag'}
                 </button>
               </div>
@@ -241,15 +287,16 @@ export function ProductDetailClient({ product }: { product: Product }) {
                 {added ? `${product.displayName} added to the demonstration bag.` : ''}
               </span>
               <p className="pdp-detail-note" style={{ marginTop: '0.75rem' }}>
-                <strong>Demonstration only.</strong> No genuine order or payment can be placed.
+                <strong>Demonstration only.</strong> Concept visual plates shown while official packshots remain pending authorization.
               </p>
             </Reveal>
+            </div>
 
-            <Reveal delay={0.25}>
+            <Reveal delay={0.25} className="w-full">
               <Tabs tabs={tabs} defaultValue="about" />
             </Reveal>
 
-            <Reveal delay={0.3}>
+            <Reveal delay={0.3} className="w-full">
               <div className="pdp-accordions">
                 <Accordion items={accordionItems} />
               </div>
@@ -257,7 +304,7 @@ export function ProductDetailClient({ product }: { product: Product }) {
           </div>
         </div>
 
-        {/* Related */}
+        {/* Related Studies */}
         {relatedProducts.length > 0 && (
           <section className="related" aria-labelledby="related-title">
             <div className="related__head">
@@ -265,37 +312,45 @@ export function ProductDetailClient({ product }: { product: Product }) {
               <Link className="text-link" href="/shop">View the full collection</Link>
             </div>
             <div className="related__grid">
-              {relatedProducts.map((related) => (
-                <Link
-                  key={related.id}
-                  className="related-card"
-                  href={`/product/${related.slug}`}
-                  data-accent={related.id}
-                  style={{ '--accent': ACCENT_COLORS[related.id], '--accent-soft': ACCENT_SOFT[related.id] } as CSSProperties}
-                >
-                  <div className="product-plate" style={{ minHeight: '15rem' }}>
-                    <div className="product-plate__top">
-                      <span className="product-plate__index">{related.id.slice(2)}</span>
-                      <span className="product-plate__meta">{related.packSize.value} {related.packSize.unit}<br />{related.format.listed}</span>
+              {relatedProducts.map((related) => {
+                const relatedStudy = getProductStudy(related.id);
+                return (
+                  <Link
+                    key={related.id}
+                    className="related-card group"
+                    href={`/product/${related.slug}`}
+                    data-accent={related.id}
+                    style={{ '--accent': relatedStudy.accentHex, '--accent-soft': relatedStudy.softHex } as CSSProperties}
+                  >
+                    <div className="relative aspect-[3/3.4] w-full overflow-hidden border border-[rgba(36,33,38,0.14)] bg-[#F1EAE1]">
+                      <Image
+                        src={relatedStudy.image}
+                        alt={relatedStudy.alt}
+                        fill
+                        sizes="(max-width: 768px) 100vw, 30vw"
+                        className="object-cover transition-transform duration-500 group-hover:scale-105"
+                      />
+                      <span className="absolute left-3 top-3 bg-[#FAF8F4]/90 px-2 py-0.5 text-[0.625rem] font-semibold uppercase tracking-[0.12em] text-[#242126]">
+                        {related.id}
+                      </span>
                     </div>
-                    <div className="product-plate__foot">
-                      <span className="product-plate__name">{related.displayName.replace('Daisy Organic ', '')}</span>
-                    </div>
-                  </div>
-                  <span className="related-card__name">{related.displayName}</span>
-                  <span className="related-card__meta">{related.packSize.value} {related.packSize.unit} · {formatPriceMinor(related.price.amountMinor)}</span>
-                </Link>
-              ))}
+                    <span className="related-card__name">{related.displayName}</span>
+                    <span className="related-card__meta">
+                      {related.packSize.value} {related.packSize.unit} · {formatPriceMinor(related.price.amountMinor)}
+                    </span>
+                  </Link>
+                );
+              })}
             </div>
           </section>
         )}
       </div>
 
-      {/* Mobile sticky add-to-bag */}
-      <div className="pdp-sticky">
+      {/* Mobile sticky add-to-bag (appears when main buy block scrolls above viewport) */}
+      <div className={`pdp-sticky${showStickyBar ? ' is-visible' : ''}`}>
         <div className="pdp-sticky__meta">
           <span className="pdp-sticky__name">{product.displayName}</span>
-          <span className="pdp-sticky__price">{formatPriceMinor(product.price.amountMinor)}</span>
+          <span className="pdp-sticky__price">{formatPriceMinor(product.price.amountMinor)} · {product.packSize.value} {product.packSize.unit}</span>
         </div>
         <button
           className="button button--primary"

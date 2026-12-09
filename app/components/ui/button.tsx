@@ -2,7 +2,7 @@ import * as React from 'react';
 import { cn } from '@/lib/utils';
 
 export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
-  variant?: 'primary' | 'secondary' | 'outline' | 'ghost' | 'destructive';
+  variant?: 'primary' | 'secondary' | 'outline' | 'ghost' | 'destructive' | 'campaign';
   size?: 'sm' | 'md' | 'lg';
   loading?: boolean;
 }
@@ -13,28 +13,27 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
     ref
   ) {
     const baseStyles = cn(
-      'inline-flex items-center justify-center rounded-none',
-      'font-ui text-sm font-medium',
-      'transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2',
-      'disabled:pointer-events-none disabled:opacity-50',
+      'inline-flex items-center justify-center rounded-none font-ui font-semibold uppercase tracking-[0.1em]',
+      'transition-all duration-200 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2',
+      'disabled:pointer-events-none disabled:opacity-50 active:scale-[0.985]',
       disabled && 'pointer-events-none opacity-50',
       loading && 'cursor-wait',
       className
     );
 
-    const variantStyles = {
-      primary: 'bg-action-primary-bg text-action-primary-text hover:bg-action-primary-hover',
-      secondary: 'bg-action-secondary-bg text-action-secondary-text hover:bg-action-secondary-hover border border-action-secondary-border',
-      outline: 'border border-action-secondary-border bg-transparent text-action-secondary-text hover:bg-action-secondary-bg',
-      ghost: 'hover:bg-action-secondary-bg hover:text-action-secondary-text',
-      destructive: 'bg-status-error text-status-error-foreground hover:bg-status-error/90',
-      campaign: 'bg-action-campaign-bg text-action-campaign-text hover:bg-action-campaign-hover',
+    const variantStyles: Record<NonNullable<ButtonProps['variant']>, string> = {
+      primary: 'bg-[#59376B] !text-[#FAF8F4] border border-[#59376B] hover:bg-[#452A54] hover:border-[#452A54]',
+      secondary: 'bg-[#F1EAE1] !text-[#242126] border border-[#242126] hover:bg-[#E6D9F2]',
+      outline: 'border border-[#242126]/45 bg-transparent !text-[#242126] hover:bg-[#E6D9F2] hover:border-[#59376B]',
+      ghost: 'bg-transparent !text-[#242126] hover:bg-[#E6D9F2]/60',
+      destructive: 'bg-[#9B2C2C] !text-[#FAF8F4] border border-[#9B2C2C] hover:bg-[#7F2323]',
+      campaign: 'bg-[#A83978] !text-[#FAF8F4] border border-[#A83978] hover:bg-[#8F2E64]',
     };
 
     const sizeStyles = {
-      sm: 'h-7 px-3 text-xs',
-      md: 'h-9 px-4 py-2',
-      lg: 'h-11 px-8 text-base',
+      sm: 'min-h-[2.35rem] px-3.5 py-1.5 text-[0.6875rem]',
+      md: 'min-h-[2.75rem] px-5 py-2.5 text-xs',
+      lg: 'min-h-[3.25rem] px-7 py-3.5 text-xs',
     };
 
     return (
@@ -45,7 +44,7 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
         {...props}
       >
         {loading ? (
-          <span className="opacity-70">Loading...</span>
+          <span className="opacity-75">Loading...</span>
         ) : (
           children
         )}

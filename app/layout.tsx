@@ -1,6 +1,7 @@
 import './globals.css';
 import type { Metadata } from 'next';
 import { PageReady } from '@/components/animation/page-ready';
+import { OpeningChoreography } from '@/components/animation/opening-choreography';
 import { InterlockProvider } from '@/components/providers/interlock-provider';
 import { CartDrawerProvider } from '@/components/providers/cart-drawer-context';
 import { DisclosureBanner } from '@/components/ui/disclosure-banner';
@@ -26,6 +27,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <CartProvider>
             <CartDrawerProvider>
               <PageReady />
+              <OpeningChoreography />
               <DisclosureBanner />
               <Header />
               {children}

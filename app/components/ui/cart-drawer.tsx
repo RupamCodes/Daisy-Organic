@@ -1,29 +1,16 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import Image from 'next/image';
 import Link from 'next/link';
+import { useState, useEffect, type CSSProperties } from 'react';
 import { X, ShoppingBag, Trash2, ArrowRight } from 'lucide-react';
+import { motion, AnimatePresence } from 'framer-motion';
 import { useCart } from '@/domains/commerce/provider';
 import { getAllProducts } from '@/domains/products/adapter';
+import { getProductStudy } from '@/domains/products/presentation';
 import { QuantityControl } from '@/components/ui/quantity-control';
+import { BotanicalStem } from '@/components/ui/botanical-ornament';
 import { formatPriceMinor } from '@/lib/utils';
-import type { CSSProperties } from 'react';
-
-const ACCENT_COLORS: Record<string, string> = {
-  P001: 'var(--accent-p001)',
-  P002: 'var(--accent-p002)',
-  P003: 'var(--accent-p003)',
-  P004: 'var(--accent-p004)',
-  P005: 'var(--accent-p005)',
-};
-
-const ACCENT_SOFT: Record<string, string> = {
-  P001: 'var(--accent-p001-soft)',
-  P002: 'var(--accent-p002-soft)',
-  P003: 'var(--accent-p003-soft)',
-  P004: 'var(--accent-p004-soft)',
-  P005: 'var(--accent-p005-soft)',
-};
 
 export function useCartDrawer() {
   const [open, setOpen] = useState(false);
@@ -45,14 +32,12 @@ export function CartDrawer({ open, onOpenChange, showAddToast }: {
   const { items, subtotalMinor, itemCount, updateQuantity, removeFromCart } = useCart();
   const products = getAllProducts();
 
-  // Close on Escape
   useEffect(() => {
     if (!open) return;
     const handler = (e: KeyboardEvent) => {
       if (e.key === 'Escape') onOpenChange(false);
     };
     window.addEventListener('keydown', handler);
-    // Lock scroll
     document.body.classList.add('is-locked');
     return () => {
       window.removeEventListener('keydown', handler);
@@ -62,14 +47,12 @@ export function CartDrawer({ open, onOpenChange, showAddToast }: {
 
   return (
     <>
-      {/* Overlay */}
       <div
         className={`drawer-overlay${open ? ' is-open' : ''}`}
         onClick={() => onOpenChange(false)}
         aria-hidden="true"
       />
 
-      {/* Drawer */}
       <aside
         className={`cart-drawer${open ? ' is-open' : ''}`}
         role="dialog"
@@ -78,7 +61,12 @@ export function CartDrawer({ open, onOpenChange, showAddToast }: {
         aria-hidden={!open}
       >
         <div className="cart-drawer__head">
-          <span className="cart-drawer__title">Shopping Bag</span>
+          <div>
+            <span className="cart-drawer__title">Shopping Bag</span>
+            <span className="ml-2 font-ui text-[0.6875rem] uppercase tracking-[0.14em] text-[#5E5661]">
+              ({itemCount})
+            </span>
+          </div>
           <button
             className="icon-button"
             onClick={() => onOpenChange(false)}
@@ -92,54 +80,73 @@ export function CartDrawer({ open, onOpenChange, showAddToast }: {
         <div className="cart-drawer__body">
           {items.length === 0 ? (
             <div className="cart-drawer__empty">
-              <ShoppingBag size={32} strokeWidth={1} style={{ color: 'var(--deep-orchid)', opacity: 0.5 }} />
+              <div className="flex items-center gap-3 text-[#59376B]">
+                <ShoppingBag size={26} strokeWidth={1.2} />
+                <BotanicalStem className="h-14 w-10 opacity-45" />
+              </div>
               <h3>Your bag is quiet</h3>
               <p>
-                No products added yet. Explore the collection to find something for your everyday ritual.
+                No products added yet. Explore the collection to compose your everyday ritual.
               </p>
               <Link className="button button--primary button--small" href="/shop" onClick={() => onOpenChange(false)}>
                 Shop the collection
               </Link>
             </div>
           ) : (
-            items.map((item) => {
-              const product = products[item.productId as keyof typeof products];
-              if (!product) return null;
-              const accent = ACCENT_COLORS[product.id] ?? 'var(--deep-orchid)';
-              const accentSoft = ACCENT_SOFT[product.id] ?? 'var(--surface-editorial)';
-              return (
-                <div
-                  key={item.productId}
-                  className="line-item"
-                  style={{ '--item-accent': accent, '--item-soft': accentSoft } as CSSProperties}
-                >
-                  <div className="line-item__thumb" style={{ background: accentSoft, color: accent }}>
-                    {product.id}
-                  </div>
-                  <div className="line-item__body">
-                    <span className="line-item__name">
-                      <Link href={`/product/${product.slug}`} style={{ textDecoration: 'none', color: 'inherit' }} onClick={() => onOpenChange(false)}>
-                        {product.displayName}
-                      </Link>
-                    </span>
-                    <span className="line-item__meta">{product.packSize.value} {product.packSize.unit} · {product.format.listed}</span>
-                    <span className="line-item__price">{formatPriceMinor(product.price.amountMinor * item.quantity)}</span>
-                  </div>
-                  <div className="line-item__actions">
-                    <button
-                      className="line-item__remove"
-                      onClick={() => removeFromCart(item.productId)}
-                      aria-label={`Remove ${product.displayName}`}
+            <AnimatePresence initial={false}>
+              {items.map((item) => {
+                const product = products[item.productId as keyof typeof products];
+                if (!product) return null;
+                const study = getProductStudy(product.id);
+                return (
+                  <motion.div
+                    key={item.productId}
+                    layout
+                    initial={{ opacity: 0, y: 8 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, x: 24 }}
+                    transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
+                    className="line-item"
+                    style={{ '--item-accent': study.accentHex, '--item-soft': study.softHex } as CSSProperties}
+                  >
+                    <Link
+                      href={`/product/${product.slug}`}
+                      className="line-item__thumb relative overflow-hidden"
+                      onClick={() => onOpenChange(false)}
                     >
-                      <Trash2 size={12} aria-hidden="true" /> Remove
-                    </button>
-                    <div style={{ display: 'flex', alignItems: 'center' }}>
-                      <QuantityControl value={item.quantity} min={1} max={100} onValueChange={(qty) => updateQuantity(item.productId, qty)} />
+                      <Image
+                        src={study.image}
+                        alt={study.alt}
+                        fill
+                        sizes="72px"
+                        className="object-cover"
+                      />
+                    </Link>
+                    <div className="line-item__body">
+                      <span className="line-item__name">
+                        <Link href={`/product/${product.slug}`} style={{ textDecoration: 'none', color: 'inherit' }} onClick={() => onOpenChange(false)}>
+                          {product.displayName}
+                        </Link>
+                      </span>
+                      <span className="line-item__meta">{product.packSize.value} {product.packSize.unit} · {product.format.listed}</span>
+                      <span className="line-item__price">{formatPriceMinor(product.price.amountMinor * item.quantity)}</span>
                     </div>
-                  </div>
-                </div>
-              );
-            })
+                    <div className="line-item__actions">
+                      <button
+                        className="line-item__remove"
+                        onClick={() => removeFromCart(item.productId)}
+                        aria-label={`Remove ${product.displayName}`}
+                      >
+                        <Trash2 size={12} className="inline mr-1" aria-hidden="true" /> Remove
+                      </button>
+                      <div style={{ display: 'flex', alignItems: 'center' }}>
+                        <QuantityControl value={item.quantity} min={1} max={100} onValueChange={(qty) => updateQuantity(item.productId, qty)} />
+                      </div>
+                    </div>
+                  </motion.div>
+                );
+              })}
+            </AnimatePresence>
           )}
         </div>
 
@@ -162,7 +169,6 @@ export function CartDrawer({ open, onOpenChange, showAddToast }: {
         )}
       </aside>
 
-      {/* Toast */}
       <div
         className={`toast${showAddToast ? ' is-visible' : ''}`}
         role="status"

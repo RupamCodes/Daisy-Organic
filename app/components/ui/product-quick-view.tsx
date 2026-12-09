@@ -1,30 +1,15 @@
 'use client';
 
+import Image from 'next/image';
 import Link from 'next/link';
-import { ShoppingBag } from 'lucide-react';
-import { useState } from 'react';
+import { ShoppingBag, ArrowRight } from 'lucide-react';
+import { useState, type CSSProperties } from 'react';
 import { Dialog, DialogContent, DialogTrigger } from '@/components/ui/dialog';
+import { QuantityControl } from '@/components/ui/quantity-control';
 import { useCart } from '@/domains/commerce/provider';
 import { useCartDrawerCtx } from '@/components/providers/cart-drawer-context';
-import { Rosette } from '@/components/ui/rosette';
+import { getProductStudy } from '@/domains/products/presentation';
 import type { Product } from '@/domains/products/types';
-import type { CSSProperties } from 'react';
-
-const ACCENT_COLORS: Record<string, string> = {
-  P001: 'var(--accent-p001)',
-  P002: 'var(--accent-p002)',
-  P003: 'var(--accent-p003)',
-  P004: 'var(--accent-p004)',
-  P005: 'var(--accent-p005)',
-};
-
-const ACCENT_SOFT: Record<string, string> = {
-  P001: 'var(--accent-p001-soft)',
-  P002: 'var(--accent-p002-soft)',
-  P003: 'var(--accent-p003-soft)',
-  P004: 'var(--accent-p004-soft)',
-  P005: 'var(--accent-p005-soft)',
-};
 
 interface ProductQuickViewProps {
   product: Product;
@@ -34,16 +19,17 @@ interface ProductQuickViewProps {
 
 export function ProductQuickView({ product, className = '', label = 'Quick view' }: ProductQuickViewProps) {
   const [open, setOpen] = useState(false);
+  const [qty, setQty] = useState(1);
   const { addToCart, canAddMore } = useCart();
   const { showAddToast, openCart } = useCartDrawerCtx();
-  const canAdd = canAddMore(product.id, 1);
-  const accent = ACCENT_COLORS[product.id] ?? 'var(--accent-p001)';
-  const accentSoft = ACCENT_SOFT[product.id] ?? 'var(--accent-p001-soft)';
+  const canAdd = canAddMore(product.id, qty);
+  const study = getProductStudy(product.id);
 
   const handleAdd = () => {
     if (!canAdd) return;
-    addToCart(product.id, 1);
+    addToCart(product.id, qty);
     showAddToast(`${product.displayName} added to bag`);
+    setQty(1);
     setOpen(false);
     openCart();
   };
@@ -65,7 +51,7 @@ export function ProductQuickView({ product, className = '', label = 'Quick view'
               href={`/product/${product.slug}`}
               onClick={() => setOpen(false)}
             >
-              View the study
+              View full study <ArrowRight size={13} aria-hidden="true" />
             </Link>
             <button
               className="button button--primary button--small"
@@ -79,59 +65,66 @@ export function ProductQuickView({ product, className = '', label = 'Quick view'
         }
         className="quickview"
       >
-        <div style={{ display: 'grid', gridTemplateColumns: '0.95fr 1.05fr', minHeight: '28rem' }} data-accent={product.id}>
-          {/* Visual */}
-          <div style={{ background: accentSoft, position: 'relative', minHeight: '24rem' }}>
-            <div className="product-plate" style={{ height: '100%', minHeight: '100%', background: 'transparent' }}>
-              <div className="product-plate__top">
-                <span className="product-plate__index">{product.id.slice(2)}</span>
-                <span className="product-plate__meta">
-                  {product.packSize.value} {product.packSize.unit}<br />{product.format.listed}
-                </span>
-              </div>
-              <Rosette className="rosette" style={{ position: 'absolute', width: '110%', left: '-15%', top: '50%', transform: 'translateY(-50%)', color: accent, opacity: 0.75 }} />
-              <div className="product-plate__foot">
-                <span className="product-plate__name">{product.displayName.replace('Daisy Organic ', '')}</span>
-              </div>
+        <div
+          className="grid grid-cols-1 md:grid-cols-[0.95fr_1.05fr] gap-0 min-h-[24rem]"
+          data-accent={product.id}
+          style={{ '--accent': study.accentHex, '--accent-soft': study.softHex } as CSSProperties}
+        >
+          {/* Photographic Visual */}
+          <div className="relative min-h-[18rem] md:min-h-[26rem] overflow-hidden bg-[#F1EAE1]">
+            <Image
+              src={study.image}
+              alt={study.alt}
+              fill
+              sizes="(max-width: 768px) 92vw, 440px"
+              className="object-cover"
+            />
+            <div className="absolute inset-x-0 bottom-0 flex items-center justify-between bg-[#242126]/65 px-3.5 py-2 text-[0.65rem] font-semibold uppercase tracking-[0.12em] text-[#FAF8F4] backdrop-blur-sm">
+              <span>{product.id} · Concept Study</span>
+              <span>Packshot pending</span>
             </div>
           </div>
 
           {/* Content */}
-          <div style={{ padding: 'clamp(1.5rem, 3vw, 2.75rem)', display: 'flex', flexDirection: 'column', gap: '1rem', alignItems: 'flex-start' }}>
-            <h2 style={{
-              fontFamily: 'var(--font-display)',
-              fontSize: 'clamp(2.2rem, 4vw, 3.4rem)',
-              lineHeight: 0.95,
-              fontWeight: 300,
-              letterSpacing: '-0.02em',
-              margin: 0,
-            }}>
-              {product.displayName.replace('Daisy Organic ', '')}
-            </h2>
-
-            <p style={{ fontSize: 'var(--text-body-small)', lineHeight: 1.55, color: 'var(--text-secondary)', margin: 0 }}>
-              {product.packSize.value} {product.packSize.unit} · {product.format.listed}
-              {product.format.conflict && ' · Format conflict noted'}
+          <div className="flex flex-col items-start gap-3.5 p-5 md:p-7">
+            <p className="eyebrow text-[#5E5661]">
+              <span className="eyebrow__index" style={{ color: study.accentHex }}>{product.id}</span>
+              <span>{study.category} · {product.format.listed}</span>
             </p>
 
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.35rem' }}>
+            <h3 className="font-display text-[clamp(1.9rem,3.4vw,2.75rem)] font-light leading-[0.96] tracking-[-0.02em] text-[#242126]">
+              {product.displayName.replace('Daisy Organic ', '')}
+            </h3>
+
+            <p className="text-sm leading-relaxed text-[#5E5661]">
+              {study.description}
+            </p>
+
+            <div className="flex flex-wrap gap-1.5">
               {product.concernTags.slice(0, 4).map((concern) => (
-                <span className="tag tag--accent" key={concern} style={{ color: accent }}>{concern}</span>
+                <span className="tag tag--accent" key={concern} style={{ color: study.accentHex }}>
+                  {concern}
+                </span>
               ))}
             </div>
 
-            <div style={{ display: 'grid', gap: '0.25rem' }}>
-              <strong style={{ fontFamily: 'var(--font-display)', fontSize: '1.85rem', lineHeight: 1 }}>
-                ₹{(product.price.amountMinor / 100).toFixed(2)}
-              </strong>
-              <span style={{ fontSize: 'var(--text-micro)', letterSpacing: '0.05em', color: 'var(--text-secondary)' }}>
-                Synthetic demonstration value · not consumer MRP
-              </span>
-            </div>
+            <div className="mt-auto grid w-full gap-3 border-t border-[rgba(36,33,38,0.14)] pt-3.5">
+              <div className="flex items-baseline justify-between gap-4">
+                <div>
+                  <strong className="block font-display text-[1.9rem] font-normal leading-none text-[#242126]">
+                    ₹{(product.price.amountMinor / 100).toFixed(2)}
+                  </strong>
+                  <span className="mt-1 block text-[0.6875rem] tracking-[0.04em] text-[#5E5661]">
+                    Synthetic demo value · not consumer MRP
+                  </span>
+                </div>
+                <QuantityControl value={qty} min={1} max={100} onValueChange={setQty} />
+              </div>
 
-            <p style={{ fontSize: 'var(--text-micro)', lineHeight: 1.5, color: 'var(--text-secondary)', margin: 0, marginTop: 'auto' }}>
-              Seller-listed research record. No genuine order or payment can be placed.
-            </p>
+              <p className="text-[0.6875rem] leading-snug text-[#5E5661]">
+                Seller-listed research record. No genuine order or payment can be placed.
+              </p>
+            </div>
           </div>
         </div>
       </DialogContent>

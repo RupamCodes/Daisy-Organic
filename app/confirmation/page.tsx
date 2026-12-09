@@ -1,71 +1,71 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import Image from 'next/image';
 import Link from 'next/link';
-import { useSearchParams } from 'next/navigation';
 import { Suspense } from 'react';
-import { Rosette } from '@/components/ui/rosette';
-import { Reveal } from '@/components/animation/reveal';
+import { useSearchParams } from 'next/navigation';
+import { motion } from 'framer-motion';
 import { Check } from 'lucide-react';
+import { Rosette } from '@/components/ui/rosette';
 
 function ConfirmationContent() {
   const searchParams = useSearchParams();
   const orderId = searchParams.get('order') ?? 'DEMO-UNKNOWN';
-  const [animate, setAnimate] = useState(false);
-
-  useEffect(() => {
-    const id = requestAnimationFrame(() => setAnimate(true));
-    return () => cancelAnimationFrame(id);
-  }, []);
 
   return (
     <div className="confirmation">
+      <div className="confirmation__backdrop" aria-hidden="true">
+        <Image
+          src="/assets/textures/dew-petal.webp"
+          alt=""
+          fill
+          sizes="100vw"
+          className="object-cover opacity-20"
+        />
+      </div>
       <Rosette className="confirmation__petal" />
-      <Reveal delay={0.1}>
-        <div className="confirmation__panel">
-          <div
-            className="confirmation__mark"
-            style={{
-              display: 'grid',
-              placeItems: 'center',
-              width: '5rem',
-              height: '5rem',
-              color: 'var(--deep-orchid)',
-              opacity: animate ? 1 : 0,
-              transform: animate ? 'scale(1)' : 'scale(0.8)',
-              transition: 'opacity 600ms cubic-bezier(0.22,1,0.36,1), transform 600ms cubic-bezier(0.22,1,0.36,1)',
-            }}
-          >
-            <Check size={48} strokeWidth={1.2} aria-hidden="true" />
-          </div>
 
-          <h1>
-            Order <em>received.</em>
-          </h1>
+      <motion.div
+        initial={{ opacity: 0.9, y: 14 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+        className="confirmation__panel"
+      >
+        <motion.div
+          initial={{ scale: 0.85, rotate: -10 }}
+          animate={{ scale: 1, rotate: 0 }}
+          transition={{ type: 'spring', stiffness: 260, damping: 20, delay: 0.1 }}
+          className="flex h-16 w-16 items-center justify-center rounded-full border border-[#59376B]/30 bg-[#E6D9F2] text-[#59376B]"
+        >
+          <Check size={32} strokeWidth={1.4} aria-hidden="true" />
+        </motion.div>
 
-          <p>
-            This is a simulated confirmation. No genuine order, payment, or customer record has been
-            created or transmitted. The order reference below is generated locally for demonstration
-            purposes only.
-          </p>
+        <h1>
+          Order <em>received.</em>
+        </h1>
 
-          <div className="confirmation__meta" aria-label="Order details">
-            <span>Order reference: {orderId}</span>
-            <span>Channel: Unofficial private demonstration</span>
-            <span>Payment: Simulated — no card data collected</span>
-          </div>
+        <p>
+          This is a simulated confirmation. No genuine order, payment, or customer record has been
+          created or transmitted. The order reference below is generated locally for demonstration
+          purposes only.
+        </p>
 
-          <div className="confirmation__actions">
-            <Link className="button button--primary" href="/shop">Continue shopping</Link>
-            <Link className="button button--outline" href="/">Return to the house</Link>
-          </div>
-
-          <p style={{ fontSize: 'var(--text-micro)', color: 'var(--text-secondary)', maxWidth: '50ch', lineHeight: 1.55 }}>
-            Daisy Organic is an independent concept study. Product imagery, claims, and availability remain
-            pending owner authorization. No products are offered for sale.
-          </p>
+        <div className="confirmation__meta" aria-label="Order details">
+          <span>Order reference: {orderId}</span>
+          <span>Channel: Unofficial private demonstration</span>
+          <span>Payment: Simulated — no card data collected</span>
         </div>
-      </Reveal>
+
+        <div className="confirmation__actions">
+          <Link className="button button--primary" href="/shop">Continue shopping</Link>
+          <Link className="button button--outline" href="/">Return to the house</Link>
+        </div>
+
+        <p className="text-[0.6875rem] leading-relaxed text-[#5E5661] max-w-[50ch]">
+          Daisy Organic is an independent concept study. Product imagery, claims, and availability remain
+          pending owner authorization. No products are offered for sale.
+        </p>
+      </motion.div>
     </div>
   );
 }
@@ -74,7 +74,7 @@ export default function ConfirmationPage() {
   return (
     <Suspense fallback={
       <div className="confirmation">
-        <div className="container" style={{ opacity: 0.4, padding: '4rem' }}>
+        <div className="container p-16 opacity-60">
           <p>Confirming your demonstration order…</p>
         </div>
       </div>

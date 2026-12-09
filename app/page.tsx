@@ -1,4 +1,3 @@
-import { Suspense } from 'react';
 import { HeroSection } from '@/components/sections/hero-section';
 import { ProductDiscoverySection } from '@/components/sections/product-discovery-section';
 import { CollectionIndexSection } from '@/components/sections/collection-index-section';
@@ -11,14 +10,12 @@ export const revalidate = 0;
 export default function HomePage() {
   return (
     <main id="main-content">
-      <Suspense fallback={<div className="container py-16">Loading the collection…</div>}>
-        <HeroSection />
-        <ProductDiscoverySection />
-        <EditorialSection />
-        <CollectionIndexSection />
-        <ProvenanceSection />
-        <WholesaleSection />
-      </Suspense>
+      <HeroSection />
+      <ProductDiscoverySection />
+      <EditorialSection />
+      <CollectionIndexSection />
+      <ProvenanceSection />
+      <WholesaleSection />
     </main>
   );
 }

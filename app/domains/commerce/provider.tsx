@@ -1,31 +1,39 @@
 'use client';
 
-import { createContext, useContext, useEffect, useReducer, useRef } from 'react';
-import { CartItem, CartState, CartContextValue, CartProviderProps } from './types';
-import { cartReducer, createInitialCart, loadCartFromStorage, saveCartToStorage, calculateSubtotal, getCartItemCount, canAddMoreToCart } from './reducer';
+import { createContext, useContext, useEffect, useReducer, useState } from 'react';
+import { CartState, CartContextValue, CartProviderProps } from './types';
+import {
+  cartReducer,
+  createInitialCart,
+  loadCartFromStorage,
+  saveCartToStorage,
+  calculateSubtotal,
+  getCartItemCount,
+  canAddMoreToCart,
+} from './reducer';
 import { getAllProducts } from '../products/adapter';
 
 const CartContext = createContext<CartContextValue | undefined>(undefined);
 
 export function CartProvider({ children, initialValue }: CartProviderProps) {
-  const isHydrated = useRef(false);
+  const [hydrated, setHydrated] = useState(false);
   const [state, dispatch] = useReducer(cartReducer, initialValue ?? createInitialCart());
 
+  // Hydrate from localStorage first, then enable persistence on subsequent updates
   useEffect(() => {
-    isHydrated.current = true;
     const storedCart = loadCartFromStorage();
-    if (storedCart) {
+    if (storedCart && Array.isArray(storedCart.items)) {
       dispatch({ type: 'set', payload: storedCart });
     }
+    setHydrated(true);
   }, []);
 
   const products = getAllProducts();
 
   useEffect(() => {
-    if (isHydrated.current) {
-      saveCartToStorage(state);
-    }
-  }, [state]);
+    if (!hydrated) return;
+    saveCartToStorage(state);
+  }, [state, hydrated]);
 
   const addToCart = (productId: string, quantity: number) => {
     dispatch({
@@ -60,7 +68,10 @@ export function CartProvider({ children, initialValue }: CartProviderProps) {
     return canAddMoreToCart(state.items, productId, additionalQty);
   };
 
-  const subtotalMinor = calculateSubtotal(state.items, products as Record<string, { price: { amountMinor: number } }>);
+  const subtotalMinor = calculateSubtotal(
+    state.items,
+    products as Record<string, { price: { amountMinor: number } }>,
+  );
 
   const contextValue: CartContextValue = {
     items: state.items,

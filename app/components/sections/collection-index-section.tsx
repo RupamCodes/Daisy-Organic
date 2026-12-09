@@ -1,7 +1,9 @@
+import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 import { Reveal } from '@/components/animation/reveal';
 import { CollectionDiscoverySection } from '@/components/sections/collection-discovery-section';
+import { BotanicalDivider } from '@/components/ui/botanical-ornament';
 import { getProductByID } from '@/domains/products/adapter';
 import { PRODUCT_STUDIES } from '@/domains/products/presentation';
 
@@ -11,8 +13,13 @@ export function CollectionIndexSection() {
       <div className="container">
         <Reveal trigger="view" className="index-section__head">
           <div>
-            <p className="eyebrow"><span className="eyebrow__index">04</span> The index</p>
-            <h2 className="title-1" id="index-title">The collection, <em>considered.</em></h2>
+            <p className="eyebrow">
+              <span className="eyebrow__index">04</span>
+              <span>The index</span>
+            </p>
+            <h2 className="title-1" id="index-title">
+              The collection, <em>considered.</em>
+            </h2>
           </div>
           <Link className="text-link" href="/shop">Open the full collection</Link>
         </Reveal>
@@ -29,15 +36,38 @@ export function CollectionIndexSection() {
                 key={study.id}
               >
                 <span className="index-row__num">{String(index + 1).padStart(2, '0')}</span>
+                <span className="index-row__thumb" aria-hidden="true">
+                  <Image
+                    src={study.image}
+                    alt=""
+                    width={64}
+                    height={80}
+                    className="h-full w-full object-cover"
+                  />
+                </span>
                 <span className="index-row__name">{study.name}</span>
                 <span className="index-row__concern">{study.concernLabel}</span>
                 <span className="index-row__pack">{study.pack} · {study.format}</span>
-                <span className="index-row__arrow" aria-hidden="true"><ArrowRight size={16} strokeWidth={1.2} /></span>
-                <span className="index-row__preview" aria-hidden="true">{study.id}</span>
+                <span className="index-row__arrow" aria-hidden="true">
+                  <ArrowRight size={16} strokeWidth={1.3} />
+                </span>
+                <span className="index-row__preview" aria-hidden="true">
+                  <Image
+                    src={study.image}
+                    alt=""
+                    fill
+                    sizes="160px"
+                    className="object-cover"
+                  />
+                </span>
               </Link>
             );
           })}
         </div>
+      </div>
+
+      <div className="container">
+        <BotanicalDivider className="my-8 text-[#59376B]" />
       </div>
 
       <CollectionDiscoverySection />

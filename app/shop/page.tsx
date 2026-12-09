@@ -1,13 +1,15 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import Image from 'next/image';
+import { useEffect, useState, type CSSProperties } from 'react';
 import { usePathname, useRouter } from 'next/navigation';
+import { Search } from 'lucide-react';
+import { motion, AnimatePresence } from 'framer-motion';
 import { Product } from '@/domains/products/types';
 import { getAllProducts, getProductsByCategory } from '@/domains/products/adapter';
+import { getProductStudy } from '@/domains/products/presentation';
 import { ProductCard } from '@/components/ui/product-card';
 import { Reveal } from '@/components/animation/reveal';
-import { Search } from 'lucide-react';
-import type { CSSProperties } from 'react';
 
 const FILTERS = [
   { label: 'All', value: 'all' },
@@ -15,12 +17,22 @@ const FILTERS = [
   { label: 'Hair Care', value: 'hair-care' },
 ] as const;
 
-const ACCENT_COLORS: Record<string, string> = {
-  P001: 'var(--accent-p001)',
-  P002: 'var(--accent-p002)',
-  P003: 'var(--accent-p003)',
-  P004: 'var(--accent-p004)',
-  P005: 'var(--accent-p005)',
+const COLLECTION_BANNERS: Record<string, { src: string; alt: string; caption: string }> = {
+  all: {
+    src: '/assets/textures/dew-petal.webp',
+    alt: 'Macro morning dew droplets resting on crisp white daisy petals and lilac silk',
+    caption: 'Complete Line · Five Botanical Studies',
+  },
+  'face-treatment': {
+    src: '/assets/collections/face-care-desktop.webp',
+    alt: 'Alabaster dish holding glossy skincare emulsion and delicate pink petals',
+    caption: 'Face Care · Four Daily Studies',
+  },
+  'hair-care': {
+    src: '/assets/collections/hair-care-desktop.webp',
+    alt: 'Basalt pebbles and frosted sage glass immersed in rippling mineral water',
+    caption: 'Hair Care · Strength & Water Study',
+  },
 };
 
 export default function ShopPage() {
@@ -77,27 +89,55 @@ export default function ShopPage() {
       : category === 'face-treatment' ? 'Face care'
         : 'Hair care';
 
+  const banner = COLLECTION_BANNERS[category] ?? COLLECTION_BANNERS.all;
+
   return (
     <>
-      <div className="page-hero" data-page-hero>
+      <div className="page-hero page-hero--illustrated" data-page-hero>
         <div className="container page-hero__grid">
-          <Reveal>
-            <p className="eyebrow"><span className="eyebrow__index">Shop</span> The collection</p>
+          <Reveal className="page-hero__copy">
+            <p className="eyebrow">
+              <span className="eyebrow__index">Shop</span>
+              <span>The collection</span>
+            </p>
             <h1 className="display-2">Five formulations,<br /><em>one practice.</em></h1>
+            <p className="mt-5 max-w-[44ch] text-sm leading-relaxed text-[#5E5661]">
+              Everyday essentials for face and hair. Each entry presents seller-listed specifications alongside
+              original concept photography — authentic brand packshots remain pending owner authorization.
+            </p>
+            <div className="page-hero__meta mt-5 flex flex-wrap gap-3 text-[0.6875rem] font-semibold uppercase tracking-[0.12em] text-[#5E5661]">
+              <span>5 studies</span>
+              <span>·</span>
+              <span>Demo pricing</span>
+              <span>·</span>
+              <span>No genuine orders</span>
+            </div>
           </Reveal>
-          <Reveal delay={0.1}>
-            <div className="page-hero__aside">
-              <p>
-                Everyday essentials for face and hair. Each entry is a seller-listed research record;
-                imagery is concept work — authorized packshots pending.
-              </p>
-              <div className="page-hero__meta">
-                <span>5 products</span>
-                <span>·</span>
-                <span>Demo pricing</span>
-                <span>·</span>
-                <span>No genuine orders</span>
-              </div>
+
+          <Reveal delay={0.08} className="page-hero__visual">
+            <div className="relative aspect-[16/10] w-full overflow-hidden border border-[rgba(36,33,38,0.16)] bg-[#F1EAE1]">
+              <AnimatePresence mode="wait">
+                <motion.div
+                  key={category}
+                  initial={{ opacity: 0.4, scale: 1.04 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  exit={{ opacity: 0.4 }}
+                  transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+                  className="relative h-full w-full"
+                >
+                  <Image
+                    src={banner.src}
+                    alt={banner.alt}
+                    fill
+                    preload
+                    sizes="(max-width: 1024px) 100vw, 44vw"
+                    className="object-cover"
+                  />
+                </motion.div>
+              </AnimatePresence>
+              <span className="absolute bottom-3 left-3 bg-[#FAF8F4]/90 px-3 py-1.5 text-[0.65rem] font-semibold uppercase tracking-[0.14em] text-[#242126] backdrop-blur-sm">
+                {banner.caption}
+              </span>
             </div>
           </Reveal>
         </div>
@@ -112,7 +152,7 @@ export default function ShopPage() {
                 key={filter.value}
                 type="button"
                 className="chip"
-                aria-pressed={hydrated ? category === filter.value : true}
+                aria-pressed={hydrated ? category === filter.value : filter.value === 'all'}
                 onClick={() => selectCategory(filter.value)}
               >
                 {filter.label}
@@ -161,18 +201,19 @@ export default function ShopPage() {
           </div>
         ) : (
           <div className="shop-grid">
-            {sorted.map((product, index) => (
-              <Reveal
-                key={product.id}
-                trigger="view"
-                delay={index * 0.05}
-                className={`shop-card ${sorted.length === 1 ? 'shop-card--single' : ''}`}
-              >
-                <div data-accent={product.id} style={{ '--row-accent': ACCENT_COLORS[product.id] } as CSSProperties}>
+            {sorted.map((product) => {
+              const study = getProductStudy(product.id);
+              return (
+                <div
+                  key={product.id}
+                  className={`shop-card ${sorted.length === 1 ? 'shop-card--single' : ''}`}
+                  data-accent={product.id}
+                  style={{ '--row-accent': study.accentHex } as CSSProperties}
+                >
                   <ProductCard product={product} />
                 </div>
-              </Reveal>
-            ))}
+              );
+            })}
           </div>
         )}
       </section>

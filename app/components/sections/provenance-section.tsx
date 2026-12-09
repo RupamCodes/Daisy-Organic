@@ -1,5 +1,12 @@
+'use client';
+
 import Image from 'next/image';
+import { useEffect, useRef } from 'react';
+import { gsap } from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { Reveal } from '@/components/animation/reveal';
+
+gsap.registerPlugin(ScrollTrigger);
 
 const PANELS = [
   {
@@ -23,20 +30,84 @@ const PANELS = [
 ] as const;
 
 export function ProvenanceSection() {
-  return (
-    <section className="section provenance" id="provenance" aria-labelledby="provenance-title">
-      <div className="container provenance__grid">
-        <Reveal trigger="view" className="provenance__copy">
-          <p className="eyebrow"><span className="eyebrow__index">05</span> Provenance</p>
-          <h2 className="display-2" id="provenance-title">The honesty layer.</h2>
-          <p className="lede">
-            This concept separates what the marketplace states from what the brand can prove. Ingredients, directions,
-            certification and consumer pricing remain pending owner confirmation. The gaps are designed, not hidden.
-          </p>
-          <blockquote className="provenance__quote">“Nothing here is dressed up as proof.”</blockquote>
-        </Reveal>
+  const sectionRef = useRef<HTMLElement>(null);
+  const floatMacroRef = useRef<HTMLDivElement>(null);
 
-        <div>
+  useEffect(() => {
+    const section = sectionRef.current;
+    const macro = floatMacroRef.current;
+    if (!section || !macro) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (window.innerWidth < 1024) return;
+
+    const ctx = gsap.context(() => {
+      gsap.fromTo(
+        macro,
+        { y: 24 },
+        {
+          y: -26,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: section,
+            start: 'top bottom',
+            end: 'bottom top',
+            scrub: 0.75,
+          },
+        },
+      );
+    }, sectionRef);
+
+    return () => ctx.revert();
+  }, []);
+
+  return (
+    <section ref={sectionRef} className="section provenance" id="provenance" aria-labelledby="provenance-title">
+      <div className="container provenance__grid">
+        {/* Left: Editorial story, quote & overlapping Beauty Ritual diptych */}
+        <div className="provenance__copy">
+          <Reveal trigger="view">
+            <p className="eyebrow">
+              <span className="eyebrow__index">05</span>
+              <span>Ritual &amp; provenance</span>
+            </p>
+            <h2 className="display-2" id="provenance-title">
+              The honesty <em>layer.</em>
+            </h2>
+            <p className="lede">
+              Imagined as quiet everyday beauty rituals — never dressed up with invented heritage, clinical proof,
+              or unverified brand photography.
+            </p>
+            <blockquote className="provenance__quote">“Nothing here is dressed up as proof.”</blockquote>
+          </Reveal>
+
+          {/* Beauty Ritual Diptych (A05 Lifestyle + A06 Cream Macro overlap) */}
+          <Reveal trigger="view" delay={0.08} className="provenance__diptych">
+            <figure className="diptych__primary">
+              <Image
+                src="/assets/lifestyle/ritual-desktop.webp"
+                alt="Sunlit morning skincare ritual with hand grazing cool water and floating white daisy petals in sculpted travertine basin"
+                fill
+                sizes="(max-width: 1024px) 100vw, 42vw"
+                className="object-cover"
+              />
+              <figcaption>Ritual Study A05 · Unbranded Morning Light</figcaption>
+            </figure>
+
+            <figure ref={floatMacroRef} className="diptych__inset">
+              <Image
+                src="/assets/textures/cream-swirl.webp"
+                alt="Close-up botanical cream swirl in stoneware ceramic bowl"
+                fill
+                sizes="(max-width: 1024px) 48vw, 20vw"
+                className="object-cover"
+              />
+              <figcaption>Texture Study</figcaption>
+            </figure>
+          </Reveal>
+        </div>
+
+        {/* Right: Honesty panels + Overhead Botanical Atelier flat-lay */}
+        <div className="provenance__right">
           <Reveal trigger="view" className="provenance__panels">
             {PANELS.map((panel, index) => (
               <article className="provenance-panel" key={panel.title}>
@@ -49,22 +120,25 @@ export function ProvenanceSection() {
               </article>
             ))}
           </Reveal>
-          <Reveal trigger="view" delay={0.1} className="provenance__campaign">
+
+          <Reveal trigger="view" delay={0.12} className="provenance__campaign">
             <Image
-              src="/assets/campaigns/storytelling-desktop.svg"
-              alt="Macro botanical concept artwork"
+              src="/assets/campaigns/storytelling-desktop.webp"
+              alt="Overhead botanical atelier flat-lay with daisies, frosted unbranded glass vessels, sage leaves, and lilac silk"
               fill
-              sizes="(max-width: 1024px) 100vw, 50vw"
-              className="hidden object-cover lg:block"
+              sizes="(max-width: 1024px) 100vw, 48vw"
+              className="hidden lg:block object-cover"
             />
             <Image
-              src="/assets/campaigns/storytelling-mobile.svg"
-              alt=""
+              src="/assets/campaigns/storytelling-mobile.webp"
+              alt="Overhead botanical atelier flat-lay with daisies and frosted glass"
               fill
               sizes="100vw"
-              className="object-cover lg:hidden"
+              className="lg:hidden object-cover"
             />
-            <span>A study in everyday care · 2026</span>
+            <span className="provenance__caption">
+              Atelier Study A07 · Unofficial concept direction · 2026
+            </span>
           </Reveal>
         </div>
       </div>
