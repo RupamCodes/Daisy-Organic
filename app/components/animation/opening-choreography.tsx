@@ -92,7 +92,7 @@ export function OpeningChoreography() {
       id="daisy-opening-veil"
       onClick={() => setActive(false)}
       aria-hidden="true"
-      className="fixed inset-0 z-[95] flex h-[100svh] w-screen flex-col items-center justify-center bg-[#FAF8F4] text-[#242126] pointer-events-auto cursor-pointer select-none"
+      className="pointer-events-none fixed inset-0 z-[95] flex h-[100svh] w-screen flex-col items-center justify-center bg-[#FAF8F4] text-[#242126] select-none"
       style={{ clipPath: 'inset(0% 0% 0% 0%)' }}
     >
       <div className="overflow-hidden px-6 py-2">

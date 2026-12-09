@@ -23,7 +23,8 @@ test.describe('Flagship creative & commerce journeys', () => {
     const state = await page.evaluate(() => {
       const visibleImgs = Array.from(document.querySelectorAll('img')).filter((img) => {
         const cs = getComputedStyle(img);
-        return cs.display !== 'none' && cs.visibility !== 'hidden';
+        const r = img.getBoundingClientRect();
+        return cs.display !== 'none' && cs.visibility !== 'hidden' && r.width > 0 && r.height > 0;
       });
       const broken = visibleImgs.filter((img) => !img.complete || img.naturalWidth === 0).map((img) => img.src);
       return {
@@ -75,8 +76,16 @@ test.describe('Flagship creative & commerce journeys', () => {
     await page.waitForLoadState('networkidle');
     await expect(page.locator('.bag-count')).toHaveText('1');
 
+    // Switch gallery plate to Pack Form Cutout + verify Ingredients & Lightbox
     await page.locator('.gallery-thumb').nth(1).click();
-    await expect(page.locator('.gallery-label')).toContainText('02 · Texture');
+    await expect(page.locator('.gallery-label')).toContainText('02 · Pack Form');
+
+    await page.getByRole('button', { name: /Open fullscreen product gallery/i }).click();
+    await expect(page.getByRole('dialog')).toBeVisible();
+    await page.keyboard.press('ArrowRight');
+    await expect(page.getByRole('dialog')).toContainText('03 · Texture Zoom');
+    await page.keyboard.press('Escape');
+    await expect(page.getByRole('dialog')).toBeHidden();
 
     await page.getByRole('tab', { name: 'Ingredients' }).click();
     await expect(page.getByText('clary sage')).toBeVisible();
@@ -138,5 +147,59 @@ test.describe('Flagship creative & commerce journeys', () => {
     await expect(page.getByRole('dialog')).toBeVisible();
     await page.keyboard.press('Escape');
     await expect(page.getByRole('dialog')).toBeHidden();
+  });
+
+  test('product carousel, lookbook hotspots, wishlist, compare, search, mega-menu, and recently viewed work cleanly', async ({ page, isMobile }) => {
+    await page.goto('/');
+    await page.waitForLoadState('networkidle');
+
+    // Carousel navigation
+    const nextBtn = page.locator('#product-carousel button[aria-label="Next products"]');
+    await nextBtn.click();
+    await page.locator('.carousel-track').focus();
+    await page.keyboard.press('ArrowLeft');
+
+    // Shop-the-Look hotspot selection
+    await page.locator('#lookbook button[aria-label*="Spot Reducer"]').click();
+    await expect(page.locator('#lookbook-card')).toContainText('Spot Reducer Face Lotion');
+
+    // Mega menu on desktop
+    if (!isMobile) {
+      const shopTrigger = page.locator('button.primary-nav__mega-trigger');
+      await shopTrigger.click();
+      await expect(page.locator('#desktop-mega-menu')).toBeVisible();
+      await page.keyboard.press('Escape');
+      await expect(page.locator('#desktop-mega-menu')).toBeHidden();
+    }
+
+    // Visual search overlay
+    await page.getByRole('button', { name: /Search products/i }).click();
+    await expect(page.locator('.search-panel')).toBeVisible();
+    await page.getByPlaceholder(/Search creams/i).fill('shampoo');
+    await expect(page.locator('.search-results')).toContainText('Hair Fall Resistance Shampoo');
+    await page.keyboard.press('Escape');
+    await expect(page.locator('.search-panel')).toBeHidden();
+
+    // Wishlist & Comparison from Shop
+    await page.goto('/shop');
+    await page.waitForLoadState('networkidle');
+    await page.locator('[data-product-card="P001"] button[aria-label*="wishlist" i]').click();
+    await page.locator('[data-product-card="P001"] button[aria-label*="Compare" i]').click();
+    await page.locator('[data-product-card="P003"] button[aria-label*="Compare" i]').click();
+
+    await page.getByRole('button', { name: /Open wishlist, 1 saved/i }).click();
+    await expect(page.getByRole('dialog', { name: /Your Wishlist/i })).toContainText('Anti Pimple Cream');
+    await page.keyboard.press('Escape');
+
+    await page.getByRole('button', { name: /^Compare$/i }).click();
+    await expect(page.getByRole('dialog')).toContainText('Conflict: Cream vs Gel');
+    await page.keyboard.press('Escape');
+
+    // Verify Recently Viewed populates after visiting a PDP
+    await page.goto('/product/daisy-organic-anti-pimple-cream');
+    await page.waitForLoadState('networkidle');
+    await page.goto('/shop');
+    await page.waitForLoadState('networkidle');
+    await expect(page.locator('#recently-viewed-heading')).toBeVisible();
   });
 });

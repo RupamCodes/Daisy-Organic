@@ -7,6 +7,8 @@ import { useEffect, useRef, type CSSProperties } from 'react';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { Reveal } from '@/components/animation/reveal';
+import { getProductByID } from '@/domains/products/adapter';
+import { getProductMedia } from '@/domains/products/media';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -14,25 +16,26 @@ const COLLECTIONS = [
   {
     id: 'face-care',
     index: 'Collection 01',
-    count: '4 formulations · 50 g',
+    count: '4 products · 50 g',
     title: 'Face Care',
     description:
-      'Targeted everyday creams and lotions for blemish clarity, pigmentation tone, and spot care — rendered in porcelain, rose, and lilac warmth.',
+      'Targeted everyday face creams and spot-reducing lotions for blemish clarity and pigmentation tone — anchored across porcelain, magenta, rose, cyan, and deep orchid.',
     accent: '#A83978',
     surfaceTint: '#F7F1F5',
-    navLabel: 'Explore Face Care',
+    navLabel: 'Discover Face Care',
     navHref: '/shop?category=face-treatment',
     desktopImage: '/assets/collections/face-care-desktop.webp',
     mobileImage: '/assets/collections/face-care-mobile.webp',
     alt: 'Sculpted alabaster dish holding luminous pearl skincare cream swirl with blush petals on honed travertine',
+    productIds: ['P001', 'P002', 'P003', 'P004'] as const,
   },
   {
     id: 'hair-care',
     index: 'Collection 02',
-    count: '1 formulation · 200 ml',
+    count: '1 product · 200 ml',
     title: 'Hair Care',
     description:
-      'Strength-focused botanical care framed in sunlit sage glass, mineral water ripples, and basalt poise.',
+      'Strength-focused herbal hair formulation paired with sage glass and sunlit mineral water (listed Shampoo with conflicting Form: Oil note).',
     accent: '#5E7054',
     surfaceTint: '#EDF2EB',
     navLabel: 'Explore Hair Care',
@@ -40,6 +43,7 @@ const COLLECTIONS = [
     desktopImage: '/assets/collections/hair-care-desktop.webp',
     mobileImage: '/assets/collections/hair-care-mobile.webp',
     alt: 'Smooth river basalt stones and frosted sage glass immersed in rippling sunlit mineral water with eucalyptus and sage stems',
+    productIds: ['P005'] as const,
   },
 ] as const;
 
@@ -79,12 +83,14 @@ export function CollectionDiscoverySection() {
       <div className="container">
         <Reveal trigger="view" className="collection-discovery__head">
           <div>
-            <p className="eyebrow">By category</p>
+            <p className="eyebrow">By Category</p>
             <h2 className="title-2" id="collection-title">
               Collection <em>discovery</em>
             </h2>
           </div>
-          <p>Distinct visual territories for Face Care and Hair Care — each linking directly into the catalogue.</p>
+          <p>
+            Editorial visual territories paired directly with their constituent Face Care and Hair Care products.
+          </p>
         </Reveal>
 
         <div ref={gridRef} className="collection-discovery__grid">
@@ -118,6 +124,37 @@ export function CollectionDiscoverySection() {
                     <span>·</span>
                     <span>{collection.count}</span>
                   </span>
+
+                  {/* Anchored Product Thumbnails Strip inside Collection Canvas */}
+                  <div
+                    className="absolute bottom-3 left-3 right-3 z-[3] flex items-center gap-2 border border-[rgba(250,248,244,0.28)] bg-[#FAF8F4]/90 p-2 backdrop-blur-md"
+                    aria-hidden="true"
+                  >
+                    <div className="flex items-center gap-1.5">
+                      {collection.productIds.map((id) => {
+                        const m = getProductMedia(id);
+                        return (
+                          <span
+                            key={id}
+                            className="relative h-10 w-8 overflow-hidden border border-[rgba(36,33,38,0.16)] bg-[#F1EAE1]"
+                          >
+                            <Image src={m.cutout} alt="" fill sizes="40px" className="object-contain p-0.5" />
+                          </span>
+                        );
+                      })}
+                    </div>
+                    <div className="min-w-0 flex-1 pl-1">
+                      <span className="block truncate font-ui text-[0.6rem] font-bold uppercase tracking-[0.11em] text-[#242126]">
+                        {collection.productIds
+                          .map((id) => getProductByID(id)?.displayName.replace('Daisy Organic ', ''))
+                          .filter(Boolean)
+                          .join(' · ')}
+                      </span>
+                      <span className="block font-ui text-[0.55rem] uppercase tracking-[0.1em] text-[#5E5661]">
+                        Unbranded form references · Packshots pending
+                      </span>
+                    </div>
+                  </div>
                 </div>
 
                 <div className="collection-card__content">
@@ -129,7 +166,6 @@ export function CollectionDiscoverySection() {
                     </span>
                   </div>
                   <p>{collection.description}</p>
-                  <span className="collection-card__note">Concept atmosphere · authorized product imagery pending</span>
                 </div>
               </Link>
             </article>

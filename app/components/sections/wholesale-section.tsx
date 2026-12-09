@@ -35,14 +35,14 @@ export function WholesaleSection() {
       <div className="container wholesale__grid">
         <Reveal trigger="view" className="wholesale__lead">
           <p className="eyebrow">
-            <span className="eyebrow__index">06</span>
+            <span className="eyebrow__index">08</span>
             <span>Wholesale invitation</span>
           </p>
           <h2 className="display-2" id="wholesale-title">
             A quieter kind <em>of shelf.</em>
           </h2>
           <p className="wholesale__tag-note">
-            Sculptural dark architectural study A08 · No factory or distribution capability claimed
+            Architectural studio atmosphere · Authentic packshots &amp; trade terms pending owner confirmation
           </p>
         </Reveal>
 
@@ -52,7 +52,7 @@ export function WholesaleSection() {
             wholesale conversation begins with confirmed product specifications — never inflated claims.
           </p>
           <ul className="wholesale__list">
-            <li><span>Current studied line</span><span>5 botanical studies</span></li>
+            <li><span>Current product range</span><span>5 formulations (Face &amp; Hair)</span></li>
             <li><span>Minimum order</span><span>Marketplace-listed (100 pcs), unconfirmed</span></li>
             <li><span>Consumer pricing</span><span>Pending owner confirmation</span></li>
           </ul>
@@ -67,7 +67,7 @@ export function WholesaleSection() {
               <DialogContent
                 title="Wholesale conversation"
                 description="A demonstration concept dialog — not a live enquiry channel."
-                footer={<Button variant="outline" onClick={() => setOpen(false)}>Return to the study</Button>}
+                footer={<Button variant="outline" onClick={() => setOpen(false)}>Return to Storefront</Button>}
               >
                 <div className="space-y-4 text-sm leading-relaxed text-[#5E5661]">
                   <p>

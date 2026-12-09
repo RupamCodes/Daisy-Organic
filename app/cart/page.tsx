@@ -6,7 +6,9 @@ import { Trash2, ArrowLeft } from 'lucide-react';
 import type { CSSProperties } from 'react';
 import { useCart } from '@/domains/commerce/provider';
 import { getAllProducts } from '@/domains/products/adapter';
+import { getProductMedia } from '@/domains/products/media';
 import { getProductStudy } from '@/domains/products/presentation';
+import { RecentlyViewedSection } from '@/components/sections/recently-viewed-section';
 import { BotanicalStem } from '@/components/ui/botanical-ornament';
 import { Reveal } from '@/components/animation/reveal';
 import { QuantityControl } from '@/components/ui/quantity-control';
@@ -62,6 +64,7 @@ export default function CartPage() {
                 const product = products[item.productId as keyof typeof products];
                 if (!product) return null;
                 const study = getProductStudy(product.id);
+                const media = getProductMedia(product.id);
                 return (
                   <div
                     key={item.productId}
@@ -70,12 +73,15 @@ export default function CartPage() {
                   >
                     <Link href={`/product/${product.slug}`} className="cart-line__thumb relative overflow-hidden">
                       <Image
-                        src={study.image}
-                        alt={study.alt}
+                        src={media.thumb}
+                        alt={media.alt}
                         fill
                         sizes="96px"
                         className="object-cover"
                       />
+                      <span className="absolute bottom-1 right-1 h-7 w-5 bg-[#FAF8F4]/92 p-[1px]">
+                        <Image src={media.cutout} alt="" fill sizes="24px" className="object-contain" />
+                      </span>
                     </Link>
                     <div className="cart-line__body">
                       <span className="cart-line__name">
@@ -84,7 +90,7 @@ export default function CartPage() {
                         </Link>
                       </span>
                       <span className="cart-line__meta">{product.packSize.value} {product.packSize.unit} · {product.format.listed}</span>
-                      <span className="cart-line__status">Synthetic demo price · concept study image</span>
+                      <span className="cart-line__status">Synthetic demo price · Packshot pending authorization</span>
                     </div>
                     <div className="cart-line__controls">
                       <span className="cart-line__price">{formatPriceMinor(product.price.amountMinor * item.quantity)}</span>
@@ -142,6 +148,9 @@ export default function CartPage() {
             </aside>
           </Reveal>
         </div>
+      </div>
+      <div className="mt-12">
+        <RecentlyViewedSection />
       </div>
     </div>
   );

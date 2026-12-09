@@ -7,6 +7,7 @@ import { useRouter } from 'next/navigation';
 import { AlertTriangle, Check } from 'lucide-react';
 import { useCart } from '@/domains/commerce/provider';
 import { getAllProducts } from '@/domains/products/adapter';
+import { getProductMedia } from '@/domains/products/media';
 import { getProductStudy } from '@/domains/products/presentation';
 import { Reveal } from '@/components/animation/reveal';
 import { formatPriceMinor } from '@/lib/utils';
@@ -146,16 +147,20 @@ export default function CheckoutPage() {
                   const product = products[item.productId as keyof typeof products];
                   if (!product) return null;
                   const study = getProductStudy(product.id);
+                  const media = getProductMedia(product.id);
                   return (
                     <div key={item.productId} className="checkout-summary__line" style={{ '--item-accent': study.accentHex, '--item-soft': study.softHex } as CSSProperties}>
                       <div className="checkout-summary__thumb relative overflow-hidden">
                         <Image
-                          src={study.image}
-                          alt={study.alt}
+                          src={media.thumb}
+                          alt={media.alt}
                           fill
                           sizes="48px"
                           className="object-cover"
                         />
+                        <span className="absolute bottom-0.5 right-0.5 h-5 w-4 bg-[#FAF8F4]/92 p-[1px]">
+                          <Image src={media.cutout} alt="" fill sizes="18px" className="object-contain" />
+                        </span>
                       </div>
                       <div>
                         <span className="checkout-summary__name">{product.displayName}</span>

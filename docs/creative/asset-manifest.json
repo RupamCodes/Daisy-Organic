@@ -1,10 +1,10 @@
 {
-  "version": "2.0.0",
+  "version": "3.0.0",
   "generated": "2026-12-09",
-  "project": "Daisy Organic Creative Flagship Transformation",
-  "phase": "Creative Flagship Upgrade",
-  "status": "original-concept-photography-and-graphics",
-  "notes": "All photographic campaign, collection, ritual, texture, and product-environment assets are original AI-generated luxury beauty concept photographs converted to optimized local WebP assets (zero third-party scraped photos, zero fake Daisy Organic packaging). P004 and cream-swirl macro crops were derived from generated lilac-silk dew and botanical cream studies after image-generation quota limit was reached.",
+  "project": "Daisy Organic Product-First Transformation V2",
+  "phase": "Product-First & Advanced UI Refinement",
+  "status": "unbranded-form-and-texture-media-architecture",
+  "notes": "TradeIndia supplier imagery (tiimg.tistatic.com) remains unreachable (ERR_SSL_PROTOCOL_ERROR) and unlicensed. Each product directory (/assets/products/p001..p005/) stores standardized primary.webp, thumb.webp, cutout.webp (unbranded architectural silhouette with zero fake Daisy logo/labels), detail.webp (macro texture zoom), and campaign.webp. Official studio packshots require owner authorization.",
   "assets": [
     {
       "id": "A01",
@@ -187,65 +187,69 @@
       "intendedPlacement": "Wholesale Section (mobile)"
     },
     {
-      "id": "A09-P001",
-      "name": "P001 Petal Magenta Concept Environment",
-      "path": "/assets/products/p001.webp",
-      "dimensions": "864x1152",
+      "id": "A08-lookbook",
+      "name": "Five-Product Studio Lineup Horizon",
+      "path": "/assets/campaigns/lookbook-range.webp",
+      "dimensions": "1600x900",
       "format": "WebP",
-      "fileSizeKB": 97.0,
-      "source": "generated-original",
+      "fileSizeKB": 20.4,
+      "source": "composited-unbranded-form-studies",
+      "license": "concept-only-original",
+      "rightsStatus": "requires-owner-provided-image",
+      "intendedPlacement": "Shop-the-Look Hotspot Panorama & Mega-Menu / Shop Banner"
+    },
+    {
+      "id": "P001-suite",
+      "name": "P001 Anti Pimple Cream Media Set",
+      "path": "/assets/products/p001/{primary,thumb,cutout,detail,campaign}.webp",
+      "dimensions": "960x1200 / 360x450 / 720x900 / 1344x840",
+      "format": "WebP",
       "productId": "P001",
       "accentColor": "#A83978",
-      "rightsStatus": "authorized-photography-pending"
+      "rightsStatus": "requires-owner-provided-image"
     },
     {
-      "id": "A09-P002",
-      "name": "P002 Rose Radiance Concept Environment",
-      "path": "/assets/products/p002.webp",
-      "dimensions": "864x1152",
+      "id": "P002-suite",
+      "name": "P002 De Pigmentation Cream Media Set",
+      "path": "/assets/products/p002/{primary,thumb,cutout,detail,campaign}.webp",
+      "dimensions": "960x1200 / 360x450 / 720x900 / 1344x840",
       "format": "WebP",
-      "fileSizeKB": 45.8,
-      "source": "generated-original",
       "productId": "P002",
       "accentColor": "#A6506C",
-      "rightsStatus": "authorized-photography-pending"
+      "rightsStatus": "requires-owner-provided-image"
     },
     {
-      "id": "A09-P003",
-      "name": "P003 Mineral Cyan Clarity Concept Environment",
-      "path": "/assets/products/p003.webp",
-      "dimensions": "864x1152",
+      "id": "P003-suite",
+      "name": "P003 Anti Acne Cream / Gel Media Set",
+      "path": "/assets/products/p003/{primary,thumb,cutout,detail,campaign}.webp",
+      "dimensions": "960x1200 / 360x450 / 720x900 / 1344x840",
       "format": "WebP",
-      "fileSizeKB": 164.4,
-      "source": "generated-original",
       "productId": "P003",
       "accentColor": "#2E7784",
-      "rightsStatus": "authorized-photography-pending"
+      "rightsStatus": "requires-owner-provided-image",
+      "notes": "Cream vs Gel packaging conflict preserved transparently"
     },
     {
-      "id": "A09-P004",
-      "name": "P004 Deep Orchid Dew Concept Environment",
-      "path": "/assets/products/p004.webp",
-      "dimensions": "864x1152",
+      "id": "P004-suite",
+      "name": "P004 Spot Reducer Face Lotion Media Set",
+      "path": "/assets/products/p004/{primary,thumb,cutout,detail,campaign}.webp",
+      "dimensions": "960x1200 / 360x450 / 720x900 / 1344x840",
       "format": "WebP",
-      "fileSizeKB": 80.3,
-      "source": "generated-original-crop-tonal",
       "productId": "P004",
       "accentColor": "#59376B",
-      "rightsStatus": "authorized-photography-pending",
-      "notes": "Art-directed portrait crop & deep orchid tonal study from daisy_dew_lilac_silk_macro due to image-generation quota limit"
+      "rightsStatus": "requires-owner-provided-image",
+      "notes": "Upgraded from flower-only frame to skincare emulsion bowl under Deep Orchid light"
     },
     {
-      "id": "A09-P005",
-      "name": "P005 Botanical Sage Water Concept Environment",
-      "path": "/assets/products/p005.webp",
-      "dimensions": "864x1152",
+      "id": "P005-suite",
+      "name": "P005 Hair Fall Resistance Shampoo Media Set",
+      "path": "/assets/products/p005/{primary,thumb,cutout,detail,campaign}.webp",
+      "dimensions": "960x1200 / 360x450 / 720x900 / 1344x840",
       "format": "WebP",
-      "fileSizeKB": 156.4,
-      "source": "generated-original",
       "productId": "P005",
       "accentColor": "#5E7054",
-      "rightsStatus": "authorized-photography-pending"
+      "rightsStatus": "requires-owner-provided-image",
+      "notes": "Upgraded from basalt soap composition to frosted apothecary vessels; Shampoo vs Oil conflict preserved"
     }
   ]
 }

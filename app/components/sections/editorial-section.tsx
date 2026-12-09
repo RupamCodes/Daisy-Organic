@@ -106,7 +106,7 @@ export function EditorialSection() {
       <div className="container editorial__grid">
         <div ref={copyRef} className="editorial__copy">
           <p className="eyebrow">
-            <span className="eyebrow__index">03</span>
+            <span className="eyebrow__index">05</span>
             <span>Deep orchid editorial</span>
           </p>
 
@@ -155,8 +155,8 @@ export function EditorialSection() {
               />
             </div>
             <figcaption>
-              <span>Macro Study 02 · Petal Dew</span>
-              <span>Concept Atmosphere Only</span>
+              <span>Petal Dew &amp; Orchid Silk</span>
+              <span>Editorial Atmosphere</span>
             </figcaption>
           </figure>
         </div>

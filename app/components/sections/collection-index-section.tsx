@@ -5,6 +5,7 @@ import { Reveal } from '@/components/animation/reveal';
 import { CollectionDiscoverySection } from '@/components/sections/collection-discovery-section';
 import { BotanicalDivider } from '@/components/ui/botanical-ornament';
 import { getProductByID } from '@/domains/products/adapter';
+import { getProductMedia } from '@/domains/products/media';
 import { PRODUCT_STUDIES } from '@/domains/products/presentation';
 
 export function CollectionIndexSection() {
@@ -14,19 +15,20 @@ export function CollectionIndexSection() {
         <Reveal trigger="view" className="index-section__head">
           <div>
             <p className="eyebrow">
-              <span className="eyebrow__index">04</span>
-              <span>The index</span>
+              <span className="eyebrow__index">06</span>
+              <span>Range Index</span>
             </p>
             <h2 className="title-1" id="index-title">
-              The collection, <em>considered.</em>
+              The collection, <em>at a glance.</em>
             </h2>
           </div>
-          <Link className="text-link" href="/shop">Open the full collection</Link>
+          <Link className="text-link" href="/shop">Open Full Shop</Link>
         </Reveal>
 
         <div className="index-list">
           {PRODUCT_STUDIES.map((study, index) => {
             const product = getProductByID(study.id);
+            const media = getProductMedia(study.id);
             if (!product) return null;
             return (
               <Link
@@ -36,9 +38,9 @@ export function CollectionIndexSection() {
                 key={study.id}
               >
                 <span className="index-row__num">{String(index + 1).padStart(2, '0')}</span>
-                <span className="index-row__thumb" aria-hidden="true">
+                <span className="index-row__thumb relative overflow-hidden" aria-hidden="true">
                   <Image
-                    src={study.image}
+                    src={media.thumb}
                     alt=""
                     width={64}
                     height={80}
@@ -53,10 +55,10 @@ export function CollectionIndexSection() {
                 </span>
                 <span className="index-row__preview" aria-hidden="true">
                   <Image
-                    src={study.image}
+                    src={media.primary}
                     alt=""
                     fill
-                    sizes="160px"
+                    sizes="140px"
                     className="object-cover"
                   />
                 </span>

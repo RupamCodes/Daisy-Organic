@@ -7,6 +7,7 @@ import { X, ShoppingBag, Trash2, ArrowRight } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useCart } from '@/domains/commerce/provider';
 import { getAllProducts } from '@/domains/products/adapter';
+import { getProductMedia } from '@/domains/products/media';
 import { getProductStudy } from '@/domains/products/presentation';
 import { QuantityControl } from '@/components/ui/quantity-control';
 import { BotanicalStem } from '@/components/ui/botanical-ornament';
@@ -98,6 +99,7 @@ export function CartDrawer({ open, onOpenChange, showAddToast }: {
                 const product = products[item.productId as keyof typeof products];
                 if (!product) return null;
                 const study = getProductStudy(product.id);
+                const media = getProductMedia(product.id);
                 return (
                   <motion.div
                     key={item.productId}
@@ -115,12 +117,15 @@ export function CartDrawer({ open, onOpenChange, showAddToast }: {
                       onClick={() => onOpenChange(false)}
                     >
                       <Image
-                        src={study.image}
-                        alt={study.alt}
+                        src={media.thumb}
+                        alt={media.alt}
                         fill
                         sizes="72px"
                         className="object-cover"
                       />
+                      <span className="absolute bottom-0.5 right-0.5 h-6 w-4 bg-[#FAF8F4]/92 p-[1px]">
+                        <Image src={media.cutout} alt="" fill sizes="20px" className="object-contain" />
+                      </span>
                     </Link>
                     <div className="line-item__body">
                       <span className="line-item__name">
