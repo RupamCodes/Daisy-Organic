@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { ShoppingBag, Check, Heart } from 'lucide-react';
 import { useState, type CSSProperties } from 'react';
+import { motion } from 'framer-motion';
 import type { Product } from '@/domains/products/types';
 import { useCart } from '@/domains/commerce/provider';
 import { useWishlist } from '@/domains/commerce/wishlist-provider';
@@ -59,9 +60,12 @@ export function ProductCard({ product, showQuickView = true, eagerLoading = fals
           <span className="product-card__scrim" aria-hidden="true" />
         </Link>
 
-        {/* Subtle Wishlist Heart Control */}
-        <button
+        {/* Subtle Wishlist Heart Control with spring micro-feedback */}
+        <motion.button
           type="button"
+          whileTap={{ scale: 0.88 }}
+          animate={saved ? { scale: [1, 1.2, 1] } : { scale: 1 }}
+          transition={{ duration: 0.26, ease: [0.22, 1, 0.36, 1] }}
           onClick={() => {
             const nowSaved = toggleWishlist(product.id);
             showAddToast(
@@ -72,7 +76,7 @@ export function ProductCard({ product, showQuickView = true, eagerLoading = fals
           }}
           aria-label={saved ? `Remove ${product.displayName} from wishlist` : `Save ${product.displayName} to wishlist`}
           aria-pressed={saved}
-          className="absolute right-3.5 top-3.5 z-[4] inline-flex h-8 w-8 items-center justify-center rounded-full bg-[#FAF8F4]/92 text-[#242126] shadow-sm backdrop-blur-sm transition-transform hover:scale-110 active:scale-95"
+          className="absolute right-3.5 top-3.5 z-[4] inline-flex h-8 w-8 items-center justify-center rounded-full bg-[#FAF8F4]/92 text-[#242126] shadow-sm backdrop-blur-sm transition-transform hover:scale-110"
         >
           <Heart
             size={14}
@@ -81,7 +85,7 @@ export function ProductCard({ product, showQuickView = true, eagerLoading = fals
             className={saved ? 'text-[#A83978]' : ''}
             aria-hidden="true"
           />
-        </button>
+        </motion.button>
 
         {showQuickView && (
           <ProductQuickView

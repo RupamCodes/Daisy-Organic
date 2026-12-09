@@ -414,9 +414,17 @@ export function Header() {
             aria-label={`View shopping bag, ${itemCount} items`}
           >
             <ShoppingBag aria-hidden="true" />
-            <span className="bag-count" aria-live="polite">
-              {itemCount}
-            </span>
+              {/* Bag count with spring pop feedback */}
+              <motion.span
+                key={itemCount}
+                initial={{ scale: 0.8 }}
+                animate={{ scale: 1 }}
+                transition={{ type: 'spring', stiffness: 480, damping: 24 }}
+                className="bag-count"
+                aria-live="polite"
+              >
+                {itemCount}
+              </motion.span>
           </button>
 
           {/* Mobile Menu Dialog */}
@@ -631,35 +639,46 @@ export function Header() {
                 </div>
               </div>
 
-              {/* Column 3: Visual Preview */}
+              {/* Column 3: Visual Preview with crisp crossfade */}
               <div className="flex flex-col justify-between rounded-2xl bg-[#F3ECE2]/60 p-4">
-                <div className="relative aspect-[16/10] w-full overflow-hidden rounded-xl bg-[#FAF8F4]">
-                  <Image
-                    src={activePreviewData.image}
-                    alt={activePreviewData.title}
-                    fill
-                    sizes="360px"
-                    className="object-cover"
-                  />
-                </div>
-                <div className="pt-3.5">
-                  <span className="block font-ui text-[0.625rem] font-semibold uppercase tracking-[0.14em] text-[#59376B]">
-                    {activePreviewData.eyebrow}
-                  </span>
-                  <strong className="mt-1 block font-display text-xl font-normal text-[#242126]">
-                    {activePreviewData.title}
-                  </strong>
-                  <p className="mt-1 line-clamp-2 font-ui text-xs text-[#5E5661]">
-                    {activePreviewData.subtitle}
-                  </p>
-                  <Link
-                    href={activePreviewData.href}
-                    className="text-link mt-2.5 !text-xs !min-h-0"
-                    onClick={() => setMegaOpen(false)}
+                <AnimatePresence mode="wait">
+                  <motion.div
+                    key={activePreviewData.title}
+                    initial={{ opacity: 0.45, scale: 0.985 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    exit={{ opacity: 0.45 }}
+                    transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
+                    className="flex flex-1 flex-col justify-between"
                   >
-                    {activePreviewData.cta} <ArrowRight size={13} aria-hidden="true" />
-                  </Link>
-                </div>
+                    <div className="relative aspect-[16/10] w-full overflow-hidden rounded-xl bg-[#FAF8F4]">
+                      <Image
+                        src={activePreviewData.image}
+                        alt={activePreviewData.title}
+                        fill
+                        sizes="360px"
+                        className="object-cover"
+                      />
+                    </div>
+                    <div className="pt-3.5">
+                      <span className="block font-ui text-[0.625rem] font-semibold uppercase tracking-[0.14em] text-[#59376B]">
+                        {activePreviewData.eyebrow}
+                      </span>
+                      <strong className="mt-1 block font-display text-xl font-normal text-[#242126]">
+                        {activePreviewData.title}
+                      </strong>
+                      <p className="mt-1 line-clamp-2 font-ui text-xs text-[#5E5661]">
+                        {activePreviewData.subtitle}
+                      </p>
+                      <Link
+                        href={activePreviewData.href}
+                        className="text-link mt-2.5 !text-xs !min-h-0"
+                        onClick={() => setMegaOpen(false)}
+                      >
+                        {activePreviewData.cta} <ArrowRight size={13} aria-hidden="true" />
+                      </Link>
+                    </div>
+                  </motion.div>
+                </AnimatePresence>
               </div>
             </div>
           </motion.div>

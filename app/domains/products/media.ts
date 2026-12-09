@@ -27,6 +27,7 @@ export interface ProductMediaAsset {
   primary: string;
   thumb: string;
   cutout: string;
+  cutoutTransparent: string;
   detail: string;
   campaign: string;
   authenticOrigin: string | null;
@@ -258,6 +259,7 @@ export const PRODUCT_MEDIA: Record<ProductMediaAsset['id'], ProductMediaAsset> =
     primary: '/assets/products/p001/studio-v5.webp',
     thumb: '/assets/products/p001/thumb-v5.webp',
     cutout: '/assets/products/p001/pack-v5.webp',
+    cutoutTransparent: '/assets/products/p001/cutout-v6.webp',
     detail: '/assets/products/p001/pack-v5.webp',
     campaign: '/assets/products/p001/campaign-v5.webp',
     authenticOrigin: '/assets/products/p001/authentic-supplier.webp',
@@ -294,6 +296,7 @@ export const PRODUCT_MEDIA: Record<ProductMediaAsset['id'], ProductMediaAsset> =
     primary: '/assets/products/p002/studio-v5.webp',
     thumb: '/assets/products/p002/thumb-v5.webp',
     cutout: '/assets/products/p002/pack-v5.webp',
+    cutoutTransparent: '/assets/products/p002/cutout-v6.webp',
     detail: '/assets/products/p002/pack-v5.webp',
     campaign: '/assets/products/p002/campaign-v5.webp',
     authenticOrigin: '/assets/products/p002/authentic-supplier.webp',
@@ -330,6 +333,7 @@ export const PRODUCT_MEDIA: Record<ProductMediaAsset['id'], ProductMediaAsset> =
     primary: '/assets/products/p003/studio-v5.webp',
     thumb: '/assets/products/p003/thumb-v5.webp',
     cutout: '/assets/products/p003/detail-v5.webp',
+    cutoutTransparent: '/assets/products/p003/cutout-v6.webp',
     detail: '/assets/products/p003/detail-v5.webp',
     campaign: '/assets/products/p003/campaign-v5.webp',
     authenticOrigin: null,
@@ -366,6 +370,7 @@ export const PRODUCT_MEDIA: Record<ProductMediaAsset['id'], ProductMediaAsset> =
     primary: '/assets/products/p004/studio-v5.webp',
     thumb: '/assets/products/p004/thumb-v5.webp',
     cutout: '/assets/products/p004/studio-v5.webp',
+    cutoutTransparent: '/assets/products/p004/cutout-v6.webp',
     detail: '/assets/products/p004/campaign-v5.webp',
     campaign: '/assets/products/p004/campaign-v5.webp',
     authenticOrigin: null,
@@ -402,6 +407,7 @@ export const PRODUCT_MEDIA: Record<ProductMediaAsset['id'], ProductMediaAsset> =
     primary: '/assets/products/p005/studio-v5.webp',
     thumb: '/assets/products/p005/thumb-v5.webp',
     cutout: '/assets/products/p005/studio-v5.webp',
+    cutoutTransparent: '/assets/products/p005/cutout-v6.webp',
     detail: '/assets/products/p005/campaign-v5.webp',
     campaign: '/assets/products/p005/campaign-v5.webp',
     authenticOrigin: null,

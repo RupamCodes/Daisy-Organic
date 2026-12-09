@@ -284,6 +284,66 @@
 
 /* Eyebrow typography now lives in styles/components.css (D02 port). */
 
+.daisy-boot-curtain {
+  display: none;
+}
+
+html.is-bloom-opening .daisy-boot-curtain {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: fixed;
+  inset: 0;
+  z-index: 94;
+  pointer-events: none;
+  background: radial-gradient(circle at 52% 46%, #FAF8F4 0%, #F4ECF9 56%, #FCECF2 100%);
+}
+
+.daisy-boot-curtain__center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding-top: 4.5rem;
+}
+
+.daisy-boot-curtain__word {
+  font-family: var(--font-display);
+  font-size: clamp(3.25rem, 8.4vw, 5.75rem);
+  font-weight: 300;
+  line-height: 0.88;
+  letter-spacing: 0.06em;
+  color: #59376B;
+  opacity: 0.25;
+}
+
+.daisy-boot-curtain__sub {
+  margin-top: 0.55rem;
+  font-family: var(--font-ui);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.34em;
+  text-transform: uppercase;
+  color: rgba(89, 55, 107, 0.45);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.is-bloom-opening .daisy-boot-curtain {
+    display: none;
+  }
+}
+
+/* Single-owner GSAP line mask for V6 hero & scroll headings (zero CSS transition conflict) */
+.bloom-line-mask {
+  display: block;
+  overflow: hidden;
+  padding-block: 0.14em;
+  margin-block: -0.14em;
+}
+.bloom-line-mask > span {
+  display: block;
+}
+
 /* Safe progressive-enhancement reveal.
    Essential content is fully visible by default (opacity: 1) so a JS failure,
    missing hydration, or reduced-motion still leaves the page readable. The

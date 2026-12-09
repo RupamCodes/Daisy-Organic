@@ -8,8 +8,7 @@ import { useEffect, useRef } from 'react';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { STOREFRONT_CAMPAIGN_MEDIA } from '@/domains/products/media';
-import { Reveal } from '@/components/animation/reveal';
-import { DaisyFlowerMark } from '@/components/ui/joyful-botanicals';
+import { AnimatedDaisyEmblem, BotanicalLineIllustration } from '@/components/ui/bloom-graphics';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -47,54 +46,123 @@ const COLLECTIONS = [
 ] as const;
 
 export function CollectionDiscoverySection() {
+  const sectionRef = useRef<HTMLElement>(null);
   const gridRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
+    const section = sectionRef.current;
     const grid = gridRef.current;
-    if (!grid) return;
+    if (!section || !grid) return;
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
     const ctx = gsap.context(() => {
-      const frames = grid.querySelectorAll('.collection-card__media');
-      gsap.fromTo(
-        frames,
-        { clipPath: 'inset(6% 0% 0% 0% round 22px)' },
-        {
-          clipPath: 'inset(0% 0% 0% 0% round 0px)',
-          duration: 0.9,
-          stagger: 0.14,
+      const headlineSpans = section.querySelectorAll('.bloom-line-mask > span');
+      const frames = grid.querySelectorAll<HTMLElement>('.collection-card__media');
+      const parallaxTracks = grid.querySelectorAll<HTMLElement>('[data-collection-parallax]');
+      const drawPaths = section.querySelectorAll('[data-draw-path]');
+
+      if (headlineSpans.length) {
+        gsap.from(headlineSpans, {
+          yPercent: 68,
+          duration: 0.74,
           ease: 'power3.out',
-          clearProps: 'clipPath',
+          immediateRender: false,
+          clearProps: 'transform',
           scrollTrigger: {
-            trigger: grid,
-            start: 'top 82%',
+            trigger: section,
+            start: 'top 90%',
             once: true,
           },
+        });
+      }
+
+      if (drawPaths.length) {
+        gsap.fromTo(
+          drawPaths,
+          { strokeDasharray: 1, strokeDashoffset: 1 },
+          {
+            strokeDashoffset: 0,
+            duration: 1.0,
+            stagger: 0.08,
+            ease: 'power2.out',
+            immediateRender: false,
+            scrollTrigger: {
+              trigger: section,
+              start: 'top 86%',
+              once: true,
+            },
+          },
+        );
+      }
+
+      gsap.from(frames, {
+        clipPath: 'inset(7% 3% 4% 3% round 30px)',
+        duration: 0.9,
+        stagger: 0.14,
+        ease: 'power3.out',
+        immediateRender: false,
+        clearProps: 'clipPath',
+        scrollTrigger: {
+          trigger: grid,
+          start: 'top 88%',
+          once: true,
         },
-      );
-    }, gridRef);
+      });
+
+      if (window.innerWidth >= 1024 && parallaxTracks.length) {
+        parallaxTracks.forEach((track, idx) => {
+          gsap.fromTo(
+            track,
+            { yPercent: idx === 0 ? -3.5 : 3.5, scale: 1.08 },
+            {
+              yPercent: idx === 0 ? 3.5 : -3.5,
+              scale: 1.04,
+              ease: 'none',
+              scrollTrigger: {
+                trigger: grid,
+                start: 'top bottom',
+                end: 'bottom top',
+                scrub: 0.85,
+              },
+            },
+          );
+        });
+      }
+    }, sectionRef);
 
     return () => ctx.revert();
   }, []);
 
   return (
     <section
-      className="section collection-discovery bg-[#FAF8F4]"
+      ref={sectionRef}
+      className="section collection-discovery relative overflow-x-clip bg-[#FAF8F4]"
       id="collection-discovery"
       aria-labelledby="collection-title"
     >
-      <div className="container">
-        <Reveal trigger="view" className="collection-discovery__head">
+      <div
+        className="pointer-events-none absolute -left-8 bottom-8 hidden w-28 text-[#59376B]/30 lg:block"
+        aria-hidden="true"
+      >
+        <BotanicalLineIllustration className="h-auto w-full" />
+      </div>
+
+      <div className="container relative z-[1]">
+        <div className="collection-discovery__head">
           <div>
             <p className="eyebrow text-[#59376B]">Find Your Everyday Care</p>
             <h2 className="title-1" id="collection-title">
-              Face Care &amp; <em>Hair Care.</em>
+              <span className="bloom-line-mask block">
+                <span>
+                  Face Care &amp; <em>Hair Care.</em>
+                </span>
+              </span>
             </h2>
           </div>
-          <p className="max-w-[36ch] justify-self-start lg:justify-self-end text-sm text-[#5E5661]">
+          <p className="max-w-[36ch] justify-self-start text-sm text-[#5E5661] lg:justify-self-end">
             Product-led pastel lineups separating active Rupnagar listings from exploratory concept companions.
           </p>
-        </Reveal>
+        </div>
 
         <div ref={gridRef} className="collection-discovery__grid">
           {COLLECTIONS.map((collection, index) => (
@@ -110,22 +178,24 @@ export function CollectionDiscoverySection() {
             >
               <Link href={collection.navHref} className="collection-card__link">
                 <div className="collection-card__media">
-                  <Image
-                    src={collection.desktopImage}
-                    alt={collection.alt}
-                    fill
-                    loading="eager"
-                    sizes="(max-width: 1024px) 100vw, 48vw"
-                    className="hidden lg:block object-cover transition-transform duration-700 ease-out group-hover:scale-105"
-                  />
-                  <Image
-                    src={collection.mobileImage}
-                    alt={collection.alt}
-                    fill
-                    loading="eager"
-                    sizes="100vw"
-                    className="lg:hidden object-cover transition-transform duration-700 ease-out group-hover:scale-105"
-                  />
+                  <div data-collection-parallax className="relative h-full w-full">
+                    <Image
+                      src={collection.desktopImage}
+                      alt={collection.alt}
+                      fill
+                      loading="eager"
+                      sizes="(max-width: 1024px) 100vw, 48vw"
+                      className="hidden object-cover transition-transform duration-700 ease-out group-hover:scale-[1.035] lg:block"
+                    />
+                    <Image
+                      src={collection.mobileImage}
+                      alt={collection.alt}
+                      fill
+                      loading="eager"
+                      sizes="100vw"
+                      className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.035] lg:hidden"
+                    />
+                  </div>
                 </div>
 
                 <div className="collection-card__content !border-t-0">
@@ -133,16 +203,21 @@ export function CollectionDiscoverySection() {
                     <span className="font-ui text-[0.65rem] font-semibold uppercase tracking-[0.14em] text-[#5E5661]">
                       {collection.meta}
                     </span>
-                    <DaisyFlowerMark
+                    <AnimatedDaisyEmblem
                       variant={collection.daisyVariant}
-                      className="h-5 w-5 opacity-80 transition-transform duration-300 group-hover:rotate-12"
+                      showHalo={false}
+                      className="h-5 w-5 opacity-85 transition-transform duration-500 ease-out group-hover:rotate-45 group-hover:scale-110"
                     />
                   </div>
                   <div className="collection-card__title-row">
                     <h3>{collection.title}</h3>
-                    <span className="inline-flex items-center gap-1.5 rounded-full bg-[#FAF8F4] px-3.5 py-1.5 font-ui text-[0.7rem] font-semibold uppercase tracking-[0.1em] text-[#242126] shadow-sm transition-colors group-hover:bg-[#59376B] group-hover:text-[#FAF8F4]">
-                      {collection.navLabel}
-                      <ArrowRight size={13} aria-hidden="true" />
+                    <span className="inline-flex items-center gap-1.5 rounded-full bg-[#FAF8F4] px-3.5 py-1.5 font-ui text-[0.7rem] font-semibold uppercase tracking-[0.1em] text-[#242126] shadow-sm transition-colors duration-300 group-hover:bg-[#59376B] group-hover:text-[#FAF8F4]">
+                      <span>{collection.navLabel}</span>
+                      <ArrowRight
+                        size={13}
+                        className="transition-transform duration-300 group-hover:translate-x-1"
+                        aria-hidden="true"
+                      />
                     </span>
                   </div>
                   <p>{collection.description}</p>

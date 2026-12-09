@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { useEffect, useRef } from 'react';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { BotanicalLineSpray, DaisyFlowerMark } from '@/components/ui/joyful-botanicals';
+import { AnimatedDaisyEmblem, BotanicalLineIllustration } from '@/components/ui/bloom-graphics';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -19,21 +19,42 @@ export function Footer() {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
     const ctx = gsap.context(() => {
-      gsap.fromTo(
-        wordmark.querySelector('span'),
-        { yPercent: 26 },
-        {
-          yPercent: 0,
-          duration: 0.9,
+      const span = wordmark.querySelector('span');
+      const drawPaths = footer.querySelectorAll('[data-draw-path]');
+
+      if (span) {
+        gsap.from(span, {
+          yPercent: 36,
+          duration: 0.95,
           ease: 'power3.out',
+          immediateRender: false,
           clearProps: 'transform',
           scrollTrigger: {
             trigger: footer,
-            start: 'top 90%',
+            start: 'top 92%',
             once: true,
           },
-        },
-      );
+        });
+      }
+
+      if (drawPaths.length) {
+        gsap.fromTo(
+          drawPaths,
+          { strokeDasharray: 1, strokeDashoffset: 1 },
+          {
+            strokeDashoffset: 0,
+            duration: 0.95,
+            stagger: 0.07,
+            ease: 'power2.out',
+            immediateRender: false,
+            scrollTrigger: {
+              trigger: footer,
+              start: 'top 94%',
+              once: true,
+            },
+          },
+        );
+      }
     }, footerRef);
 
     return () => ctx.revert();
@@ -44,11 +65,11 @@ export function Footer() {
       <div className="container site-footer__top">
         <div className="site-footer__brand">
           <div className="relative flex h-24 w-20 shrink-0 items-center justify-center rounded-full bg-[#E8D9F4]/65 text-[#59376B]">
-            <BotanicalLineSpray className="h-20 w-16" />
+            <BotanicalLineIllustration className="h-20 w-16" />
           </div>
           <div>
             <div className="mb-2 inline-flex items-center gap-1.5 rounded-full bg-[#F5C9DA]/55 px-3 py-1 font-ui text-[0.65rem] font-semibold uppercase tracking-[0.14em] text-[#59376B]">
-              <DaisyFlowerMark variant="pink" className="h-3.5 w-3.5" />
+              <AnimatedDaisyEmblem variant="pink" showHalo={false} className="h-3.5 w-3.5" />
               <span>Daisy Organic Concept</span>
             </div>
             <p className="site-footer__statement">
