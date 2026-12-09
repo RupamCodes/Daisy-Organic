@@ -20,13 +20,13 @@ export function RecentlyViewedSection({ excludeId }: { excludeId?: string }) {
 
   return (
     <section
-      className="border-t border-[rgba(36,33,38,0.14)] bg-[#F1EAE1]/55 py-10 md:py-14"
+      className="border-t border-[rgba(36,33,38,0.1)] bg-[#F1EAE1]/45 py-12 md:py-16"
       aria-labelledby="recently-viewed-heading"
     >
       <div className="container">
-        <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
+        <div className="mb-7 flex flex-wrap items-end justify-between gap-4">
           <div>
-            <p className="eyebrow !mb-1 text-[#59376B]">
+            <p className="eyebrow !mb-1 text-[#5E5661]">
               <Clock size={12} className="inline mr-1" aria-hidden="true" />
               Recently Viewed
             </p>
@@ -36,44 +36,41 @@ export function RecentlyViewedSection({ excludeId }: { excludeId?: string }) {
           </div>
           <button
             type="button"
-            className="text-link !text-xs text-[#5E5661]"
+            className="text-link !text-xs text-[#5E5661] !min-h-0"
             onClick={clearRecent}
           >
             Clear history
           </button>
         </div>
 
-        <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
+        <div className="grid grid-cols-2 gap-5 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
           {visibleProducts.map((product) => {
             const media = getProductMedia(product.id);
             return (
               <Link
                 key={product.id}
                 href={`/product/${product.slug}`}
-                className="group flex flex-col border border-[rgba(36,33,38,0.16)] bg-[#FAF8F4] transition-all duration-300 hover:border-[#59376B]"
+                className="group flex flex-col bg-[#FAF8F4] transition-colors duration-300"
               >
                 <div className="relative aspect-[4/5] w-full overflow-hidden bg-[#F1EAE1]">
                   <Image
                     src={media.thumb}
                     alt={media.alt}
                     fill
-                    sizes="(max-width: 768px) 45vw, 200px"
+                    sizes="(max-width: 768px) 45vw, 220px"
                     className="object-cover transition-transform duration-500 group-hover:scale-105"
                   />
-                  <span className="absolute bottom-2 left-2 h-8 w-6 border border-[rgba(36,33,38,0.16)] bg-[#FAF8F4]/92 p-0.5">
-                    <Image src={media.cutout} alt="" fill sizes="28px" className="object-contain" />
-                  </span>
                 </div>
-                <div className="flex flex-1 flex-col justify-between p-3">
+                <div className="flex flex-1 flex-col justify-between p-3.5">
                   <div>
-                    <span className="font-ui text-[0.6rem] font-semibold uppercase tracking-[0.12em] text-[#5E5661]">
-                      {product.packSize.value} {product.packSize.unit} · {product.format.listed}
+                    <span className="font-ui text-[0.625rem] uppercase tracking-[0.1em] text-[#5E5661]">
+                      {product.packSize.value} {product.packSize.unit}
                     </span>
-                    <h3 className="mt-1 font-display text-base leading-snug text-[#242126] group-hover:text-[#59376B]">
+                    <h3 className="mt-1 font-display text-lg leading-snug text-[#242126] group-hover:text-[#59376B]">
                       {product.displayName.replace('Daisy Organic ', '')}
                     </h3>
                   </div>
-                  <div className="mt-2 flex items-center justify-between text-xs font-semibold text-[#242126]">
+                  <div className="mt-2.5 flex items-center justify-between text-xs font-medium text-[#242126]">
                     <span>{formatPriceMinor(product.price.amountMinor)}</span>
                     <ArrowRight size={13} className="text-[#59376B] transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
                   </div>

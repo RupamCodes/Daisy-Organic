@@ -24,7 +24,7 @@ interface ProductVisualProps {
 export function ProductVisual({
   productId,
   mode = 'primary',
-  showSilhouetteBadge = true,
+  showSilhouetteBadge = false,
   hoverRevealDetail = true,
   priority = false,
   eagerLoading = false,

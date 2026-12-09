@@ -26,13 +26,11 @@ import { getProductMedia } from '@/domains/products/media';
 import { getProductStudy } from '@/domains/products/presentation';
 import { formatPriceMinor } from '@/lib/utils';
 
-const NAVIGATION_LINKS = [
-  { href: '/#product-carousel', label: 'Collection' },
-  { href: '/#product-discovery', label: 'Exhibition' },
-  { href: '/#lookbook', label: 'Lookbook' },
-  { href: '/#provenance', label: 'Provenance' },
-  { href: '/#wholesale', label: 'Wholesale' },
-];
+const PRIMARY_NAV_LINKS = [
+  { href: '/shop?category=face-treatment', label: 'Face Care' },
+  { href: '/shop?category=hair-care', label: 'Hair Care' },
+  { href: '/about', label: 'About' },
+] as const;
 
 type MegaPreviewKey =
   | { type: 'collection'; key: 'all' | 'face-treatment' | 'hair-care' }
@@ -40,25 +38,25 @@ type MegaPreviewKey =
 
 const COLLECTION_PREVIEWS = {
   all: {
-    eyebrow: 'Full Collection · 5 Formulations',
+    eyebrow: 'Full Collection · 5 Essentials',
     title: 'The Art of Everyday Care',
-    subtitle: 'Four 50 g face treatments and one 200 ml hair formulation curated from West Bengal.',
-    image: '/assets/campaigns/lookbook-range.webp',
+    subtitle: 'Four 50 g face treatments and one 200 ml herbal hair essential.',
+    image: '/assets/hero/hero-desktop.webp',
     href: '/shop',
-    cta: 'Shop All 5 Products',
+    cta: 'Shop All Products',
   },
   'face-treatment': {
-    eyebrow: 'Face Care · 4 Formulations (50 g)',
-    title: 'Focused Daily Skin Treatments',
-    subtitle: 'Creams and lotions for blemish clarity, pigmentation tone, and spot care.',
+    eyebrow: 'Face Care · 4 Formulations',
+    title: 'Targeted Daily Skin Care',
+    subtitle: 'Gentle creams and lotions for blemishes, dark spots, and uneven tone.',
     image: '/assets/collections/face-care-desktop.webp',
     href: '/shop?category=face-treatment',
     cta: 'Discover Face Care',
   },
   'hair-care': {
-    eyebrow: 'Hair Care · 1 Formulation (200 ml)',
-    title: 'Botanical Hair Strength',
-    subtitle: 'Root-focused formulation framed in sage and mineral water (Shampoo / Oil unconfirmed).',
+    eyebrow: 'Hair Care · 200 ml',
+    title: 'Botanical Root Strength',
+    subtitle: 'Herbal hair formulation presented in a cool sage and mineral study.',
     image: '/assets/collections/hair-care-desktop.webp',
     href: '/shop?category=hair-care',
     cta: 'Explore Hair Care',
@@ -86,6 +84,7 @@ export function Header() {
 
   const megaCloseTimer = useRef<number | null>(null);
   const lastHoverOpenedAt = useRef<number>(0);
+  const suppressHoverUntilRef = useRef<number>(0);
   const headerRef = useRef<HTMLElement>(null);
   const megaTriggerRef = useRef<HTMLButtonElement>(null);
 
@@ -135,12 +134,14 @@ export function Header() {
     if (!megaOpen) return;
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
+        suppressHoverUntilRef.current = Date.now() + 500;
         setMegaOpen(false);
         megaTriggerRef.current?.focus();
       }
     };
     const handlePointerDown = (e: PointerEvent) => {
       if (headerRef.current && !headerRef.current.contains(e.target as Node)) {
+        suppressHoverUntilRef.current = Date.now() + 400;
         setMegaOpen(false);
       }
     };
@@ -152,11 +153,16 @@ export function Header() {
     };
   }, [megaOpen]);
 
-  const scheduleOpenMega = () => {
+  const cancelCloseMega = () => {
     if (megaCloseTimer.current) {
       window.clearTimeout(megaCloseTimer.current);
       megaCloseTimer.current = null;
     }
+  };
+
+  const scheduleOpenMega = () => {
+    cancelCloseMega();
+    if (Date.now() < suppressHoverUntilRef.current) return;
     if (!megaOpen) {
       lastHoverOpenedAt.current = Date.now();
       setMegaOpen(true);
@@ -167,7 +173,7 @@ export function Header() {
     if (megaCloseTimer.current) window.clearTimeout(megaCloseTimer.current);
     megaCloseTimer.current = window.setTimeout(() => {
       setMegaOpen(false);
-    }, 140);
+    }, 150);
   };
 
   const activePreviewData = (() => {
@@ -177,18 +183,16 @@ export function Header() {
       const s = getProductStudy(megaPreview.productId);
       if (p) {
         return {
-          eyebrow: `${p.id} · ${s.category} · ${p.packSize.value} ${p.packSize.unit}`,
+          eyebrow: `${s.category} · ${p.packSize.value} ${p.packSize.unit}`,
           title: p.displayName.replace('Daisy Organic ', ''),
           subtitle: s.description,
           image: m.campaign,
           href: `/product/${p.slug}`,
-          cta: 'View Product Details',
-          cutout: m.cutout,
+          cta: 'View Formulation',
         };
       }
     }
-    const base = COLLECTION_PREVIEWS[megaPreview.type === 'collection' ? megaPreview.key : 'all'];
-    return { ...base, cutout: null as string | null };
+    return COLLECTION_PREVIEWS[megaPreview.type === 'collection' ? megaPreview.key : 'all'];
   })();
 
   return (
@@ -203,9 +207,7 @@ export function Header() {
         <nav className="primary-nav" aria-label="Primary">
           <div
             className="relative"
-            onMouseEnter={() => {
-              scheduleOpenMega();
-            }}
+            onMouseEnter={scheduleOpenMega}
           >
             <button
               ref={megaTriggerRef}
@@ -221,14 +223,15 @@ export function Header() {
             >
               <span>Shop</span>
               <ChevronDown
-                size={13}
+                size={12}
+                strokeWidth={1.6}
                 className={`transition-transform duration-200 ${megaOpen ? 'rotate-180' : ''}`}
                 aria-hidden="true"
               />
             </button>
           </div>
 
-          {NAVIGATION_LINKS.map((link) => (
+          {PRIMARY_NAV_LINKS.map((link) => (
             <Link
               href={link.href}
               key={link.href}
@@ -241,7 +244,7 @@ export function Header() {
         </nav>
 
         <div className="header-actions">
-          {/* Visual Search Modal */}
+          {/* Search Modal */}
           <DialogPrimitive.Root open={searchOpen} onOpenChange={setSearchOpen}>
             <DialogPrimitive.Trigger asChild>
               <button className="icon-button" type="button" aria-label="Search products">
@@ -250,21 +253,21 @@ export function Header() {
             </DialogPrimitive.Trigger>
             <DialogPrimitive.Portal>
               <DialogPrimitive.Overlay className="search-overlay" />
-              <DialogPrimitive.Content className="search-panel !max-w-[54rem]" aria-describedby={undefined}>
+              <DialogPrimitive.Content className="search-panel !max-w-[48rem]" aria-describedby={undefined}>
                 <DialogPrimitive.Title className="sr-only">Search Daisy Organic collection</DialogPrimitive.Title>
                 <div className="search-panel__head">
-                  <Search size={19} strokeWidth={1.4} aria-hidden="true" />
+                  <Search size={18} strokeWidth={1.4} aria-hidden="true" />
                   <input
                     type="search"
                     value={query}
                     onChange={(event) => setQuery(event.target.value)}
-                    placeholder="Search creams, lotions, hair care, pimples…"
+                    placeholder="Search creams, lotions, hair care…"
                     aria-label="Search products"
                   />
                   {query && (
                     <button
                       type="button"
-                      className="text-link !text-[0.6875rem] mr-2"
+                      className="text-link !text-[0.6875rem] mr-2 !min-h-0"
                       onClick={() => setQuery('')}
                     >
                       Clear
@@ -273,14 +276,13 @@ export function Header() {
                   <DialogPrimitive.Close className="search-panel__close">Close</DialogPrimitive.Close>
                 </div>
 
-                {/* Collection quick filter strip */}
-                <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[rgba(36,33,38,0.12)] bg-[#F1EAE1]/65 px-5 py-2.5">
+                <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[rgba(36,33,38,0.1)] bg-[#F1EAE1]/45 px-5 py-2.5">
                   <div className="flex flex-wrap gap-1.5" role="group" aria-label="Filter search by collection">
                     {(
                       [
-                        { value: 'all', label: 'All (5)' },
-                        { value: 'face-treatment', label: 'Face Care (4)' },
-                        { value: 'hair-care', label: 'Hair Care (1)' },
+                        { value: 'all', label: 'All' },
+                        { value: 'face-treatment', label: 'Face Care' },
+                        { value: 'hair-care', label: 'Hair Care' },
                       ] as const
                     ).map((opt) => (
                       <button
@@ -288,10 +290,10 @@ export function Header() {
                         type="button"
                         onClick={() => setSearchCategory(opt.value)}
                         aria-pressed={searchCategory === opt.value}
-                        className={`px-3 py-1 font-ui text-[0.65rem] font-semibold uppercase tracking-[0.11em] border transition-colors ${
+                        className={`px-3 py-1 font-ui text-[0.65rem] font-semibold uppercase tracking-[0.11em] transition-colors ${
                           searchCategory === opt.value
-                            ? 'border-[#59376B] bg-[#59376B] text-[#FAF8F4]'
-                            : 'border-[rgba(36,33,38,0.2)] bg-[#FAF8F4] text-[#242126] hover:border-[#59376B]'
+                            ? 'bg-[#59376B] text-[#FAF8F4]'
+                            : 'text-[#5E5661] hover:text-[#242126]'
                         }`}
                       >
                         {opt.label}
@@ -300,17 +302,17 @@ export function Header() {
                   </div>
                   <Link
                     href="/shop"
-                    className="text-link !text-[0.6875rem]"
+                    className="text-link !text-[0.6875rem] !min-h-0"
                     onClick={() => setSearchOpen(false)}
                   >
-                    Open full Shop <ArrowRight size={12} aria-hidden="true" />
+                    View all in Shop <ArrowRight size={12} aria-hidden="true" />
                   </Link>
                 </div>
 
-                <div className="search-results !max-h-[60vh] overflow-y-auto" aria-live="polite">
+                <div className="search-results !max-h-[58vh] overflow-y-auto" aria-live="polite">
                   {recentProducts.length > 0 && !query.trim() && (
-                    <div className="border-b border-[rgba(36,33,38,0.12)] px-4 py-3">
-                      <p className="mb-2 flex items-center gap-1.5 font-ui text-[0.625rem] font-bold uppercase tracking-[0.14em] text-[#59376B]">
+                    <div className="border-b border-[rgba(36,33,38,0.1)] px-5 py-3">
+                      <p className="mb-2 flex items-center gap-1.5 font-ui text-[0.625rem] font-semibold uppercase tracking-[0.14em] text-[#5E5661]">
                         <Clock size={11} aria-hidden="true" /> Recently Viewed
                       </p>
                       <div className="flex flex-wrap gap-2">
@@ -321,7 +323,7 @@ export function Header() {
                               key={rp.id}
                               href={`/product/${rp.slug}`}
                               onClick={() => setSearchOpen(false)}
-                              className="inline-flex items-center gap-2 border border-[rgba(36,33,38,0.16)] bg-[#FAF8F4] px-2.5 py-1.5 text-xs text-[#242126] hover:border-[#59376B]"
+                              className="inline-flex items-center gap-2 border border-[rgba(36,33,38,0.12)] bg-[#FAF8F4] px-2.5 py-1.5 text-xs text-[#242126] hover:border-[#59376B]"
                             >
                               <span className="relative h-6 w-5 overflow-hidden bg-[#F1EAE1]">
                                 <Image src={rm.thumb} alt="" fill sizes="24px" className="object-cover" />
@@ -342,7 +344,6 @@ export function Header() {
                         <Link
                           className="search-result"
                           href={`/product/${product.slug}`}
-                          data-accent={product.id}
                           key={product.id}
                           onClick={() => setSearchOpen(false)}
                         >
@@ -354,15 +355,12 @@ export function Header() {
                               sizes="64px"
                               className="object-cover"
                             />
-                            <span className="absolute bottom-0.5 right-0.5 h-5 w-4 bg-[#FAF8F4]/90 p-[1px]">
-                              <Image src={media.cutout} alt="" fill sizes="20px" className="object-contain" />
-                            </span>
                           </span>
                           <span className="search-result__text">
                             <span className="search-result__name">{product.displayName}</span>
                             <span className="search-result__sub">
                               {study.category} · {study.pack} · {product.format.listed}
-                              {product.format.conflict ? ' (conflict noted)' : ''}
+                              {product.format.conflict ? ' (format unconfirmed)' : ''}
                             </span>
                           </span>
                           <span className="search-result__meta">
@@ -373,9 +371,9 @@ export function Header() {
                       );
                     })
                   ) : (
-                    <div className="p-6 text-center">
+                    <div className="p-8 text-center">
                       <p className="search-empty !p-0">
-                        No products match “{query}”. Try “cream”, “lotion”, “shampoo”, or “face”.
+                        No products match “{query}”. Try “cream”, “lotion”, or “shampoo”.
                       </p>
                       <button
                         type="button"
@@ -385,7 +383,7 @@ export function Header() {
                           setSearchCategory('all');
                         }}
                       >
-                        Reset search filters
+                        Reset search
                       </button>
                     </div>
                   )}
@@ -450,34 +448,31 @@ export function Header() {
                   <nav className="menu-nav" aria-label="Mobile primary">
                     <DialogPrimitive.Close asChild>
                       <Link href="/shop">
-                        <span>01</span>Shop All (5)
+                        <span>01</span>Shop All
                       </Link>
                     </DialogPrimitive.Close>
                     <DialogPrimitive.Close asChild>
                       <Link href="/shop?category=face-treatment">
-                        <span>02</span>Face Care (4)
+                        <span>02</span>Face Care
                       </Link>
                     </DialogPrimitive.Close>
                     <DialogPrimitive.Close asChild>
                       <Link href="/shop?category=hair-care">
-                        <span>03</span>Hair Care (1)
+                        <span>03</span>Hair Care
                       </Link>
                     </DialogPrimitive.Close>
-                    {NAVIGATION_LINKS.slice(1).map((link, idx) => (
-                      <DialogPrimitive.Close asChild key={link.href}>
-                        <Link href={link.href}>
-                          <span>{String(idx + 4).padStart(2, '0')}</span>
-                          {link.label}
-                        </Link>
-                      </DialogPrimitive.Close>
-                    ))}
+                    <DialogPrimitive.Close asChild>
+                      <Link href="/about">
+                        <span>04</span>About
+                      </Link>
+                    </DialogPrimitive.Close>
                   </nav>
 
                   <div className="menu-aside">
-                    <div className="grid grid-cols-2 gap-2.5">
+                    <div className="flex flex-wrap gap-5 text-xs uppercase tracking-[0.14em] text-[#E6D9F2]">
                       <button
                         type="button"
-                        className="flex items-center justify-center gap-2 border border-white/25 px-3 py-2.5 text-xs uppercase tracking-[0.12em] text-[#FAF8F4]"
+                        className="inline-flex items-center gap-2 hover:text-white"
                         onClick={() => {
                           setMobileMenuOpen(false);
                           openWishlist();
@@ -485,63 +480,67 @@ export function Header() {
                       >
                         <Heart size={13} aria-hidden="true" /> Wishlist ({wishlistCount})
                       </button>
-                      <button
-                        type="button"
-                        className="flex items-center justify-center gap-2 border border-white/25 px-3 py-2.5 text-xs uppercase tracking-[0.12em] text-[#FAF8F4]"
-                        onClick={() => {
-                          setMobileMenuOpen(false);
-                          openCompare();
-                        }}
-                      >
-                        <GitCompare size={13} aria-hidden="true" /> Compare ({compareIds.length}/3)
-                      </button>
+                      {compareIds.length > 0 && (
+                        <button
+                          type="button"
+                          className="inline-flex items-center gap-2 hover:text-white"
+                          onClick={() => {
+                            setMobileMenuOpen(false);
+                            openCompare();
+                          }}
+                        >
+                          <GitCompare size={13} aria-hidden="true" /> Compare ({compareIds.length})
+                        </button>
+                      )}
                     </div>
-                    <div className="relative aspect-[16/10] w-full overflow-hidden border border-white/20">
+                    <div className="relative aspect-[4/3] w-full overflow-hidden border border-white/15">
                       <Image
-                        src="/assets/campaigns/lookbook-range.webp"
-                        alt="Full Daisy Organic five-product form-factor lineup"
+                        src="/assets/lifestyle/ritual-desktop.webp"
+                        alt="Sunlit botanical skincare ritual with floating white daisy petals"
                         fill
                         sizes="90vw"
                         className="object-cover"
                       />
                     </div>
-                    <p>Independent concept showcase. Packshots pending owner authorization; no genuine orders placed.</p>
+                    <p>Unofficial private concept demonstration. No genuine orders or payments are placed.</p>
                   </div>
                 </div>
-                <div className="menu-overlay__foot">Daisy Organic · Everyday Care Flagship Demo</div>
+                <div className="menu-overlay__foot">Daisy Organic · Concept Demonstration</div>
               </DialogPrimitive.Content>
             </DialogPrimitive.Portal>
           </DialogPrimitive.Root>
         </div>
       </div>
 
-      {/* Desktop Image-Led Mega Menu */}
+      {/* Desktop Refined Mega Menu */}
       <AnimatePresence>
         {megaOpen && (
           <motion.div
             id="desktop-mega-menu"
             role="region"
-            aria-label="Shop collections and featured products"
-            initial={{ opacity: 0, y: -8 }}
+            aria-label="Shop collections and products"
+            initial={{ opacity: 0, y: -6 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -6 }}
+            exit={{ opacity: 0, y: -4 }}
             transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
-            onMouseEnter={scheduleOpenMega}
-            className="hidden lg:block border-b border-[rgba(36,33,38,0.16)] bg-[#FAF8F4]/98 text-[#242126] shadow-[0_28px_64px_rgba(36,33,38,0.16)] backdrop-blur-xl"
+            onMouseEnter={() => {
+              if (megaOpen) cancelCloseMega();
+            }}
+            className="hidden lg:block border-b border-[rgba(36,33,38,0.12)] bg-[#FAF8F4]/98 text-[#242126] shadow-[0_24px_60px_rgba(36,33,38,0.12)] backdrop-blur-xl"
           >
-            <div className="container grid grid-cols-[15rem_1.35fr_1fr] gap-8 py-7">
-              {/* Column 1: Collections & Utility Actions */}
-              <div className="flex flex-col justify-between border-r border-[rgba(36,33,38,0.12)] pr-6">
+            <div className="container grid grid-cols-[13.5rem_1.35fr_0.95fr] gap-10 py-8">
+              {/* Column 1: Collections */}
+              <div className="flex flex-col justify-between border-r border-[rgba(36,33,38,0.1)] pr-6">
                 <div>
-                  <p className="mb-3 font-ui text-[0.625rem] font-bold uppercase tracking-[0.16em] text-[#59376B]">
+                  <p className="mb-3 font-ui text-[0.625rem] font-semibold uppercase tracking-[0.16em] text-[#5E5661]">
                     Collections
                   </p>
-                  <ul className="grid gap-1 list-none p-0 m-0">
+                  <ul className="grid gap-1.5 list-none p-0 m-0">
                     {(
                       [
-                        { key: 'all', label: 'Shop All', count: '5 products', href: '/shop' },
-                        { key: 'face-treatment', label: 'Face Care', count: '4 · 50 g', href: '/shop?category=face-treatment' },
-                        { key: 'hair-care', label: 'Hair Care', count: '1 · 200 ml', href: '/shop?category=hair-care' },
+                        { key: 'all', label: 'Shop All', href: '/shop' },
+                        { key: 'face-treatment', label: 'Face Care', href: '/shop?category=face-treatment' },
+                        { key: 'hair-care', label: 'Hair Care', href: '/shop?category=hair-care' },
                       ] as const
                     ).map((col) => (
                       <li key={col.key}>
@@ -550,54 +549,54 @@ export function Header() {
                           onMouseEnter={() => setMegaPreview({ type: 'collection', key: col.key })}
                           onFocus={() => setMegaPreview({ type: 'collection', key: col.key })}
                           onClick={() => setMegaOpen(false)}
-                          className="group flex items-baseline justify-between py-2 text-sm text-[#242126] transition-colors hover:text-[#59376B]"
+                          className="block py-1.5 font-display text-2xl leading-none text-[#242126] transition-colors hover:text-[#59376B]"
                         >
-                          <span className="font-display text-xl leading-none">{col.label}</span>
-                          <span className="font-ui text-[0.625rem] uppercase tracking-[0.1em] text-[#5E5661]">
-                            {col.count}
-                          </span>
+                          {col.label}
                         </Link>
                       </li>
                     ))}
                   </ul>
                 </div>
 
-                <div className="grid gap-1.5 border-t border-[rgba(36,33,38,0.12)] pt-4">
+                <div className="grid gap-2 border-t border-[rgba(36,33,38,0.1)] pt-4 text-xs text-[#5E5661]">
+                  <Link
+                    href="/about"
+                    onClick={() => setMegaOpen(false)}
+                    className="hover:text-[#59376B]"
+                  >
+                    Product Information &amp; Rights
+                  </Link>
                   <button
                     type="button"
                     onClick={() => {
                       setMegaOpen(false);
                       openWishlist();
                     }}
-                    className="flex items-center justify-between py-1 text-left font-ui text-xs font-medium text-[#242126] hover:text-[#59376B]"
+                    className="text-left hover:text-[#59376B]"
                   >
-                    <span className="inline-flex items-center gap-1.5">
-                      <Heart size={13} aria-hidden="true" /> Your Wishlist
-                    </span>
-                    <span className="text-[0.65rem] text-[#5E5661]">({wishlistCount})</span>
+                    Wishlist ({wishlistCount})
                   </button>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setMegaOpen(false);
-                      openCompare();
-                    }}
-                    className="flex items-center justify-between py-1 text-left font-ui text-xs font-medium text-[#242126] hover:text-[#59376B]"
-                  >
-                    <span className="inline-flex items-center gap-1.5">
-                      <GitCompare size={13} aria-hidden="true" /> Compare Formulations
-                    </span>
-                    <span className="text-[0.65rem] text-[#5E5661]">({compareIds.length}/3)</span>
-                  </button>
+                  {compareIds.length > 0 && (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setMegaOpen(false);
+                        openCompare();
+                      }}
+                      className="text-left hover:text-[#59376B]"
+                    >
+                      Compare ({compareIds.length}/3)
+                    </button>
+                  )}
                 </div>
               </div>
 
-              {/* Column 2: All 5 Featured Formulations */}
+              {/* Column 2: Formulations */}
               <div>
-                <p className="mb-3 font-ui text-[0.625rem] font-bold uppercase tracking-[0.16em] text-[#5E5661]">
-                  Featured Formulations
+                <p className="mb-3 font-ui text-[0.625rem] font-semibold uppercase tracking-[0.16em] text-[#5E5661]">
+                  Five Formulations
                 </p>
-                <div className="grid grid-cols-2 gap-2.5">
+                <div className="grid grid-cols-2 gap-3">
                   {allProducts.map((product) => {
                     const media = getProductMedia(product.id);
                     const active = megaPreview.type === 'product' && megaPreview.productId === product.id;
@@ -608,23 +607,18 @@ export function Header() {
                         onMouseEnter={() => setMegaPreview({ type: 'product', productId: product.id as ProductID })}
                         onFocus={() => setMegaPreview({ type: 'product', productId: product.id as ProductID })}
                         onClick={() => setMegaOpen(false)}
-                        className={`flex items-center gap-3 border p-2 transition-all ${
-                          active
-                            ? 'border-[#59376B] bg-[#E6D9F2]/40'
-                            : 'border-[rgba(36,33,38,0.12)] bg-[#FAF8F4] hover:border-[#59376B]'
+                        className={`flex items-center gap-3.5 p-2 transition-colors ${
+                          active ? 'bg-[#F1EAE1]/85' : 'hover:bg-[#F1EAE1]/55'
                         }`}
                       >
                         <span className="relative h-14 w-11 shrink-0 overflow-hidden bg-[#F1EAE1]">
                           <Image src={media.thumb} alt="" fill sizes="48px" className="object-cover" />
-                          <span className="absolute bottom-0.5 right-0.5 h-6 w-4 bg-[#FAF8F4]/92 p-[1px]">
-                            <Image src={media.cutout} alt="" fill sizes="20px" className="object-contain" />
-                          </span>
                         </span>
                         <span className="min-w-0">
-                          <span className="block truncate font-display text-base leading-tight text-[#242126]">
+                          <span className="block truncate font-display text-lg leading-tight text-[#242126]">
                             {product.displayName.replace('Daisy Organic ', '')}
                           </span>
-                          <span className="mt-0.5 block font-ui text-[0.625rem] uppercase tracking-[0.08em] text-[#5E5661]">
+                          <span className="mt-0.5 block font-ui text-[0.65rem] tracking-[0.06em] text-[#5E5661]">
                             {product.packSize.value} {product.packSize.unit} · {formatPriceMinor(product.price.amountMinor)}
                           </span>
                         </span>
@@ -634,30 +628,19 @@ export function Header() {
                 </div>
               </div>
 
-              {/* Column 3: Contextual Visual Preview */}
-              <div className="flex flex-col justify-between border border-[rgba(36,33,38,0.14)] bg-[#F1EAE1]/70 p-4">
-                <div className="relative aspect-[16/9] w-full overflow-hidden border border-[rgba(36,33,38,0.14)] bg-[#FAF8F4]">
+              {/* Column 3: Visual Preview */}
+              <div className="flex flex-col justify-between bg-[#F1EAE1]/55 p-4">
+                <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#FAF8F4]">
                   <Image
                     src={activePreviewData.image}
                     alt={activePreviewData.title}
                     fill
-                    sizes="380px"
+                    sizes="360px"
                     className="object-cover"
                   />
-                  {activePreviewData.cutout && (
-                    <div className="absolute bottom-2 right-2 h-24 w-18 border border-[rgba(36,33,38,0.16)] bg-[#FAF8F4]/92 p-1 shadow-md">
-                      <Image
-                        src={activePreviewData.cutout}
-                        alt=""
-                        fill
-                        sizes="72px"
-                        className="object-contain"
-                      />
-                    </div>
-                  )}
                 </div>
-                <div className="pt-3">
-                  <span className="block font-ui text-[0.6rem] font-bold uppercase tracking-[0.14em] text-[#59376B]">
+                <div className="pt-3.5">
+                  <span className="block font-ui text-[0.625rem] font-semibold uppercase tracking-[0.14em] text-[#59376B]">
                     {activePreviewData.eyebrow}
                   </span>
                   <strong className="mt-1 block font-display text-xl font-normal text-[#242126]">
@@ -668,7 +651,7 @@ export function Header() {
                   </p>
                   <Link
                     href={activePreviewData.href}
-                    className="text-link mt-2 !text-xs"
+                    className="text-link mt-2.5 !text-xs !min-h-0"
                     onClick={() => setMegaOpen(false)}
                   >
                     {activePreviewData.cta} <ArrowRight size={13} aria-hidden="true" />

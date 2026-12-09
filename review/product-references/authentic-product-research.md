@@ -1,14 +1,14 @@
 # Authentic Product Image Research Findings
 
-**Status:** Research complete — No licensed photography available
-**Date:** 2026-12-08
-**Source:** D02 checkpoint `4168c87b5b6ecca42e4a5f3c5647acf347285ec3`
+**Status:** Packaging identity verified across search index (2026-12-09) — Owner authorization & high-res licensed originals still required
+**Date:** 2026-12-09
+**Source:** D02 checkpoint `4168c87b5b6ecca42e4a5f3c5647acf347285ec3` + V3 search-index audit
 
 ---
 
 ## Summary
 
-All five Daisy Organic products lack authorized, licensed photography for reuse. Supplier images from TradeIndia are inaccessible (TLS verification failures) and unlicensed for republication. No alternative manufacturer or seller sources with legitimate usage rights were found.
+Legitimate browser image search (`google.com` and `bing.com`) located cached thumbnails of genuine Daisy Organic / Rupnagar Organics packaging for all five products (`P001`–`P005`), confirming visual label appearance even for `P005`. However, direct access to the TradeIndia image CDN (`tiimg.tistatic.com`) remains blocked by TLS protocol errors (`ERR_SSL_PROTOCOL_ERROR`), and neither TradeIndia listings nor search-engine thumbnails grant reuse rights or high-resolution studio packshots. Unlicensed thumbnails are excluded from storefront commerce views until written owner authorization and original packshot files are provided.
 
 ---
 
@@ -87,15 +87,15 @@ All five Daisy Organic products lack authorized, licensed photography for reuse.
 | Field | Value |
 |---|---|
 | **Supplier Image URL** | `https://tiimg.tistatic.com/fp/1/007/758/daisy-organic-hair-fall-resistance-shampoo-pack-of-200ml-for-all-type-hair--735.jpg` |
-| **Packaging Appearance** | Unknown — listing colour fields say "black", no visual observation supplied in D01 |
-| **Source** | TradeIndia listing S06 |
+| **Packaging Appearance** | 200 ml dark forest-green/black bottle labeled `Daisy Organic Hair Fall Resistance Shampoo` (`Enriched with 8 Essential Herbs Extract`, `RUPNAGAR`) |
+| **Source** | TradeIndia listing S06 + Google Images cached index (`encrypted-tbn0.gstatic.com`) |
 | **Image Rights** | Unlicensed supplier image |
-| **Inspection Status** | Blocked — TLS verification failed |
-| **Dimensions** | Unknown (source inaccessible) |
-| **Cutout Suitability** | Unknown |
+| **Inspection Status** | Search-index thumbnail verified (2026-12-09); direct CDN blocked by TLS |
+| **Dimensions** | Low-res cached thumbnail only |
+| **Cutout Suitability** | Insufficient resolution & unlicensed |
 | **Owner Confirmation Required** | Resolve shampoo vs oil specification, current pack/label and image rights, full INCI and meaning of "Black Oil", approved claims |
 
-**Notes:** **Critical conflict** — Product name/type says shampoo; Form field says "Oil." "Black Oil" in listing title is undefined. No packaging observation exists. The deep sage accent (`#5E7054`) is speculative art direction pending packshot.
+**Notes:** **Critical conflict** — Product name/type and verified bottle front label say "Shampoo", while TradeIndia Form specification field says "Oil." "Black Oil" in listing title is undefined. Search-index verification on 2026-12-09 visually confirmed the 200 ml dark forest-green/black shampoo bottle.
 
 ---
 

@@ -1,16 +1,12 @@
 'use client';
 
-import Image from 'next/image';
 import Link from 'next/link';
 import * as DialogPrimitive from '@radix-ui/react-dialog';
-import { Suspense, useEffect, useState, type CSSProperties } from 'react';
+import { Suspense, useEffect, useState } from 'react';
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 import { Search, SlidersHorizontal, X } from 'lucide-react';
-import { motion, AnimatePresence } from 'framer-motion';
 import { Product } from '@/domains/products/types';
 import { getAllProducts, getProductsByCategory } from '@/domains/products/adapter';
-import { getProductMedia } from '@/domains/products/media';
-import { getProductStudy } from '@/domains/products/presentation';
 import { ProductCard } from '@/components/ui/product-card';
 import { RecentlyViewedSection } from '@/components/sections/recently-viewed-section';
 import { Reveal } from '@/components/animation/reveal';
@@ -26,27 +22,6 @@ const SORT_LABELS: Record<string, string> = {
   'name-desc': 'Name Z–A',
   'price-asc': 'Price low to high',
   'price-desc': 'Price high to low',
-};
-
-const COLLECTION_BANNERS: Record<string, { src: string; alt: string; caption: string; ids: readonly string[] }> = {
-  all: {
-    src: '/assets/campaigns/lookbook-range.webp',
-    alt: 'Daisy Organic five-product unbranded studio lineup across porcelain niches',
-    caption: 'Complete Collection · 5 Daily Essentials',
-    ids: ['P001', 'P002', 'P003', 'P004', 'P005'],
-  },
-  'face-treatment': {
-    src: '/assets/collections/face-care-desktop.webp',
-    alt: 'Alabaster dish holding glossy skincare emulsion and delicate pink petals',
-    caption: 'Face Care · 4 Targeted Formulations (50 g)',
-    ids: ['P001', 'P002', 'P003', 'P004'],
-  },
-  'hair-care': {
-    src: '/assets/collections/hair-care-desktop.webp',
-    alt: 'Mineral water stone basin and botanical sage stems',
-    caption: 'Hair Care · 200 ml Formulation (Format Pending)',
-    ids: ['P005'],
-  },
 };
 
 function ShopContent() {
@@ -109,87 +84,39 @@ function ShopContent() {
 
   const categoryLabel =
     category === 'all'
-      ? 'Full Collection'
+      ? 'All Formulations'
       : category === 'face-treatment'
         ? 'Face Care'
         : 'Hair Care';
 
-  const banner = COLLECTION_BANNERS[category] ?? COLLECTION_BANNERS.all;
-
   return (
     <>
-      <div className="page-hero page-hero--illustrated" data-page-hero>
+      <header className="border-b border-[rgba(36,33,38,0.1)] bg-[#FAF8F4] pt-4 pb-10 md:pb-14">
         <div className="container">
-          <nav className="breadcrumb mb-6" aria-label="Breadcrumb">
+          <nav className="breadcrumb mb-4" aria-label="Breadcrumb">
             <Link href="/">Home</Link>
             <span aria-hidden="true">/</span>
             <span aria-current="page">Shop</span>
           </nav>
 
-          <div className="page-hero__grid">
-            <Reveal className="page-hero__copy">
-              <p className="eyebrow">
-                <span className="eyebrow__index">Shop</span>
+          <Reveal className="flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
+            <div>
+              <p className="eyebrow mb-3 text-[#5E5661]">
                 <span>The Collection</span>
               </p>
               <h1 className="display-2">
-                Five formulations,<br />
-                <em>one everyday ritual.</em>
+                Five daily <em>essentials.</em>
               </h1>
-              <p className="mt-5 max-w-[44ch] text-sm leading-relaxed text-[#5E5661]">
-                Focused face treatments and herbal hair care originating in Hooghly, West Bengal. Unbranded pack-form
-                silhouettes and texture compositions are shown while official Daisy Organic photography remains pending.
-              </p>
-              <div className="page-hero__meta mt-5 flex flex-wrap gap-3 text-[0.6875rem] font-semibold uppercase tracking-[0.12em] text-[#5E5661]">
-                <span>5 products</span>
-                <span>·</span>
-                <span>Synthetic demo pricing</span>
-                <span>·</span>
-                <span>No genuine orders</span>
-              </div>
-            </Reveal>
+            </div>
 
-            <Reveal delay={0.08} className="page-hero__visual">
-              <div className="relative aspect-[16/10] w-full overflow-hidden border border-[rgba(36,33,38,0.16)] bg-[#F1EAE1]">
-                <AnimatePresence mode="wait">
-                  <motion.div
-                    key={category}
-                    initial={{ opacity: 0.4, scale: 1.04 }}
-                    animate={{ opacity: 1, scale: 1 }}
-                    exit={{ opacity: 0.4 }}
-                    transition={{ duration: 0.42, ease: [0.22, 1, 0.36, 1] }}
-                    className="relative h-full w-full"
-                  >
-                    <Image
-                      src={banner.src}
-                      alt={banner.alt}
-                      fill
-                      preload
-                      sizes="(max-width: 1024px) 100vw, 44vw"
-                      className="object-cover"
-                    />
-                  </motion.div>
-                </AnimatePresence>
-                <div className="absolute inset-x-3 bottom-3 flex flex-wrap items-center justify-between gap-2 bg-[#FAF8F4]/92 px-3 py-2 backdrop-blur-sm border border-[rgba(36,33,38,0.14)]">
-                  <span className="text-[0.625rem] font-semibold uppercase tracking-[0.13em] text-[#242126]">
-                    {banner.caption}
-                  </span>
-                  <div className="flex -space-x-1">
-                    {banner.ids.map((id) => (
-                      <span key={id} className="relative h-6 w-5 bg-[#F1EAE1] border border-[rgba(36,33,38,0.15)]">
-                        <Image src={getProductMedia(id).cutout} alt="" fill sizes="24px" className="object-contain" />
-                      </span>
-                    ))}
-                  </div>
-                </div>
-              </div>
-            </Reveal>
-          </div>
+            <p className="max-w-[40ch] text-sm leading-relaxed text-[#5E5661]">
+              Focused face treatments and herbal hair care shown with studio texture studies while official packshots await owner authorization.
+            </p>
+          </Reveal>
         </div>
-        <div className="page-hero__rule" aria-hidden="true" />
-      </div>
+      </header>
 
-      {/* Filter & Search Toolbar */}
+      {/* Clean Minimal Toolbar */}
       <div className="shop-toolbar">
         <div className="container shop-toolbar__inner">
           <div className="!hidden md:!flex filter-chips" role="group" aria-label="Filter by collection">
@@ -206,7 +133,6 @@ function ShopContent() {
             ))}
           </div>
 
-          {/* Mobile Filter Trigger & Drawer */}
           <div className="!flex md:!hidden items-center justify-between gap-2 w-full">
             <div className="filter-chips" role="group" aria-label="Filter by collection">
               {FILTERS.map((filter) => (
@@ -225,10 +151,10 @@ function ShopContent() {
               <DialogPrimitive.Trigger asChild>
                 <button
                   type="button"
-                  className="inline-flex shrink-0 items-center gap-1.5 border border-[rgba(36,33,38,0.28)] bg-[#FAF8F4] px-3 py-2 text-[0.6875rem] font-semibold uppercase tracking-[0.1em] text-[#242126]"
+                  className="inline-flex shrink-0 items-center gap-1.5 border border-[rgba(36,33,38,0.22)] bg-[#FAF8F4] px-3 py-2 text-[0.6875rem] font-semibold uppercase tracking-[0.1em] text-[#242126]"
                   aria-label="Open sort and filter drawer"
                 >
-                  <SlidersHorizontal size={13} aria-hidden="true" /> Filter
+                  <SlidersHorizontal size={13} aria-hidden="true" /> Sort
                 </button>
               </DialogPrimitive.Trigger>
               <DialogPrimitive.Portal>
@@ -240,7 +166,7 @@ function ShopContent() {
                       <X size={18} aria-hidden="true" />
                     </DialogPrimitive.Close>
                   </div>
-                  <div className="cart-drawer__body grid gap-6 content-start">
+                  <div className="cart-drawer__body grid gap-6 content-start p-5">
                     <div>
                       <p className="mb-2 font-ui text-xs font-bold uppercase tracking-[0.12em] text-[#59376B]">Collection</p>
                       <div className="grid gap-2">
@@ -292,7 +218,7 @@ function ShopContent() {
                       className="button button--primary w-full justify-center"
                       onClick={() => setMobileFilterOpen(false)}
                     >
-                      Show {sorted.length} Products
+                      Show {sorted.length} Product{sorted.length !== 1 ? 's' : ''}
                     </button>
                   </div>
                 </DialogPrimitive.Content>
@@ -301,11 +227,11 @@ function ShopContent() {
           </div>
 
           <div className="shop-search">
-            <Search size={16} strokeWidth={1.4} aria-hidden="true" />
+            <Search size={15} strokeWidth={1.4} aria-hidden="true" />
             <input
               type="search"
               className="input"
-              placeholder="Search by name or concern…"
+              placeholder="Search formulations…"
               aria-label="Search products"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
@@ -330,19 +256,16 @@ function ShopContent() {
         </div>
       </div>
 
-      {/* Active Filter Chips Bar */}
+      {/* Active Filter Bar */}
       {hasActiveFilters && (
-        <div className="border-b border-[rgba(36,33,38,0.12)] bg-[#F1EAE1]/55 py-2.5">
+        <div className="border-b border-[rgba(36,33,38,0.08)] bg-[#F1EAE1]/40 py-2.5">
           <div className="container flex flex-wrap items-center justify-between gap-2 text-xs">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="font-ui text-[0.625rem] font-bold uppercase tracking-[0.12em] text-[#5E5661]">
-                Active:
-              </span>
               {category !== 'all' && (
                 <button
                   type="button"
                   onClick={() => selectCategory('all')}
-                  className="inline-flex items-center gap-1 border border-[rgba(36,33,38,0.22)] bg-[#FAF8F4] px-2.5 py-1 font-ui text-[0.65rem] uppercase tracking-[0.08em] text-[#242126]"
+                  className="inline-flex items-center gap-1 border border-[rgba(36,33,38,0.18)] bg-[#FAF8F4] px-2.5 py-1 font-ui text-[0.65rem] uppercase tracking-[0.08em] text-[#242126]"
                 >
                   {categoryLabel} <X size={11} aria-hidden="true" />
                 </button>
@@ -351,7 +274,7 @@ function ShopContent() {
                 <button
                   type="button"
                   onClick={() => setQuery('')}
-                  className="inline-flex items-center gap-1 border border-[rgba(36,33,38,0.22)] bg-[#FAF8F4] px-2.5 py-1 font-ui text-[0.65rem] uppercase tracking-[0.08em] text-[#242126]"
+                  className="inline-flex items-center gap-1 border border-[rgba(36,33,38,0.18)] bg-[#FAF8F4] px-2.5 py-1 font-ui text-[0.65rem] uppercase tracking-[0.08em] text-[#242126]"
                 >
                   “{query.trim()}” <X size={11} aria-hidden="true" />
                 </button>
@@ -360,7 +283,7 @@ function ShopContent() {
                 <button
                   type="button"
                   onClick={() => setSort('default')}
-                  className="inline-flex items-center gap-1 border border-[rgba(36,33,38,0.22)] bg-[#FAF8F4] px-2.5 py-1 font-ui text-[0.65rem] uppercase tracking-[0.08em] text-[#242126]"
+                  className="inline-flex items-center gap-1 border border-[rgba(36,33,38,0.18)] bg-[#FAF8F4] px-2.5 py-1 font-ui text-[0.65rem] uppercase tracking-[0.08em] text-[#242126]"
                 >
                   {SORT_LABELS[sort] ?? sort} <X size={11} aria-hidden="true" />
                 </button>
@@ -369,20 +292,20 @@ function ShopContent() {
             <button
               type="button"
               onClick={clearAllFilters}
-              className="text-link !text-[0.6875rem]"
+              className="text-link !text-[0.6875rem] !min-h-0"
             >
-              Clear all filters
+              Reset
             </button>
           </div>
         </div>
       )}
 
-      <section className="container pb-16" aria-label="Product collection">
-        <div className="shop-count-row">
+      <section className="container pb-20 pt-8" aria-label="Product collection">
+        <div className="mb-8 flex items-center justify-between text-xs uppercase tracking-[0.1em] text-[#5E5661]">
           <span>
             {sorted.length} product{sorted.length !== 1 ? 's' : ''}
           </span>
-          <strong>{categoryLabel}</strong>
+          <span className="font-semibold text-[#242126]">{categoryLabel}</span>
         </div>
 
         {sorted.length === 0 ? (
@@ -394,20 +317,10 @@ function ShopContent() {
             </button>
           </div>
         ) : (
-          <div className="shop-grid">
-            {sorted.map((product) => {
-              const study = getProductStudy(product.id);
-              return (
-                <div
-                  key={product.id}
-                  className={`shop-card ${sorted.length === 1 ? 'shop-card--single' : ''}`}
-                  data-accent={product.id}
-                  style={{ '--row-accent': study.accentHex } as CSSProperties}
-                >
-                  <ProductCard product={product} />
-                </div>
-              );
-            })}
+          <div className="grid grid-cols-1 gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
+            {sorted.map((product) => (
+              <ProductCard key={product.id} product={product} />
+            ))}
           </div>
         )}
       </section>

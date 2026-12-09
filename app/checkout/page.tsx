@@ -158,9 +158,6 @@ export default function CheckoutPage() {
                           sizes="48px"
                           className="object-cover"
                         />
-                        <span className="absolute bottom-0.5 right-0.5 h-5 w-4 bg-[#FAF8F4]/92 p-[1px]">
-                          <Image src={media.cutout} alt="" fill sizes="18px" className="object-contain" />
-                        </span>
                       </div>
                       <div>
                         <span className="checkout-summary__name">{product.displayName}</span>

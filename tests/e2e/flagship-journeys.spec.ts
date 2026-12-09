@@ -11,7 +11,6 @@ test.describe('Flagship creative & commerce journeys', () => {
     await page.waitForLoadState('networkidle');
     await page.waitForTimeout(1300);
 
-    // Scroll once to trigger all scroll animations and lazy images
     const totalH = await page.evaluate(() => document.body.scrollHeight);
     for (let y = 0; y <= totalH; y += 650) {
       await page.evaluate((pos) => window.scrollTo(0, pos), y);
@@ -40,57 +39,58 @@ test.describe('Flagship creative & commerce journeys', () => {
     expect(state.broken, `broken images: ${state.broken.join(', ')}`).toHaveLength(0);
   });
 
-  test('interactive product exhibition switches studies by click and keyboard', async ({ page }) => {
+  test('homepage collection carousel filters smoothly and About page presents transparency records', async ({ page }) => {
     await page.goto('/');
     await page.waitForLoadState('networkidle');
-    await page.locator('#product-discovery').scrollIntoViewIfNeeded();
 
-    const p001Tab = page.locator('#discovery-tab-P001');
-    const p003Tab = page.locator('#discovery-tab-P003');
+    const carousel = page.locator('#product-carousel');
+    await carousel.scrollIntoViewIfNeeded();
+    await expect(carousel.locator('[data-product-card]')).toHaveCount(5);
 
-    await expect(p001Tab).toHaveAttribute('aria-selected', 'true');
-    await p003Tab.click();
-    await expect(p003Tab).toHaveAttribute('aria-selected', 'true');
-    await expect(page.locator('#discovery-panel h3')).toContainText('Anti Acne Cream / Gel');
+    await carousel.getByRole('button', { name: 'Face Care' }).click();
+    await expect(carousel.locator('[data-product-card]')).toHaveCount(4);
 
-    // Keyboard arrow navigation
-    await p003Tab.press('ArrowDown');
-    await expect(page.locator('#discovery-tab-P004')).toHaveAttribute('aria-selected', 'true');
-    await expect(page.locator('#discovery-panel h3')).toContainText('Spot Reducer Face Lotion');
+    await carousel.getByRole('button', { name: 'Hair Care' }).click();
+    await expect(carousel.locator('[data-product-card]')).toHaveCount(1);
+
+    await carousel.getByRole('button', { name: 'All', exact: true }).click();
+    await expect(carousel.locator('[data-product-card]')).toHaveCount(5);
+
+    await page.goto('/about');
+    await page.waitForLoadState('networkidle');
+    await expect(page.locator('#photography')).toContainText('P005');
+    await page.getByRole('button', { name: /Open Wholesale Enquiry/i }).click();
+    await expect(page.getByRole('dialog')).toContainText('Wholesale demonstration');
+    await page.keyboard.press('Escape');
   });
 
   test('complete shopping journey preserves cart across navigation and completes demo checkout', async ({ page }) => {
     await page.goto('/shop');
     await page.waitForLoadState('networkidle');
 
-    // Filter by Face Care and verify
     await page.getByRole('button', { name: 'Face Care' }).click();
     await expect(page.locator('[data-product-card]')).toHaveCount(4);
 
-    // Add first product to bag
-    await page.locator('[data-product-card="P001"] button:has-text("Add")').click();
+    await page.locator('[data-product-card="P001"] button:has-text("Add to Bag")').click();
     await expect(page.locator('.bag-count')).toHaveText('1');
 
-    // Navigate to PDP & verify gallery plates + tabs + cart persistence across reload
     await page.goto('/product/daisy-organic-anti-pimple-cream');
     await page.waitForLoadState('networkidle');
     await expect(page.locator('.bag-count')).toHaveText('1');
 
-    // Switch gallery plate to Pack Form Cutout + verify Ingredients & Lightbox
-    await page.locator('.gallery-thumb').nth(1).click();
-    await expect(page.locator('.gallery-label')).toContainText('02 · Pack Form');
+    await page.locator('[aria-label="Product gallery views"] button').nth(1).click();
+    await expect(page.locator('.gallery-label')).toContainText('Texture (2/3)');
 
     await page.getByRole('button', { name: /Open fullscreen product gallery/i }).click();
     await expect(page.getByRole('dialog')).toBeVisible();
     await page.keyboard.press('ArrowRight');
-    await expect(page.getByRole('dialog')).toContainText('03 · Texture Zoom');
+    await expect(page.getByRole('dialog')).toContainText('Editorial (3/3)');
     await page.keyboard.press('Escape');
     await expect(page.getByRole('dialog')).toBeHidden();
 
     await page.getByRole('tab', { name: 'Ingredients' }).click();
     await expect(page.getByText('clary sage')).toBeVisible();
 
-    // Proceed to Checkout and complete simulated order
     await page.goto('/checkout');
     await page.waitForLoadState('networkidle');
     await expect(page.locator('.checkout-summary')).toContainText('Anti Pimple Cream');
@@ -117,7 +117,7 @@ test.describe('Flagship creative & commerce journeys', () => {
       await document.fonts.ready;
       const h1 = document.querySelector('#hero-section h1');
       const heroImgs = Array.from(document.querySelectorAll('#hero-section img')).filter(
-        (img) => getComputedStyle(img).display !== 'none'
+        (img) => getComputedStyle(img).display !== 'none',
       ) as HTMLImageElement[];
       const heroImg = heroImgs[0] ?? null;
       const loadedFamilies = Array.from(document.fonts)
@@ -149,22 +149,16 @@ test.describe('Flagship creative & commerce journeys', () => {
     await expect(page.getByRole('dialog')).toBeHidden();
   });
 
-  test('product carousel, lookbook hotspots, wishlist, compare, search, mega-menu, and recently viewed work cleanly', async ({ page, isMobile }) => {
+  test('product carousel, wishlist, compare, search, mega-menu, and recently viewed work cleanly', async ({ page, isMobile }) => {
     await page.goto('/');
     await page.waitForLoadState('networkidle');
 
-    // Carousel navigation
-    const nextBtn = page.locator('#product-carousel button[aria-label="Next products"]');
-    await nextBtn.click();
-    await page.locator('.carousel-track').focus();
-    await page.keyboard.press('ArrowLeft');
-
-    // Shop-the-Look hotspot selection
-    await page.locator('#lookbook button[aria-label*="Spot Reducer"]').click();
-    await expect(page.locator('#lookbook-card')).toContainText('Spot Reducer Face Lotion');
-
-    // Mega menu on desktop
     if (!isMobile) {
+      const nextBtn = page.locator('#product-carousel button[aria-label="Next products"]');
+      await nextBtn.click();
+      await page.locator('.carousel-track').focus();
+      await page.keyboard.press('ArrowLeft');
+
       const shopTrigger = page.locator('button.primary-nav__mega-trigger');
       await shopTrigger.click();
       await expect(page.locator('#desktop-mega-menu')).toBeVisible();
@@ -172,7 +166,6 @@ test.describe('Flagship creative & commerce journeys', () => {
       await expect(page.locator('#desktop-mega-menu')).toBeHidden();
     }
 
-    // Visual search overlay
     await page.getByRole('button', { name: /Search products/i }).click();
     await expect(page.locator('.search-panel')).toBeVisible();
     await page.getByPlaceholder(/Search creams/i).fill('shampoo');
@@ -180,24 +173,27 @@ test.describe('Flagship creative & commerce journeys', () => {
     await page.keyboard.press('Escape');
     await expect(page.locator('.search-panel')).toBeHidden();
 
-    // Wishlist & Comparison from Shop
+    // Wishlist from Shop card
     await page.goto('/shop');
     await page.waitForLoadState('networkidle');
     await page.locator('[data-product-card="P001"] button[aria-label*="wishlist" i]').click();
-    await page.locator('[data-product-card="P001"] button[aria-label*="Compare" i]').click();
-    await page.locator('[data-product-card="P003"] button[aria-label*="Compare" i]').click();
-
     await page.getByRole('button', { name: /Open wishlist, 1 saved/i }).click();
     await expect(page.getByRole('dialog', { name: /Your Wishlist/i })).toContainText('Anti Pimple Cream');
     await page.keyboard.press('Escape');
+
+    // Compare via PDP secondary action + verify conflict note & Recently Viewed
+    await page.goto('/product/daisy-organic-anti-pimple-cream');
+    await page.waitForLoadState('networkidle');
+    await page.getByRole('button', { name: /Compare specifications/i }).click();
+
+    await page.goto('/product/daisy-organic-anti-acne-cream');
+    await page.waitForLoadState('networkidle');
+    await page.getByRole('button', { name: /Compare specifications/i }).click();
 
     await page.getByRole('button', { name: /^Compare$/i }).click();
     await expect(page.getByRole('dialog')).toContainText('Conflict: Cream vs Gel');
     await page.keyboard.press('Escape');
 
-    // Verify Recently Viewed populates after visiting a PDP
-    await page.goto('/product/daisy-organic-anti-pimple-cream');
-    await page.waitForLoadState('networkidle');
     await page.goto('/shop');
     await page.waitForLoadState('networkidle');
     await expect(page.locator('#recently-viewed-heading')).toBeVisible();

@@ -1,10 +1,10 @@
 {
-  "version": "3.0.0",
+  "version": "3.1.0",
   "generated": "2026-12-09",
-  "project": "Daisy Organic Product-First Transformation V2",
-  "phase": "Product-First & Advanced UI Refinement",
-  "status": "unbranded-form-and-texture-media-architecture",
-  "notes": "TradeIndia supplier imagery (tiimg.tistatic.com) remains unreachable (ERR_SSL_PROTOCOL_ERROR) and unlicensed. Each product directory (/assets/products/p001..p005/) stores standardized primary.webp, thumb.webp, cutout.webp (unbranded architectural silhouette with zero fake Daisy logo/labels), detail.webp (macro texture zoom), and campaign.webp. Official studio packshots require owner authorization.",
+  "project": "Daisy Organic V3 — Minimal Luxury Storefront",
+  "phase": "Minimal Luxury & Verified Media Registry",
+  "status": "campaign-and-formulation-led-pending-authorized-packshots",
+  "notes": "Google/Bing search index thumbnails confirmed genuine packaging appearance for all five products (P001-P005) on 2026-12-09. Direct supplier CDN (tiimg.tistatic.com) remains blocked by ERR_SSL_PROTOCOL_ERROR and unlicensed; unlicensed low-resolution thumbnails are excluded from storefront commerce views. Customer-facing views render clean studio formulation/botanical photography pending owner-provided high-res authorized packshots.",
   "assets": [
     {
       "id": "A01",

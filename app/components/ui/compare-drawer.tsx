@@ -126,11 +126,8 @@ export function CompareDrawer() {
                         return (
                           <th key={product.id} className="min-w-[12rem] px-3 pb-4 pt-1 align-top font-normal">
                             <div className="flex items-center justify-between gap-2 pb-2">
-                              <span
-                                className="px-2 py-0.5 text-[0.625rem] font-bold uppercase tracking-[0.12em] text-[#FAF8F4]"
-                                style={{ backgroundColor: media.accentHex }}
-                              >
-                                {product.id}
+                              <span className="text-[0.625rem] font-semibold uppercase tracking-[0.12em] text-[#5E5661]">
+                                {product.category === 'face-treatment' ? 'Face Care' : 'Hair Care'}
                               </span>
                               <button
                                 type="button"
@@ -146,7 +143,7 @@ export function CompareDrawer() {
                               onClick={closeCompare}
                               className="group block"
                             >
-                              <div className="relative mb-2.5 aspect-[4/3] w-full overflow-hidden border border-[rgba(36,33,38,0.14)] bg-[#F1EAE1]">
+                              <div className="relative mb-2.5 aspect-[4/3] w-full overflow-hidden border border-[rgba(36,33,38,0.12)] bg-[#F1EAE1]">
                                 <Image
                                   src={media.primary}
                                   alt={media.alt}
@@ -154,15 +151,6 @@ export function CompareDrawer() {
                                   sizes="220px"
                                   className="object-cover transition-transform duration-500 group-hover:scale-105"
                                 />
-                                <span className="absolute bottom-1.5 right-1.5 h-10 w-8 border border-[rgba(36,33,38,0.14)] bg-[#FAF8F4]/90 p-0.5">
-                                  <Image
-                                    src={media.cutout}
-                                    alt=""
-                                    fill
-                                    sizes="36px"
-                                    className="object-contain"
-                                  />
-                                </span>
                               </div>
                               <span className="block font-display text-lg font-medium leading-tight text-[#242126] group-hover:text-[#59376B]">
                                 {product.displayName}

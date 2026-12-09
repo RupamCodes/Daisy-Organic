@@ -21,10 +21,10 @@ export function Footer() {
     const ctx = gsap.context(() => {
       gsap.fromTo(
         wordmark.querySelector('span'),
-        { yPercent: 28 },
+        { yPercent: 26 },
         {
           yPercent: 0,
-          duration: 0.85,
+          duration: 0.9,
           ease: 'power3.out',
           clearProps: 'transform',
           scrollTrigger: {
@@ -52,23 +52,22 @@ export function Footer() {
         <nav className="site-footer__nav" aria-label="Footer">
           <div className="footer-col">
             <span className="label">Collection</span>
-            <Link href="/shop">All products</Link>
-            <Link href="/shop?category=face-treatment">Face care</Link>
-            <Link href="/shop?category=hair-care">Hair care</Link>
+            <Link href="/shop">Shop All</Link>
+            <Link href="/shop?category=face-treatment">Face Care</Link>
+            <Link href="/shop?category=hair-care">Hair Care</Link>
           </div>
           <div className="footer-col">
-            <span className="label">The house</span>
-            <Link href="/#product-discovery">Exhibition</Link>
-            <Link href="/#practice">Editorial</Link>
-            <Link href="/#provenance">Provenance</Link>
-            <Link href="/#wholesale">Wholesale</Link>
+            <span className="label">Information</span>
+            <Link href="/about">About This Demo</Link>
+            <Link href="/about#photography">Photography &amp; Rights</Link>
+            <Link href="/about#wholesale">Wholesale Enquiry</Link>
           </div>
           <div className="footer-col">
             <span className="label">Demonstration</span>
-            <Link href="/cart">Shopping bag</Link>
-            <Link href="/checkout">Demo checkout</Link>
+            <Link href="/cart">Shopping Bag</Link>
+            <Link href="/checkout">Demo Checkout</Link>
             <p>
-              No contact channel is active. No orders, payments or customer information are collected.
+              Private demonstration only. No genuine orders, payments, or customer data are collected.
             </p>
           </div>
         </nav>
@@ -81,13 +80,12 @@ export function Footer() {
       <div className="site-footer__legal">
         <p>
           Independent, unofficial concept study. Not affiliated with or authorized by Rupnagar Organics
-          or Daisy Organic. The DAISY name and any related marks belong to their respective owners.
-          Product information is unverified; authentic packshots remain pending authorization. No products
-          are offered for sale and no genuine order or payment can be placed.
+          or Daisy Organic. Product details are unverified; authorized packshots remain pending owner
+          permission. Pricing is synthetic demonstration data.
         </p>
         <div className="legal-meta">
           <span>Concept direction · 2026</span>
-          <span>Five formulations · one everyday practice</span>
+          <span>Five formulations · Everyday care</span>
         </div>
       </div>
     </footer>

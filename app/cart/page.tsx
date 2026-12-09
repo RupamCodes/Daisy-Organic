@@ -79,9 +79,6 @@ export default function CartPage() {
                         sizes="96px"
                         className="object-cover"
                       />
-                      <span className="absolute bottom-1 right-1 h-7 w-5 bg-[#FAF8F4]/92 p-[1px]">
-                        <Image src={media.cutout} alt="" fill sizes="24px" className="object-contain" />
-                      </span>
                     </Link>
                     <div className="cart-line__body">
                       <span className="cart-line__name">

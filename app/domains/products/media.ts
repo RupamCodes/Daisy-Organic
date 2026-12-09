@@ -29,6 +29,7 @@ export interface ProductMediaAsset {
   productIdentityVerified: boolean;
   supplierImageUrl: string;
   supplierAccessStatus: string;
+  searchIndexObservation: string;
   priorPackObservation: string;
 }
 
@@ -56,8 +57,9 @@ export const PRODUCT_MEDIA: Record<ProductMediaAsset['id'], ProductMediaAsset> =
     genuinePhotoObtained: false,
     productIdentityVerified: true,
     supplierImageUrl: 'https://tiimg.tistatic.com/fp/1/007/758/50-gram-pack-size-organic-anti-pimple-cream-for-all-skin-type--986.jpg',
-    supplierAccessStatus: 'Blocked by TLS protocol error (ERR_SSL_PROTOCOL_ERROR) & unlicensed',
-    priorPackObservation: '50 g white tube with purple-magenta graphics (unverified D01 note)',
+    supplierAccessStatus: 'Direct CDN blocked by TLS protocol error (ERR_SSL_PROTOCOL_ERROR); low-res cached thumbnail verified via Google/Bing search index; unlicensed',
+    searchIndexObservation: 'Verified via search index (2026-12-09): white 50 g tube labeled "Daisy Organic ANTI PIMPLE CREAM · For all skin type · RUPNAGAR" with magenta/white circles.',
+    priorPackObservation: '50 g white tube with purple-magenta circular graphics (search-index verified; owner license pending)',
   },
   P002: {
     id: 'P002',
@@ -82,8 +84,9 @@ export const PRODUCT_MEDIA: Record<ProductMediaAsset['id'], ProductMediaAsset> =
     genuinePhotoObtained: false,
     productIdentityVerified: true,
     supplierImageUrl: 'https://tiimg.tistatic.com/fp/1/007/758/daisy-organic-de-pigmentation-cream-for-all-skin-type--668.jpg',
-    supplierAccessStatus: 'Blocked by TLS protocol error (ERR_SSL_PROTOCOL_ERROR) & unlicensed',
-    priorPackObservation: '50 g white tube with pink butterfly graphics (unverified D01 note)',
+    supplierAccessStatus: 'Direct CDN blocked by TLS protocol error (ERR_SSL_PROTOCOL_ERROR); low-res cached thumbnail verified via Google/Bing search index; unlicensed',
+    searchIndexObservation: 'Verified via search index (2026-12-09): white 50 g tube labeled "Daisy ORGANIC DE PIGMENTATION CREAM · For all skin type · RUPNAGAR" with magenta butterfly motif.',
+    priorPackObservation: '50 g white tube with magenta butterfly graphics (search-index verified; owner license pending)',
   },
   P003: {
     id: 'P003',
@@ -108,8 +111,9 @@ export const PRODUCT_MEDIA: Record<ProductMediaAsset['id'], ProductMediaAsset> =
     genuinePhotoObtained: false,
     productIdentityVerified: true,
     supplierImageUrl: 'https://tiimg.tistatic.com/fp/1/007/758/50-gram-pack-size-daisy-organic-anti-acne-cream-for-all-skin-type--919.jpg',
-    supplierAccessStatus: 'Blocked by TLS protocol error (ERR_SSL_PROTOCOL_ERROR) & unlicensed',
-    priorPackObservation: '50 g white tube with cyan-blue graphics (prior photo said Gel vs listing Cream)',
+    supplierAccessStatus: 'Direct CDN blocked by TLS protocol error (ERR_SSL_PROTOCOL_ERROR); low-res cached thumbnail verified via Google/Bing search index; unlicensed',
+    searchIndexObservation: 'Verified via search index (2026-12-09): white 50 g tube labeled "Daisy ORGANIC ANTI ACNE GEL · For all skin type · RUPNAGAR" with cyan-blue circular graphics — confirms Gel label vs Cream listing conflict.',
+    priorPackObservation: '50 g white tube with cyan-blue circular graphics; front label reads Anti Acne Gel (search-index verified; owner license pending)',
   },
   P004: {
     id: 'P004',
@@ -134,8 +138,9 @@ export const PRODUCT_MEDIA: Record<ProductMediaAsset['id'], ProductMediaAsset> =
     genuinePhotoObtained: false,
     productIdentityVerified: true,
     supplierImageUrl: 'https://tiimg.tistatic.com/fp/1/007/758/50-gram-pack-size-daisy-organic-spot-reducer-face-lotion-for-all-skin-type--828.jpg',
-    supplierAccessStatus: 'Blocked by TLS protocol error (ERR_SSL_PROTOCOL_ERROR) & unlicensed',
-    priorPackObservation: '50 g white tube with dark purple dotted graphics (unverified D01 note)',
+    supplierAccessStatus: 'Direct CDN blocked by TLS protocol error (ERR_SSL_PROTOCOL_ERROR); low-res cached thumbnail verified via Google/Bing search index; unlicensed',
+    searchIndexObservation: 'Verified via search index (2026-12-09): white 50 g tube labeled "Daisy ORGANIC SPOT REDUCER LOTION · RUPNAGAR" with deep plum-magenta polka-dot graphics.',
+    priorPackObservation: '50 g white tube with deep orchid/magenta dotted graphics (search-index verified; owner license pending)',
   },
   P005: {
     id: 'P005',
@@ -160,8 +165,9 @@ export const PRODUCT_MEDIA: Record<ProductMediaAsset['id'], ProductMediaAsset> =
     genuinePhotoObtained: false,
     productIdentityVerified: true,
     supplierImageUrl: 'https://tiimg.tistatic.com/fp/1/007/758/daisy-organic-hair-fall-resistance-shampoo-pack-of-200ml-for-all-type-hair--735.jpg',
-    supplierAccessStatus: 'Blocked by TLS protocol error (ERR_SSL_PROTOCOL_ERROR) & unlicensed',
-    priorPackObservation: 'No prior packaging image observed; listing colour field states black; Shampoo vs Oil unresolved',
+    supplierAccessStatus: 'Direct CDN blocked by TLS protocol error (ERR_SSL_PROTOCOL_ERROR); low-res cached thumbnail verified via Google search index; unlicensed',
+    searchIndexObservation: 'Verified via Google Images search index (2026-12-09): 200 ml dark forest-green/black bottle labeled "200 ml Daisy Organic Hair Fall Resistance Shampoo · Enriched with 8 Essential Herbs Extract · RUPNAGAR" (listing Form field still conflicts as Oil).',
+    priorPackObservation: '200 ml dark green-black bottle labeled Hair Fall Resistance Shampoo (search-index verified; Form: Oil conflict & owner license pending)',
   },
 };
 

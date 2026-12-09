@@ -123,9 +123,6 @@ export function CartDrawer({ open, onOpenChange, showAddToast }: {
                         sizes="72px"
                         className="object-cover"
                       />
-                      <span className="absolute bottom-0.5 right-0.5 h-6 w-4 bg-[#FAF8F4]/92 p-[1px]">
-                        <Image src={media.cutout} alt="" fill sizes="20px" className="object-contain" />
-                      </span>
                     </Link>
                     <div className="line-item__body">
                       <span className="line-item__name">
