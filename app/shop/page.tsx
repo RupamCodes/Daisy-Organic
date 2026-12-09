@@ -110,7 +110,7 @@ function ShopContent() {
             </div>
 
             <p className="max-w-[40ch] text-sm leading-relaxed text-[#5E5661]">
-              Four everyday face care items and one hair wash essential shown with pastel texture studies while official packshots await owner authorization.
+              Four daily face care treatments and one 200 ml hair wash — presenting verified P001–P002 supplier packshots, P003 AI studio gel reference, and disclosed AI packaging concepts.
             </p>
           </Reveal>
         </div>

@@ -7,6 +7,7 @@ import { ArrowRight } from 'lucide-react';
 import { useEffect, useRef } from 'react';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { STOREFRONT_CAMPAIGN_MEDIA } from '@/domains/products/media';
 import { Reveal } from '@/components/animation/reveal';
 import { DaisyFlowerMark } from '@/components/ui/joyful-botanicals';
 
@@ -16,14 +17,14 @@ const COLLECTIONS = [
   {
     id: 'face-care',
     title: 'Face Care',
-    meta: '4 essentials · 50 g',
+    meta: '4 verified SKUs · 50 g + concept lineup',
     description:
-      'Daily face creams and spot lotion shaped around soft textures and bright routines.',
+      'Daily face creams, acne gel study, and spot lotion displayed alongside the broader pastel range direction.',
     navLabel: 'Explore Face Care',
     navHref: '/shop?category=face-treatment',
-    desktopImage: '/assets/collections/face-care-v4-desktop.webp',
-    mobileImage: '/assets/collections/face-care-v4-mobile.webp',
-    alt: 'Luminous pearl cream ribbon and rose quartz on warm blush stone',
+    desktopImage: STOREFRONT_CAMPAIGN_MEDIA.collections.faceCareDesktop,
+    mobileImage: STOREFRONT_CAMPAIGN_MEDIA.collections.faceCareMobile,
+    alt: STOREFRONT_CAMPAIGN_MEDIA.collections.faceCareAlt,
     bgHex: '#FBF0F4',
     accentHex: '#A83978',
     daisyVariant: 'pink' as const,
@@ -31,14 +32,14 @@ const COLLECTIONS = [
   {
     id: 'hair-care',
     title: 'Hair Care',
-    meta: '1 essential · 200 ml',
+    meta: '1 active SKU · 200 ml + conditioner concept',
     description:
-      'Daily hair cleansing care framed in airy micro-bubbles and sunny Fresh Sage tones.',
+      'Hair Fall Resistance Shampoo reimagined in botanical Fresh Sage tones (AI packaging concept with companion study).',
     navLabel: 'Explore Hair Care',
     navHref: '/shop?category=hair-care',
-    desktopImage: '/assets/collections/hair-care-v4-desktop.webp',
-    mobileImage: '/assets/collections/hair-care-v4-mobile.webp',
-    alt: 'Sunlight catching glossy silky dark hair with airy water and lather bubbles on Fresh Sage backdrop',
+    desktopImage: STOREFRONT_CAMPAIGN_MEDIA.collections.hairCareDesktop,
+    mobileImage: STOREFRONT_CAMPAIGN_MEDIA.collections.hairCareMobile,
+    alt: STOREFRONT_CAMPAIGN_MEDIA.collections.hairCareAlt,
     bgHex: '#EEF5E6',
     accentHex: '#435B3A',
     daisyVariant: 'sage' as const,
@@ -91,7 +92,7 @@ export function CollectionDiscoverySection() {
             </h2>
           </div>
           <p className="max-w-[36ch] justify-self-start lg:justify-self-end text-sm text-[#5E5661]">
-            Two focused routines organized cleanly by how you use them each day.
+            Product-led pastel lineups separating active Rupnagar listings from exploratory concept companions.
           </p>
         </Reveal>
 
@@ -113,13 +114,15 @@ export function CollectionDiscoverySection() {
                     src={collection.desktopImage}
                     alt={collection.alt}
                     fill
-                    sizes="(max-width: 1024px) 100vw, 54vw"
+                    loading="eager"
+                    sizes="(max-width: 1024px) 100vw, 48vw"
                     className="hidden lg:block object-cover transition-transform duration-700 ease-out group-hover:scale-105"
                   />
                   <Image
                     src={collection.mobileImage}
                     alt={collection.alt}
                     fill
+                    loading="eager"
                     sizes="100vw"
                     className="lg:hidden object-cover transition-transform duration-700 ease-out group-hover:scale-105"
                   />

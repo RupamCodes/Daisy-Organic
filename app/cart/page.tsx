@@ -6,7 +6,7 @@ import { Trash2, ArrowLeft } from 'lucide-react';
 import type { CSSProperties } from 'react';
 import { useCart } from '@/domains/commerce/provider';
 import { getAllProducts } from '@/domains/products/adapter';
-import { getProductMedia } from '@/domains/products/media';
+import { getProductMedia, STOREFRONT_CAMPAIGN_MEDIA } from '@/domains/products/media';
 import { getProductStudy } from '@/domains/products/presentation';
 import { RecentlyViewedSection } from '@/components/sections/recently-viewed-section';
 import { BotanicalStem } from '@/components/ui/botanical-ornament';
@@ -32,10 +32,10 @@ export default function CartPage() {
                 Shop the collection
               </Link>
             </div>
-            <div className="relative hidden aspect-[4/3] overflow-hidden rounded-[24px] bg-[#E8D9F4]/40 md:block">
+            <div className="relative hidden aspect-[5/3] overflow-hidden rounded-[24px] bg-[#E8D9F4]/40 md:block">
               <Image
-                src="/assets/campaigns/concept-tiles-v4.webp"
-                alt="Pastel ceramic studio composition with light skincare swatches"
+                src={STOREFRONT_CAMPAIGN_MEDIA.collections.faceCareDesktop}
+                alt={STOREFRONT_CAMPAIGN_MEDIA.collections.faceCareAlt}
                 fill
                 sizes="45vw"
                 className="object-cover"
@@ -87,7 +87,7 @@ export default function CartPage() {
                         </Link>
                       </span>
                       <span className="cart-line__meta">{product.packSize.value} {product.packSize.unit} · {product.format.listed}</span>
-                      <span className="cart-line__status">Synthetic demo price · Packshot pending authorization</span>
+                      <span className="cart-line__status">Synthetic demo price · {media.visualOriginBadge}</span>
                     </div>
                     <div className="cart-line__controls">
                       <span className="cart-line__price">{formatPriceMinor(product.price.amountMinor * item.quantity)}</span>

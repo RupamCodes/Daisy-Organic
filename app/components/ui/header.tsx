@@ -22,7 +22,7 @@ import { useCompare } from '@/domains/commerce/compare-provider';
 import { useRecentlyViewed } from '@/domains/commerce/recently-viewed-provider';
 import { useCartDrawerCtx } from '@/components/providers/cart-drawer-context';
 import { getAllProducts, getProductByID, searchProducts, type ProductID } from '@/domains/products/adapter';
-import { getProductMedia } from '@/domains/products/media';
+import { getProductMedia, STOREFRONT_CAMPAIGN_MEDIA } from '@/domains/products/media';
 import { getProductStudy } from '@/domains/products/presentation';
 import { formatPriceMinor } from '@/lib/utils';
 
@@ -41,23 +41,23 @@ const COLLECTION_PREVIEWS = {
     eyebrow: 'Full Collection · 5 Essentials',
     title: 'Everyday Care, In Full Bloom',
     subtitle: 'Four 50 g face care essentials and one 200 ml hair wash essential.',
-    image: '/assets/hero/hero-v4-desktop.webp',
+    image: STOREFRONT_CAMPAIGN_MEDIA.hero.desktop,
     href: '/shop',
     cta: 'Shop All Products',
   },
   'face-treatment': {
     eyebrow: 'Face Care · 4 Essentials',
     title: 'Daily Face Routines',
-    subtitle: 'Creams and face lotion in calm, cheerful everyday routines.',
-    image: '/assets/collections/face-care-v4-desktop.webp',
+    subtitle: 'Verified creams, acne gel study, and spot lotion in calm everyday routines.',
+    image: STOREFRONT_CAMPAIGN_MEDIA.collections.faceCareDesktop,
     href: '/shop?category=face-treatment',
     cta: 'Explore Face Care',
   },
   'hair-care': {
     eyebrow: 'Hair Care · 200 ml',
     title: 'Daily Hair Wash',
-    subtitle: 'Hair Fall Resistance Shampoo framed in sunlit Fresh Sage tones.',
-    image: '/assets/collections/hair-care-v4-desktop.webp',
+    subtitle: 'Hair Fall Resistance Shampoo AI packaging concept in Fresh Sage tones.',
+    image: STOREFRONT_CAMPAIGN_MEDIA.collections.hairCareDesktop,
     href: '/shop?category=hair-care',
     cta: 'Explore Hair Care',
   },
@@ -495,8 +495,8 @@ export function Header() {
                     </div>
                     <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[20px] border border-white/15">
                       <Image
-                        src="/assets/hero/hero-v4-desktop.webp"
-                        alt="Smiling model in warm sunlight applying a dot of face cream"
+                        src={STOREFRONT_CAMPAIGN_MEDIA.hero.mobile}
+                        alt={STOREFRONT_CAMPAIGN_MEDIA.hero.alt}
                         fill
                         sizes="90vw"
                         className="object-cover"

@@ -183,9 +183,7 @@ export function ProductDetailClient({ product }: { product: Product }) {
       title: 'Photography & authorization status',
       content: (
         <div className="space-y-2">
-          <p>
-            Studio formulation imagery is displayed while high-resolution official brand packshots and written licensing remain pending owner provision.
-          </p>
+          <p>{media.supplierAccessStatus}</p>
           <p>
             <Link href="/about#photography" className="text-link !text-xs !min-h-0">
               View full photography &amp; provenance records <ArrowRight size={12} aria-hidden="true" />
@@ -336,6 +334,28 @@ export function ProductDetailClient({ product }: { product: Product }) {
                 </button>
               ))}
             </div>
+
+            {media.authenticOrigin && (
+              <div className="mt-3 flex items-center gap-3.5 rounded-2xl border border-[#242126]/10 bg-[#FAF8F4] p-3 shadow-xs">
+                <div className="relative h-16 w-14 shrink-0 overflow-hidden rounded-lg border border-[#242126]/10 bg-white">
+                  <Image
+                    src={media.authenticOrigin}
+                    alt={media.authenticAlt ?? media.alt}
+                    fill
+                    sizes="64px"
+                    className="object-contain p-1"
+                  />
+                </div>
+                <div className="min-w-0">
+                  <p className="font-ui text-[0.65rem] font-semibold uppercase tracking-[0.1em] text-[#59376B]">
+                    Genuine Supplier Packshot Reference
+                  </p>
+                  <p className="mt-0.5 text-xs leading-snug text-[#5E5661]">
+                    Unedited owner-supplied JPEG ({media.authenticOriginSpec}) used as reference for studio renders above.
+                  </p>
+                </div>
+              </div>
+            )}
           </div>
 
           {/* Right: Editorial Details Column */}

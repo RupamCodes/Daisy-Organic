@@ -8,7 +8,11 @@ import { Reveal } from '@/components/animation/reveal';
 import { Button } from '@/components/ui/button';
 import { Dialog, DialogContent, DialogTrigger } from '@/components/ui/dialog';
 import { getAllProducts } from '@/domains/products/adapter';
-import { PRODUCT_MEDIA } from '@/domains/products/media';
+import {
+  PRODUCT_MEDIA,
+  STOREFRONT_CAMPAIGN_MEDIA,
+  SUPPLIED_ORIGINALS_AUDIT,
+} from '@/domains/products/media';
 import { formatPriceMinor } from '@/lib/utils';
 
 const PROVENANCE_PRINCIPLES = [
@@ -60,12 +64,12 @@ export default function AboutPage() {
 
             <Reveal delay={0.08} className="relative aspect-[16/10] w-full overflow-hidden rounded-[24px] bg-[#E8D9F4]/40">
               <Image
-                src="/assets/campaigns/bloom-campaign-v4-desktop.webp"
-                alt="Pastel ceramic studio composition with light skincare swatches"
+                src={STOREFRONT_CAMPAIGN_MEDIA.hero.desktop}
+                alt={STOREFRONT_CAMPAIGN_MEDIA.hero.alt}
                 fill
                 preload
                 sizes="(max-width: 1024px) 100vw, 42vw"
-                className="object-cover"
+                className="object-cover object-right"
               />
             </Reveal>
           </div>
@@ -108,7 +112,7 @@ export default function AboutPage() {
               </h2>
             </div>
             <p className="text-sm leading-relaxed text-[#5E5661] lg:justify-self-end lg:max-w-[46ch]">
-              Legitimate search-index checks on 2026-12-09 visually confirmed genuine Rupnagar Organics packaging across all five SKUs. Direct CDN access (<code>tiimg.tistatic.com</code>) remains blocked by TLS protocol errors and unlicensed; low-resolution thumbnails are never used in storefront commerce views. Owner-supplied originals dropped into <code>public/assets/products/originals/</code> are supported via <code>scripts/prepare-product-originals.mjs</code>.
+              All 17 image files provided inside <code>public/assets/products/originals/</code> remain untouched and are classified transparently below: genuine raw supplier photos for <strong>P001 &amp; P002</strong>, AI studio renders matching genuine packaging for <strong>P001–P003</strong>, AI packaging concepts for <strong>P004–P005</strong> plus exploratory preview items, and two omitted duplicate/garbled assets.
             </p>
           </Reveal>
 
@@ -150,16 +154,26 @@ export default function AboutPage() {
                       <td className="px-4 py-4">
                         <span className="inline-flex items-center gap-1.5 text-[0.6875rem] font-medium text-[#242126]">
                           <FileText size={12} className="text-[#59376B]" aria-hidden="true" />
-                          Studio formulation &amp; botanical plate
+                          {media.visualOriginBadge}
                         </span>
                         <span className="mt-1 block text-[0.625rem] uppercase tracking-[0.08em] text-[#5E5661]">
                           {media.mediaClassification}
                         </span>
                       </td>
                       <td className="px-4 py-4">
-                        <span className="inline-flex items-center gap-1.5 font-semibold text-[#8A5A18]">
-                          <AlertTriangle size={13} aria-hidden="true" />
-                          Owner-supplied file &amp; licence required
+                        <span
+                          className={`inline-flex items-center gap-1.5 font-semibold ${
+                            media.genuinePhotoObtained ? 'text-[#435B3A]' : 'text-[#8A5A18]'
+                          }`}
+                        >
+                          {media.genuinePhotoObtained ? (
+                            <CheckCircle2 size={13} aria-hidden="true" />
+                          ) : (
+                            <AlertTriangle size={13} aria-hidden="true" />
+                          )}
+                          {media.genuinePhotoObtained
+                            ? 'Raw packshot integrated (license confirmation pending)'
+                            : 'AI studio / concept visual integrated'}
                         </span>
                         <span className="mt-1 block text-[0.6875rem] text-[#5E5661]">
                           {media.supplierAccessStatus}
@@ -168,6 +182,35 @@ export default function AboutPage() {
                     </tr>
                   );
                 })}
+              </tbody>
+            </table>
+          </div>
+
+          {/* Complete 17-File Owner-Supplied Originals Inventory */}
+          <div className="mt-10 overflow-x-auto border border-[rgba(36,33,38,0.14)] bg-[#FAF8F4]">
+            <div className="border-b border-[rgba(36,33,38,0.14)] bg-[#E8D9F4]/35 px-4 py-3">
+              <h3 className="font-display text-lg text-[#242126]">
+                Supplied Source Folder Inventory (17 Files Preserved Untouched)
+              </h3>
+            </div>
+            <table className="w-full min-w-[46rem] border-collapse text-left font-ui text-xs text-[#242126]">
+              <thead>
+                <tr className="border-b border-[rgba(36,33,38,0.14)] bg-[#F1EAE1]/60 text-[0.65rem] uppercase tracking-[0.12em] text-[#5E5661]">
+                  <th className="px-4 py-3 font-semibold">Original Filename</th>
+                  <th className="px-4 py-3 font-semibold">Classification</th>
+                  <th className="px-4 py-3 font-semibold">Mapping</th>
+                  <th className="px-4 py-3 font-semibold">Processing &amp; Storefront Usage</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-[rgba(36,33,38,0.1)]">
+                {SUPPLIED_ORIGINALS_AUDIT.map((row) => (
+                  <tr key={row.file} className="align-top">
+                    <td className="px-4 py-3 font-mono text-[0.7rem] text-[#59376B]">{row.file}</td>
+                    <td className="px-4 py-3 font-medium">{row.kind}</td>
+                    <td className="px-4 py-3 text-[#5E5661]">{row.targetSku}</td>
+                    <td className="px-4 py-3 text-[#5E5661] leading-relaxed">{row.disposition}</td>
+                  </tr>
+                ))}
               </tbody>
             </table>
           </div>

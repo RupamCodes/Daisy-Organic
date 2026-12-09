@@ -2178,7 +2178,7 @@ dialog.quickview[open] { animation: dialog-in var(--duration-base) var(--ease-st
   overflow: hidden;
   border-radius: 26px;
   background: var(--accent-soft);
-  aspect-ratio: 4 / 4.6;
+  aspect-ratio: 4 / 5;
   min-height: 28rem;
   border: 1px solid rgba(36, 33, 38, 0.08);
   transition: background-color var(--duration-slow) var(--ease-standard);
@@ -2908,8 +2908,8 @@ dialog.site-dialog[open] { animation: dialog-in var(--duration-base) var(--ease-
 .collection-discovery__head p:last-child { color: var(--text-secondary); font-size: var(--text-body-small); }
 .collection-discovery__grid {
   display: grid;
-  grid-template-columns: 1.15fr 1fr;
-  gap: clamp(1.75rem, 3.5vw, 3rem);
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(1.5rem, 3vw, 2.5rem);
   align-items: stretch;
 }
 .collection-card {
@@ -2935,14 +2935,14 @@ dialog.site-dialog[open] { animation: dialog-in var(--duration-base) var(--ease-
 }
 .collection-card__media {
   position: relative;
-  aspect-ratio: 4 / 3.15;
+  aspect-ratio: 4 / 3.1;
   overflow: hidden;
   background: var(--surface-secondary);
 }
 @media (min-width: 1024px) {
   .collection-card__media {
-    aspect-ratio: auto;
-    height: clamp(21rem, 27vw, 27rem);
+    aspect-ratio: 5 / 3;
+    height: auto;
   }
 }
 .collection-card__pill {
@@ -3506,11 +3506,12 @@ dialog.site-dialog[open] { animation: dialog-in var(--duration-base) var(--ease-
 }
 
 /* V4 Split Cheerful Beauty Flagship Hero */
-.hero-v4 {
+/* Flagship Product-Led Hero (V5 Split Sunlit Stage) */
+.hero-v5 {
   position: relative;
   overflow: clip;
   border-bottom: 1px solid rgba(36, 33, 38, 0.08);
-  background: radial-gradient(circle at 82% 24%, rgba(232, 217, 244, 0.55) 0%, rgba(245, 201, 218, 0.25) 36%, rgba(250, 248, 244, 1) 70%);
+  background: radial-gradient(circle at 82% 24%, rgba(232, 217, 244, 0.42) 0%, rgba(245, 201, 218, 0.2) 38%, rgba(250, 248, 244, 1) 74%);
 }
 .hero-v4__grid {
   display: grid;

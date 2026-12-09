@@ -46,9 +46,9 @@ const PRODUCT_CATALOGUE_DATA = {
     packaging: { colorField: 'white', colorCode: 'white', colorMeaning: 'Seller specification; may describe product or pack; not visually verified.', packagingDetails: 'carton boxes' },
     images: [
       {
-        url: '/assets/products/p001/primary-v4.webp',
-        alt: 'Daisy Organic Anti Pimple Cream — smooth whipped cream texture swirl in sunlit studio tone (official packshot pending)',
-        rightsStatus: 'authorized-photography-pending' as const,
+        url: '/assets/products/p001/studio-v5.webp',
+        alt: 'Daisy Organic Anti Pimple Cream 50 g white tube with magenta circles (owner-supplied packshot & AI studio render)',
+        rightsStatus: 'license-pending' as const,
         inspectionStatus: 'allowed' as const,
       },
     ],
@@ -111,9 +111,9 @@ const PRODUCT_CATALOGUE_DATA = {
     packaging: { colorField: null, colorCode: null, colorMeaning: 'No colour field observed in the listing.', packagingDetails: 'carton boxes' },
     images: [
       {
-        url: '/assets/products/p002/primary.webp',
-        alt: 'Daisy Organic De Pigmentation Cream — luminous pearl cream ribbon and rose quartz on marble (authorized packshot pending)',
-        rightsStatus: 'authorized-photography-pending' as const,
+        url: '/assets/products/p002/studio-v5.webp',
+        alt: 'Daisy Organic De Pigmentation Cream 50 g white tube with magenta butterflies (owner-supplied packshot & AI studio render)',
+        rightsStatus: 'license-pending' as const,
         inspectionStatus: 'allowed' as const,
       },
     ],
@@ -175,8 +175,8 @@ const PRODUCT_CATALOGUE_DATA = {
     packaging: { colorField: 'black', colorCode: 'black', colorMeaning: 'Seller specification; may describe product or pack; not visually verified.', packagingDetails: 'carton boxes' },
     images: [
       {
-        url: '/assets/products/p003/primary.webp',
-        alt: 'Daisy Organic Anti Acne Cream / Gel — clear mineral water-gel and emulsion texture on sea-glass (authorized packshot pending)',
+        url: '/assets/products/p003/studio-v5.webp',
+        alt: 'Daisy Organic Anti Acne Gel 50 g white tube with cyan circles on aqua ceramic pedestal (AI studio render)',
         rightsStatus: 'authorized-photography-pending' as const,
         inspectionStatus: 'allowed' as const,
       },
@@ -240,8 +240,8 @@ const PRODUCT_CATALOGUE_DATA = {
     packaging: { colorField: 'white', colorCode: 'white', colorMeaning: 'Seller specification; may describe product or pack; not visually verified.', packagingDetails: 'carton boxes' },
     images: [
       {
-        url: '/assets/products/p004/primary-v4.webp',
-        alt: 'Daisy Organic Spot Reducer Face Lotion — light skincare cream and gel swatches on butter-yellow and lilac ceramic tiles (official packshot pending)',
+        url: '/assets/products/p004/studio-v5.webp',
+        alt: 'Daisy Organic Spot Reducer Lotion 50 g frosted lavender pump bottle (AI packaging concept)',
         rightsStatus: 'authorized-photography-pending' as const,
         inspectionStatus: 'allowed' as const,
       },
@@ -304,8 +304,8 @@ const PRODUCT_CATALOGUE_DATA = {
     packaging: { colorField: 'black', colorCode: 'black', colorMeaning: 'Seller specification; may describe product or pack; not visually verified.', packagingDetails: 'carton boxes' },
     images: [
       {
-        url: '/assets/products/p005/primary-v4.webp',
-        alt: 'Daisy Organic Hair Fall Resistance Shampoo — glossy healthy hair with airy water and lather droplets against fresh sage light (official packshot pending)',
+        url: '/assets/products/p005/studio-v5.webp',
+        alt: 'Daisy Organic Hair Fall Resistance Shampoo 200 ml white pump bottle with botanical band (AI packaging concept)',
         rightsStatus: 'authorized-photography-pending' as const,
         inspectionStatus: 'allowed' as const,
       },

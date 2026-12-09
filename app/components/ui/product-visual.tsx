@@ -17,9 +17,8 @@ interface ProductVisualProps {
 }
 
 /**
- * Product-led joyful stage. Renders genuine authorized packshots full-bleed on pastel artwork
- * once supplied in `public/assets/products/originals/`; while pending authorization, frames clean
- * product-specific textures inside pastel vector artwork with a calm status note.
+ * Product-led pastel showcase frame. Renders genuine owner-supplied packshots, AI studio renders,
+ * or clearly disclosed AI packaging concepts from `media.ts`, wrapped in per-SKU pastel accents.
  */
 export function ProductVisual({
   productId,
@@ -32,7 +31,6 @@ export function ProductVisual({
   className = '',
 }: ProductVisualProps) {
   const media = getProductMedia(productId);
-  const isAuthorizedPackshot = media.rightsStatus === 'authorized-packshot';
   const src =
     mode === 'cutout'
       ? media.cutout
@@ -49,37 +47,22 @@ export function ProductVisual({
         ? media.detailAlt
         : media.alt;
 
-  if (isAuthorizedPackshot) {
-    return (
-      <div
-        className={`product-visual relative h-full w-full overflow-hidden ${className}`}
-        style={{ backgroundColor: media.softHex, '--pv-accent': media.accentHex, '--pv-soft': media.softHex } as CSSProperties}
-      >
-        <ProductArtMotif productId={productId} />
-        <Image
-          src={src}
-          alt={alt}
-          fill
-          preload={priority}
-          loading={eagerLoading ? 'eager' : undefined}
-          fetchPriority={priority ? 'high' : undefined}
-          sizes={sizes}
-          className="relative z-[1] object-contain p-5 drop-shadow-[0_20px_28px_rgba(36,33,38,0.16)] transition-transform duration-500 ease-out group-hover:scale-105"
-        />
-      </div>
-    );
-  }
+  // Crossfade to white seamless packshot or label macro on P001-P003 (matching 4:5 portrait ratio)
+  const canHoverSwapDetail =
+    hoverRevealDetail &&
+    mode === 'primary' &&
+    (media.mediaOriginKind === 'genuine-and-ai-studio' || media.mediaOriginKind === 'ai-studio-verified-sku');
 
   return (
     <div
       className={`product-visual relative h-full w-full overflow-hidden ${className}`}
       style={{ backgroundColor: media.softHex, '--pv-accent': media.accentHex, '--pv-soft': media.softHex } as CSSProperties}
     >
-      {/* Joyful product-specific pastel SVG composition */}
+      {/* Joyful product-specific pastel SVG composition framing the studio shot */}
       <ProductArtMotif productId={productId} />
 
-      {/* Organic sculpted texture window with soft studio shadow */}
-      <div className="absolute inset-[10%] z-[1] overflow-hidden rounded-[22px] bg-[#FAF8F4] shadow-[0_14px_30px_rgba(36,33,38,0.11)] transition-transform duration-500 ease-out group-hover:scale-[1.03] group-hover:-translate-y-0.5">
+      {/* Crisp 4:5 studio product window with delicate botanical inset border */}
+      <div className="absolute inset-[6.5%] z-[1] overflow-hidden rounded-[18px] bg-[#FAF8F4] shadow-[0_14px_30px_rgba(36,33,38,0.11)] transition-transform duration-500 ease-out group-hover:scale-[1.025] group-hover:-translate-y-0.5">
         <Image
           src={src}
           alt={alt}
@@ -88,10 +71,10 @@ export function ProductVisual({
           loading={eagerLoading ? 'eager' : undefined}
           fetchPriority={priority ? 'high' : undefined}
           sizes={sizes}
-          className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+          className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
         />
 
-        {hoverRevealDetail && mode === 'primary' && (
+        {canHoverSwapDetail && (
           <Image
             src={media.detail}
             alt=""
@@ -104,18 +87,18 @@ export function ProductVisual({
         )}
       </div>
 
-      {/* Discreet honest visual status note (does not clutter card) */}
+      {/* Concise transparent visual provenance chip */}
       {showPackStatus && mode === 'primary' && (
         <span
-          className="pointer-events-none absolute bottom-3 left-3 z-[3] inline-flex items-center gap-1.5 rounded-full bg-[#FAF8F4]/92 px-2.5 py-1 font-ui text-[0.58rem] font-semibold tracking-[0.06em] text-[#242126]/85 backdrop-blur-sm shadow-[0_4px_12px_rgba(36,33,38,0.06)]"
-          title="Temporary texture study — authentic Daisy Organic packshot pending owner upload"
+          className="pointer-events-none absolute bottom-3 left-3 z-[3] inline-flex items-center gap-1.5 rounded-full bg-[#FAF8F4]/92 px-2.5 py-1 font-ui text-[0.58rem] font-semibold tracking-[0.06em] text-[#242126]/90 backdrop-blur-sm shadow-[0_4px_12px_rgba(36,33,38,0.08)]"
+          title={media.sourceOriginSummary}
         >
           <span
             className="h-1.5 w-1.5 rounded-full shrink-0"
             style={{ backgroundColor: media.accentHex }}
             aria-hidden="true"
           />
-          Texture study · Packshot pending
+          {media.visualOriginBadge}
         </span>
       )}
     </div>

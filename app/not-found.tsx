@@ -1,13 +1,14 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { Rosette } from '@/components/ui/rosette';
+import { STOREFRONT_CAMPAIGN_MEDIA } from '@/domains/products/media';
 
 export default function NotFound() {
   return (
     <div className="relative grid min-h-[calc(100svh-var(--header-height)-var(--announcement-height))] place-items-center overflow-hidden bg-[#E8D9F4]/45 px-6 py-16">
-      <div className="absolute inset-0 opacity-22" aria-hidden="true">
+      <div className="absolute inset-0 opacity-20" aria-hidden="true">
         <Image
-          src="/assets/campaigns/bloom-campaign-v4-desktop.webp"
+          src={STOREFRONT_CAMPAIGN_MEDIA.hero.desktop}
           alt=""
           fill
           sizes="100vw"

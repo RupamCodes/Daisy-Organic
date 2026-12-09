@@ -178,9 +178,9 @@ export function ProductCarouselSection() {
             />
           </div>
           <p className="font-ui text-xs text-[#5E5661]">
-            Texture &amp; pastel concept frames shown while{' '}
+            Verified P001–P002 supplier packshots &amp; AI studio studies alongside disclosed AI concepts —{' '}
             <Link href="/about#photography" className="font-semibold text-[#59376B] underline underline-offset-4 hover:text-[#A83978]">
-              official packshots await owner authorization
+              view full photography records
             </Link>
             .
           </p>

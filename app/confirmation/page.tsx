@@ -7,6 +7,7 @@ import { useSearchParams } from 'next/navigation';
 import { motion } from 'framer-motion';
 import { Check } from 'lucide-react';
 import { Rosette } from '@/components/ui/rosette';
+import { STOREFRONT_CAMPAIGN_MEDIA } from '@/domains/products/media';
 
 function ConfirmationContent() {
   const searchParams = useSearchParams();
@@ -16,11 +17,11 @@ function ConfirmationContent() {
     <div className="confirmation">
       <div className="confirmation__backdrop" aria-hidden="true">
         <Image
-          src="/assets/campaigns/bloom-campaign-v4-desktop.webp"
+          src={STOREFRONT_CAMPAIGN_MEDIA.collections.hairCareDesktop}
           alt=""
           fill
           sizes="100vw"
-          className="object-cover opacity-22"
+          className="object-cover opacity-20"
         />
       </div>
       <Rosette className="confirmation__petal" />

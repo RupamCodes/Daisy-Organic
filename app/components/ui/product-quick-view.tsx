@@ -11,6 +11,7 @@ import { useWishlist } from '@/domains/commerce/wishlist-provider';
 import { useCompare } from '@/domains/commerce/compare-provider';
 import { useRecentlyViewed } from '@/domains/commerce/recently-viewed-provider';
 import { useCartDrawerCtx } from '@/components/providers/cart-drawer-context';
+import { getProductMedia } from '@/domains/products/media';
 import { getProductStudy } from '@/domains/products/presentation';
 import { formatPriceMinor } from '@/lib/utils';
 import type { Product } from '@/domains/products/types';
@@ -33,6 +34,7 @@ export function ProductQuickView({ product, className = '', label = 'Quick view'
 
   const canAdd = canAddMore(product.id, qty);
   const study = getProductStudy(product.id);
+  const media = getProductMedia(product.id);
   const saved = isSaved(product.id);
   const comparing = isComparing(product.id);
 
@@ -153,7 +155,7 @@ export function ProductQuickView({ product, className = '', label = 'Quick view'
                     {formatPriceMinor(product.price.amountMinor)}
                   </strong>
                   <span className="mt-1 block text-[0.6875rem] tracking-[0.04em] text-[#5E5661]">
-                    Demo value · Packshot pending authorization
+                    Demo value · {media.visualOriginBadge}
                   </span>
                 </div>
                 <QuantityControl value={qty} min={1} max={100} onValueChange={setQty} />
