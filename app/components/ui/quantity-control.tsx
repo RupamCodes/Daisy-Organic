@@ -1,6 +1,5 @@
 'use client';
 
-import { Button } from './button';
 import { Minus, Plus } from 'lucide-react';
 import { useEffect, useState } from 'react';
 
@@ -19,7 +18,7 @@ export function QuantityControl({
   max = 100,
   onValueChange,
   disabled = false,
-  className,
+  className = '',
 }: QuantityControlProps) {
   const [internalValue, setInternalValue] = useState(value);
 
@@ -55,15 +54,18 @@ export function QuantityControl({
   };
 
   return (
-    <div className={`flex items-center gap-2 ${className}`} role="group" aria-label="Quantity selector">
+    <div
+      className={`qty ${className}`}
+      role="group"
+      aria-label="Quantity selector"
+    >
       <button
         type="button"
-        className="flex h-8 w-8 items-center justify-center rounded-none border border-border-subtle text-editorial-ink hover:bg-botanical-sage disabled:opacity-50 disabled:cursor-not-allowed focus:outline-none focus:ring-2 focus:ring-deep-orchid"
         onClick={handleDecrement}
         disabled={disabled || internalValue <= min}
         aria-label="Decrease quantity"
       >
-        <Minus className="h-4 w-4" />
+        <Minus size={13} strokeWidth={1.5} aria-hidden="true" />
       </button>
 
       <input
@@ -73,18 +75,18 @@ export function QuantityControl({
         value={internalValue}
         onChange={handleInputChange}
         disabled={disabled}
-        className="flex h-8 w-12 items-center justify-center rounded-none border border-border-subtle text-editorial-ink text-center font-ui text-sm disabled:opacity-50 disabled:cursor-not-allowed focus:outline-none focus:ring-2 focus:ring-deep-orchid"
         aria-label="Quantity"
+        className="qty__value"
+        style={{ width: '2.25rem', border: 0, background: 'transparent', textAlign: 'center', fontVariantNumeric: 'tabular-nums', fontSize: 'var(--text-ui)', color: 'inherit', outline: 'none' }}
       />
 
       <button
         type="button"
-        className="flex h-8 w-8 items-center justify-center rounded-none border border-border-subtle text-editorial-ink hover:bg-botanical-sage disabled:opacity-50 disabled:cursor-not-allowed focus:outline-none focus:ring-2 focus:ring-deep-orchid"
         onClick={handleIncrement}
         disabled={disabled || internalValue >= max}
         aria-label="Increase quantity"
       >
-        <Plus className="h-4 w-4" />
+        <Plus size={13} strokeWidth={1.5} aria-hidden="true" />
       </button>
     </div>
   );

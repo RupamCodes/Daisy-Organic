@@ -5,6 +5,7 @@ import * as DialogPrimitive from '@radix-ui/react-dialog';
 import { Menu, X, ShoppingBag, Search } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { useCart } from '@/domains/commerce/provider';
+import { useCartDrawerCtx } from '@/components/providers/cart-drawer-context';
 import { searchProducts } from '@/domains/products/adapter';
 import { getProductStudy } from '@/domains/products/presentation';
 
@@ -30,6 +31,7 @@ export function Header() {
   const [query, setQuery] = useState('');
   const [scrolled, setScrolled] = useState(false);
   const { itemCount } = useCart();
+  const { openCart } = useCartDrawerCtx();
   const results = searchProducts(query);
 
   useEffect(() => {
@@ -93,10 +95,14 @@ export function Header() {
               </DialogPrimitive.Portal>
             </DialogPrimitive.Root>
 
-            <Link className="icon-button bag-link" href="/cart" aria-label={`View demonstration bag, ${itemCount} items`}>
+            <button
+              className="icon-button bag-link"
+              onClick={openCart}
+              aria-label={`View demonstration bag, ${itemCount} items`}
+            >
               <ShoppingBag aria-hidden="true" />
               <span className="bag-count" aria-live="polite">{itemCount}</span>
-            </Link>
+            </button>
 
             <DialogPrimitive.Root open={mobileMenuOpen} onOpenChange={setMobileMenuOpen}>
               <DialogPrimitive.Trigger asChild>

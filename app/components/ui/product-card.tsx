@@ -6,6 +6,7 @@ import { ShoppingBag } from 'lucide-react';
 import { useState } from 'react';
 import type { Product } from '@/domains/products/types';
 import { useCart } from '@/domains/commerce/provider';
+import { useCartDrawerCtx } from '@/components/providers/cart-drawer-context';
 import { Button } from './button';
 import { ProductQuickView } from './product-quick-view';
 
@@ -17,11 +18,13 @@ interface ProductCardProps {
 export function ProductCard({ product, showQuickView = true }: ProductCardProps) {
   const [added, setAdded] = useState(false);
   const { addToCart, canAddMore } = useCart();
+  const { showAddToast } = useCartDrawerCtx();
   const canAdd = canAddMore(product.id, 1);
 
   const handleAddToCart = () => {
     addToCart(product.id, 1);
     setAdded(true);
+    showAddToast(`${product.displayName} added to bag`);
   };
 
   return (
@@ -30,10 +33,11 @@ export function ProductCard({ product, showQuickView = true }: ProductCardProps)
         <Link href={`/product/${product.slug}`} className="product-card__image-link" tabIndex={-1} aria-hidden="true">
           <Image
             src={product.images[0].url}
-            alt=""
+            alt={product.images[0].alt}
             fill
-            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 33vw, 25vw"
-            className="object-cover transition-transform duration-500 group-hover:scale-105"
+            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+            className="object-cover transition-transform duration-500 group-hover:scale-103"
+            style={{ transform: 'scale(1)' }}
           />
         </Link>
         {showQuickView && (

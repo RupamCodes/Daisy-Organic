@@ -9,8 +9,8 @@ import { test, expect } from '@playwright/test';
 test('hero heading, CTA, product grid and footer are visually rendered', async ({ page }) => {
   await page.goto('/');
   await page.waitForLoadState('networkidle');
-  // Give any entrance animation a moment to settle.
-  await page.waitForTimeout(1000);
+  // Give entrance animations a moment to settle.
+  await page.waitForTimeout(1500);
 
   const state = await page.evaluate(() => {
     const rectVisible = (el: Element | null) => {
@@ -39,9 +39,9 @@ test('hero heading, CTA, product grid and footer are visually rendered', async (
       h.textContent?.trim().startsWith('Care'),
     );
     const cta = [...document.querySelectorAll('#hero-section button, #hero-section a')].find((b) =>
-      /explore the five studies/i.test(b.textContent ?? ''),
+      /shop the collection/i.test(b.textContent ?? ''),
     );
-    // D02 homepage structure: the index section lists all five studies as rows.
+    // D02 homepage structure: the index section lists all five products as rows.
     const productLinks = Array.from(
       document.querySelectorAll('#index a.index-row[href^="/product/"]'),
     );
@@ -68,7 +68,7 @@ test('hero heading, CTA, product grid and footer are visually rendered', async (
   expect(state.headingVisible, 'hero heading invisible (opacity/visibility/size)').toBe(true);
   expect(state.ctaFound, 'hero CTA missing from DOM').toBe(true);
   expect(state.ctaVisible, 'hero CTA invisible (opacity/visibility/size)').toBe(true);
-  expect(state.productCount, 'index should list all five studies').toBe(5);
+  expect(state.productCount, 'index should list all five products').toBe(5);
   expect(state.visibleProducts, 'index rows invisible').toBe(5);
   expect(state.footerFound, 'footer missing from DOM').toBe(true);
   expect(state.footerVisible, 'footer invisible').toBe(true);
@@ -78,10 +78,10 @@ test('hero heading is inside the initial viewport (desktop)', async ({ page }) =
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto('/');
   await page.waitForLoadState('networkidle');
-  await page.waitForTimeout(1000);
+  await page.waitForTimeout(1500);
 
   await expect(page.locator('h1', { hasText: 'Care' })).toBeInViewport();
-  await expect(page.getByRole('link', { name: /Explore the five studies/ })).toBeInViewport();
+  await expect(page.getByRole('link', { name: /Shop the Collection/ })).toBeInViewport();
 });
 
 test('reduced-motion still renders the hero visible', async ({ page }) => {

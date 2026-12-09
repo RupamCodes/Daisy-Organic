@@ -3,12 +3,6 @@ export default {
   reactStrictMode: true,
   allowedDevOrigins: ['127.0.0.1'],
   images: {
-    remotePatterns: [
-      {
-        protocol: 'https',
-        hostname: 'via.placeholder.com',
-      },
-    ],
     qualities: [75, 100],
   },
   env: {

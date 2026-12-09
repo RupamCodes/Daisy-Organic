@@ -1,10 +1,13 @@
+import type { CSSProperties } from 'react';
+
 interface RosetteProps {
   className?: string;
+  style?: CSSProperties;
 }
 
-export function Rosette({ className = '' }: RosetteProps) {
+export function Rosette({ className = '', style }: RosetteProps) {
   return (
-    <svg className={className} viewBox="0 0 400 400" aria-hidden="true" focusable="false">
+    <svg className={className} style={style} viewBox="0 0 400 400" aria-hidden="true" focusable="false">
       <circle className="orbit" cx="200" cy="200" r="186" />
       <circle className="orbit" cx="200" cy="200" r="142" />
       <circle className="orbit" cx="200" cy="200" r="96" />

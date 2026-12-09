@@ -2,6 +2,7 @@ import './globals.css';
 import type { Metadata } from 'next';
 import { PageReady } from '@/components/animation/page-ready';
 import { InterlockProvider } from '@/components/providers/interlock-provider';
+import { CartDrawerProvider } from '@/components/providers/cart-drawer-context';
 import { DisclosureBanner } from '@/components/ui/disclosure-banner';
 import { Footer } from '@/components/ui/footer';
 import { Header } from '@/components/ui/header';
@@ -23,11 +24,13 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body>
         <InterlockProvider>
           <CartProvider>
-            <PageReady />
-            <DisclosureBanner />
-            <Header />
-            {children}
-            <Footer />
+            <CartDrawerProvider>
+              <PageReady />
+              <DisclosureBanner />
+              <Header />
+              {children}
+              <Footer />
+            </CartDrawerProvider>
           </CartProvider>
         </InterlockProvider>
       </body>

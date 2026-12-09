@@ -46,8 +46,8 @@ const PRODUCT_CATALOGUE_DATA = {
     packaging: { colorField: 'white', colorCode: 'white', colorMeaning: 'Seller specification; may describe product or pack; not visually verified.', packagingDetails: 'carton boxes' },
     images: [
       {
-        url: 'https://via.placeholder.com/400x400/FAF8F4/242126?text=P001',
-        alt: 'Daisy Organic Anti Pimple Cream - 50 Gram Pack Size',
+        url: '/assets/products/p001.svg',
+        alt: 'Concept placeholder for Daisy Organic Anti Pimple Cream — 50 g',
         rightsStatus: 'placeholder' as const,
         inspectionStatus: 'allowed' as const,
       },
@@ -111,8 +111,8 @@ const PRODUCT_CATALOGUE_DATA = {
     packaging: { colorField: null, colorCode: null, colorMeaning: 'No colour field observed in the listing.', packagingDetails: 'carton boxes' },
     images: [
       {
-        url: 'https://via.placeholder.com/400x400/FAF8F4/242126?text=P002',
-        alt: 'Daisy Organic De Pigmentation Cream For All Skin Type',
+        url: '/assets/products/p002.svg',
+        alt: 'Concept placeholder for Daisy Organic De Pigmentation Cream — 50 g',
         rightsStatus: 'placeholder' as const,
         inspectionStatus: 'allowed' as const,
       },
@@ -175,8 +175,8 @@ const PRODUCT_CATALOGUE_DATA = {
     packaging: { colorField: 'black', colorCode: 'black', colorMeaning: 'Seller specification; may describe product or pack; not visually verified.', packagingDetails: 'carton boxes' },
     images: [
       {
-        url: 'https://via.placeholder.com/400x400/FAF8F4/242126?text=P003',
-        alt: '50 Gram Pack Size Daisy Organic Anti Acne Cream For All Skin Type',
+        url: '/assets/products/p003.svg',
+        alt: 'Concept placeholder for Daisy Organic Anti Acne Cream — 50 g',
         rightsStatus: 'placeholder' as const,
         inspectionStatus: 'allowed' as const,
       },
@@ -240,8 +240,8 @@ const PRODUCT_CATALOGUE_DATA = {
     packaging: { colorField: 'white', colorCode: 'white', colorMeaning: 'Seller specification; may describe product or pack; not visually verified.', packagingDetails: 'carton boxes' },
     images: [
       {
-        url: 'https://via.placeholder.com/400x400/FAF8F4/242126?text=P004',
-        alt: '50 Gram Pack Size Daisy Organic Spot Reducer Face Lotion For All Skin Type',
+        url: '/assets/products/p004.svg',
+        alt: 'Concept placeholder for Daisy Organic Spot Reducer Face Lotion — 50 g',
         rightsStatus: 'placeholder' as const,
         inspectionStatus: 'allowed' as const,
       },
@@ -304,8 +304,8 @@ const PRODUCT_CATALOGUE_DATA = {
     packaging: { colorField: 'black', colorCode: 'black', colorMeaning: 'Seller specification; may describe product or pack; not visually verified.', packagingDetails: 'carton boxes' },
     images: [
       {
-        url: 'https://via.placeholder.com/400x400/FAF8F4/242126?text=P005',
-        alt: 'Daisy Organic Hair Fall Resistance Shampoo Pack Of 200ml - Black Oil, Hair Treatment Products For All Hair Types, Reduces Hair Fall, Strengthens Hair',
+        url: '/assets/products/p005.svg',
+        alt: 'Concept placeholder for Daisy Organic Hair Fall Resistance Shampoo — 200 ml',
         rightsStatus: 'placeholder' as const,
         inspectionStatus: 'allowed' as const,
       },

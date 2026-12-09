@@ -62,7 +62,7 @@ export function HeroSection() {
             </p>
             <div className="home-hero__actions">
               <Link className="button button--primary" href="/shop">
-                Explore the five studies <ArrowRight size={16} strokeWidth={1.4} aria-hidden="true" />
+                Shop the Collection <ArrowRight size={16} strokeWidth={1.4} aria-hidden="true" />
               </Link>
               <Link className="text-link" href="#practice">Read our approach</Link>
             </div>

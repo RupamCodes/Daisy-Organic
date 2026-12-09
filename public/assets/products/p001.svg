@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 520" role="img" aria-label="Concept placeholder for Daisy Organic Anti Pimple Cream — 50 g">
+  <defs>
+    <radialGradient id="bg1" cx="68%" cy="22%" r="80%">
+      <stop offset="0%" stop-color="#FAF8F4" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#F0DCE7"/>
+    </radialGradient>
+    <radialGradient id="glow1" cx="50%" cy="45%" r="55%">
+      <stop offset="0%" stop-color="#A83978" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#A83978" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="480" height="520" fill="url(#bg1)"/>
+  <rect width="480" height="520" fill="url(#glow1)"/>
+  <!-- top accent bar -->
+  <rect x="0" y="0" width="480" height="5" fill="#A83978" opacity="0.6"/>
+  <!-- abstract stem -->
+  <g transform="translate(320, 140) rotate(-12)" stroke="#A83978" stroke-width="1.1" fill="none" opacity="0.55">
+    <path d="M0,380 C-4,260 -8,140 0,40 C4,140 4,260 0,380" />
+    <path d="M0,300 C-32,272 -52,240 -44,210 C-28,230 -12,260 0,292Z" />
+    <path d="M0,250 C32,222 52,190 44,160 C28,180 12,210 0,242Z" />
+    <path d="M0,195 C-28,167 -48,135 -40,105 C-24,125 -10,155 0,187Z" />
+    <path d="M0,145 C28,117 48,85 40,55 C24,75 10,105 0,137Z" />
+    <path d="M0,95 C-20,70 -34,45 -28,18 C-16,34 -6,62 0,88Z" />
+  </g>
+  <!-- frame -->
+  <rect x="152" y="178" width="176" height="216" rx="0" fill="none" stroke="#A83978" stroke-width="1" opacity="0.48"/>
+  <rect x="152" y="178" width="14" height="14" fill="none" stroke="#A83978" stroke-width="1.2" opacity="0.7"/>
+  <rect x="314" y="380" width="14" height="14" fill="none" stroke="#A83978" stroke-width="1.2" opacity="0.7"/>
+  <!-- frame label -->
+  <text x="240" y="262" text-anchor="middle" font-family="system-ui, sans-serif" font-size="36" font-weight="600" letter-spacing="0.12em" fill="#A83978">P001</text>
+  <line x1="210" y1="282" x2="270" y2="282" stroke="#A83978" stroke-width="1" opacity="0.5"/>
+  <text x="240" y="306" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" font-weight="600" letter-spacing="0.13em" fill="#5E5661" text-transform="uppercase">Anti Pimple Cream</text>
+  <text x="240" y="326" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" font-weight="600" letter-spacing="0.13em" fill="#5E5661">50 g · Cream</text>
+  <!-- footer -->
+  <text x="240" y="486" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9" font-weight="600" letter-spacing="0.15em" fill="#8A8385">CONCEPT PLACEHOLDER · AUTHORIZED PACKSHOT PENDING</text>
+</svg>
